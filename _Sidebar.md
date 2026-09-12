@@ -1,0 +1,68 @@
+**[RiptOPL Wiki](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Home)**
+
+**Start here**
+
+- [Getting started](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Getting-Started)
+- [Installation and first boot](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Installation)
+- [Releases and packages](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Releases)
+
+**Storage and networking**
+
+- [USB, MX4SIO and iLink](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/USB-MX4SIO-and-iLink)
+- [MMCE](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/MMCE)
+- [Internal HDD: APA and exFAT](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Internal-HDD)
+- [SMB shares](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/SMB)
+- [Network boot: UDPFS and UDPBD](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot)
+- [HTTP](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/HTTP)
+- [NBD server](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/NBD-Server)
+
+**Games and features**
+
+- [Neutrino core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino)
+- [PS1: POPStarter and Ember](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games)
+- [Per-game settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Per-Game-Settings)
+- [Virtual memory cards](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Virtual-Memory-Cards)
+- [GSM video modes](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/GSM)
+- [In-game reset](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/In-Game-Reset)
+- [Cheats](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Cheats)
+- [PADEMU](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PADEMU)
+- [RetroAchievements](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/RetroAchievements)
+- [Apps](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Apps)
+
+**Interface and customization**
+
+- [Settings reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Settings)
+- [Controls](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Controls)
+- [Coverflow](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow)
+- [Favorites](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Favorites)
+- [Theme engine](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes)
+- [Languages](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Languages)
+
+**Help and reference**
+
+- [Troubleshooting](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Troubleshooting)
+- [ZSO format](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/ZSO)
+- [Backward-compatible PS3](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS3-Compatibility)
+- [Credits and sources](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Credits)
+- [Project overview](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Project-Overview)
+
+**Detailed references**
+
+- [Complete repository guide](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Repository-Guide)
+- [Rolling release reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Release-Reference)
+- [Autolaunch and global settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Autolaunch)
+- [Controls reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Controls-Reference)
+- [GSM reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/GSM-Reference)
+- [HTTP reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/HTTP-Reference)
+- [In-game reset reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/IGR-Reference)
+- [Folders, parental lock and audio](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Interface-Behaviors)
+- [Language maintenance](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Language-Maintenance)
+- [MX4SIO launch reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/MX4SIO-Reference)
+- [Neutrino reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino-Reference)
+- [PADEMU reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PADEMU-Reference)
+- [RetroAchievements reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/RetroAchievements-Reference)
+- [Theme engine: full authoring reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Theme-Engine-Reference)
+- [PS1/VCD reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Reference)
+- [HTTP server conformance tools](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/HTTP-Conformance)
+
+[Wiki maintenance](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Wiki-Maintenance)

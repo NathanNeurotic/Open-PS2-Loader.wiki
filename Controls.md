@@ -1,0 +1,211 @@
+# Controls
+
+Every button RiptOPL responds to, in one place — the game list, the menus, inside a running
+game, and at boot.
+
+**ℹ Two settings change what you read below**
+
+**Select button** (*Settings → Interface*) swaps which face button confirms. The tables use
+**Cross \= confirm, Circle \= back**, which is the default everywhere except **Japanese consoles**, where
+RiptOPL starts with Circle as confirm to match the regional convention. If Circle is your select button, swap
+those two everywhere *except* the Settings screens (see the note under [Settings
+screens](#settings-screens)).\
+**Coverflow** (*Settings → Interface*) rotates the navigation axis on the game list. Both layouts
+are given below.
+
+<a name="game-list"></a>
+
+## Game list
+
+| Button | Action |
+| --- | --- |
+| **D-pad Up / Down** | Move through the game list |
+| **D-pad Left / Right** | Switch device page (USB, HDD, SMB, Apps, Favorites…) |
+| **Cross** | Launch the selected game *(or go up one folder level, if Circle is your select button)* |
+| **Circle** | Go up one folder level *(or launch, if Circle is your select button)* |
+| **Triangle** | Per-game settings for the selected title |
+| **Square** | Game info page — cover, screenshots, size, disc type |
+| **L1 / R1** | Previous / next page of the list |
+| **L2** | Jump to the first page |
+| **R2** | Jump to the last page |
+| **L3** | Cycle this page's library view (PS2 / PS1 / Both / …) |
+| **R3** | Star or un-star the selected title as a Favorite |
+| **Start** | Open the main menu |
+| **Select** | Refresh the current device list |
+
+<a name="coverflow-axis"></a>
+
+### With Coverflow enabled
+
+Coverflow rotates the two navigation axes on the game list — **and only there**. The info screen and
+every menu keep the standard layout.
+
+| Button | Coverflow off | Coverflow on |
+| --- | --- | --- |
+| **Up / Down** | Move through the list | Switch device page |
+| **Left / Right** | Switch device page | Move through the carousel |
+
+Every other button is unchanged. See [Coverflow](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow).
+
+<a name="button-notes"></a>
+
+### Notes on individual buttons
+
+**Triangle** adapts to what is selected. On a PS2 title it opens
+[per-game settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Per-Game-Settings); on a PS1 title it opens the VCD menu; on an entry in
+Apps it opens the app menu. Folder rows have no settings screen, so Triangle does nothing on them.
+
+**Square** opens the info page. Folder rows have no info page. On PS1 titles and direct HDD entries the
+size field is intentionally left blank rather than computed.
+
+**R3** does nothing when Favorites is disabled — it never writes silently. On the
+[Favorites](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Favorites) page itself, R3 removes the selected entry.
+
+**Select / Refresh** is also the retry for a device page that failed to populate — a network share that
+was not up when RiptOPL started, for example.
+
+<a name="menus"></a>
+
+## Main menu and dialogs
+
+Menus have two states, and the same buttons do different things in each.
+
+**Moving around** (nothing is being edited):
+
+| Button | Action |
+| --- | --- |
+| **Up / Down** | Move between lines |
+| **Left / Right** | Move between controls |
+| **Cross** | Activate the highlighted control — start editing it |
+| **Circle** | Back / cancel |
+| **Start** | Confirm and close |
+
+**Editing a control** (after Cross):
+
+| Button | Action |
+| --- | --- |
+| **Up / Down** | Cycle the value of a list or number |
+| **Triangle** | Open the on-screen keyboard on a text field |
+| **Cross** | Accept and stop editing |
+
+**ℹ Why Up/Down does two different things**
+
+It moves the cursor when nothing is being edited, and changes a setting once a control is active. That is
+one control state, not two different bindings.
+
+<a name="settings-screens"></a>
+
+### Settings screens
+
+**ℹ Settings pins Cross and Circle**
+
+In the settings screens **Cross is always OK and Circle is always Cancel**, whichever way the global Select
+button setting is configured. This is deliberate — it keeps the settings UI stable no matter how the browser
+is set up.
+
+| Button | Action |
+| --- | --- |
+| **L1 / R1** | Move to the previous / next settings screen |
+| **Cross** | OK |
+| **Circle** | Cancel |
+
+See the [Settings Reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Settings) for what each screen contains.
+
+<a name="keyboard"></a>
+
+### On-screen keyboard
+
+Opened with Triangle from any text field.
+
+| Button | Action |
+| --- | --- |
+| **D-pad** | Move around the key grid (wraps within the row and column) |
+| **Select button** | Type the highlighted character |
+| **Square** | Backspace — deletes to the left of the caret |
+| **Triangle** | Insert a **space** |
+| **Select** | Cycle the character set (lower case, upper case, symbols) |
+| **L1 / R1** | Move the caret left / right |
+| **Start** | Accept and close |
+| **Cancel button** | Discard and close |
+
+**ℹ Numeric fields use a different pad**
+
+Number entry uses a separate number pad rather than this keyboard. It works the same way, except that
+**Triangle clears the field** there instead of inserting a space.
+
+<a name="in-game"></a>
+
+## In-game
+
+These work inside a running game. Hold all four shoulder buttons, then press the second half.
+
+| Hold | Then press | Result |
+| --- | --- | --- |
+| L1 \+ L2 \+ R1 \+ R2 | **Start \+ Select** | Reset — return to RiptOPL |
+| L1 \+ L2 \+ R1 \+ R2 | **L3 \+ R3** | Power off the console |
+| L1 \+ L2 \+ R1 \+ R2 | **Up** | In-game screenshot *(needs GSM on and an IGS-enabled build)* |
+
+The console's own power button also works: **one press** powers off, **two presses** reset.
+
+This is [In-Game Reset](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/In-Game-Reset). It does not apply under the Neutrino core, and it can be
+turned off per game with compatibility Mode 6\. Full detail, including the limitations, is on that page.
+
+<a name="at-boot"></a>
+
+## At boot
+
+| Hold at boot | Result |
+| --- | --- |
+| **Start** | Skip loading the config — boot with defaults |
+| **Triangle \+ Cross** | Force the menu to 480p progressive (recovery) |
+
+<a name="boot-start"></a>
+
+### Start — skip the config
+
+Hold **Start** while RiptOPL boots and it does not read your settings file at all, starting from
+built-in defaults instead. This is the recovery path for a configuration that hangs or crashes the loader on
+startup. See [Troubleshooting](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Troubleshooting).
+
+**⚠ Your settings are ignored, not erased — but do not save**
+
+The settings file is left alone for this boot. If you then change anything and save, you save the
+*defaults* over your old configuration. To keep your settings, fix the offending option and save; to
+preserve them untouched, do not save while booted this way.
+
+<a name="boot-480p"></a>
+
+### Triangle \+ Cross — force 480p
+
+Hold both while RiptOPL starts and it ignores the saved video mode, forcing **480p progressive**
+(640×448p60) and writing that back to the config. This is the recovery path for a blank screen after setting a
+video mode the display cannot sync.
+
+**⚠ Two things to know about the recovery combo**
+
+It forces **480p specifically, not Auto** — Auto resolves to the region-default interlaced mode, which is
+exactly what some upscalers fail to sync, so it would leave you no better off. And it affects **the RiptOPL
+menu only**, not games; a game that loses the picture needs its GSM override changed instead. Your display
+and cable must be able to do 480p progressive (component, VGA, or a capable HDMI adapter) for this to help.
+See [Troubleshooting](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Troubleshooting).
+
+<a name="rumble"></a>
+
+## Rumble
+
+RiptOPL can give a short vibration when you move the cursor, confirm, or go back. It is controlled by
+**Rumble** in *Settings → Controller*.
+
+It needs a **DualShock in analog mode** — with the analog light off the controller has no motors
+available and the setting does nothing. Third-party pads and most adapters vary in whether they report
+vibration support correctly.
+
+This is menu rumble only, and is independent of in-game vibration, which is the game's business (or
+[PADEMU](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PADEMU)'s, when emulating a pad).
+
+**Detailed reference:** [Controls reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Controls-Reference).
+
+---
+
+Source: [controls.html @ caf436146034](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/caf436146034eb316d6e51e12448fdcbf2906795/controls.html).
+[Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/controls.html).
