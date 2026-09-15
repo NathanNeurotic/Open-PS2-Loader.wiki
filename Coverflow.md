@@ -102,8 +102,8 @@ background, fonts, colors, and overlay art, with the same live settings above. S
   `overlay2`, `reflection`, `width`/`height`,
   overlay corners)
 - The global `coverflow_cover_offset` key for horizontal nudging of the whole carousel
-- Block family prefixes (`appsMain*`, `vcdMain*`, `favsMain*`)
-  for per-view overrides
+- Block family prefixes (`appsMain*`, `vcdMain*`, `favsMain*`, and the
+  opt-in `favsVcdMain*` / `favsAppsMain*` for PS1 and app favorites) for per-view overrides
 - The two-layer overlay system (`overlay` \+ `overlay2`) used by the
   built-in case frame
 
@@ -135,5 +135,5 @@ not appear in the Coverflow Settings menu.
 
 ---
 
-Source: [coverflow.html @ 1fdbef0f4ffd](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1fdbef0f4ffd100ba8b40f1a5ad036dd58f8021a/coverflow.html).
+Source: [coverflow.html @ 5f70838c8115](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/5f70838c811514d61b076346591268cefc6f594f/coverflow.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/coverflow.html).

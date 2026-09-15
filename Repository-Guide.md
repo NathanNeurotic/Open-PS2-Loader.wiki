@@ -23,7 +23,7 @@ Review the LICENSE file for further details.<br><br>
 ![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/NathanNeurotic/Open-PS2-Loader/total?style=plastic&logo=github&logoSize=auto&label=Total%20Downloads&labelColor=navy&color=skyblue)
 [![MEGA Archive](https://img.shields.io/badge/MEGA-Rolling%20Archive-%23D90007?style=flat&logo=mega&logoColor=white)](https://mega.nz/folder/74pRHKRB#9SLDkrkvZAbeKO4Qvxg9LQ)
 
-[![License](https://img.shields.io/github/license/NathanNeurotic/Open-PS2-Loader?style=flat&labelColor=navy&color=skyblue&logo=opensourceinitiative&logoColor=white&label=License)](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/5223ff437e151647699c2f70eb24920e5868d1f8/LICENSE)
+[![License](https://img.shields.io/github/license/NathanNeurotic/Open-PS2-Loader?style=flat&labelColor=navy&color=skyblue&logo=opensourceinitiative&logoColor=white&label=License)](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f24d7b340c332d3796c3f5016b3f3712cfc34814/LICENSE)
 ![Written in C](https://img.shields.io/badge/Written%20in-C-skyblue?style=flat&logo=c&logoColor=white&labelColor=navy)
 ![Platform](https://img.shields.io/badge/Platform-PlayStation%202-skyblue?style=flat&logo=playstation2&logoColor=white&labelColor=navy)
 ![Toolchain](https://img.shields.io/badge/Toolchain-ps2dev%20%2F%20PS2SDK-skyblue?style=flat&logo=docker&logoColor=white&labelColor=navy)
@@ -721,7 +721,7 @@ To run OPL, you need an entry point for running PS2 titles. You can use everythi
 Repository scripts live in `tools/`; run them from the repository root. Existing
 Makefile targets retain their names and output locations.
 
-Use one of the toolchain images in [the CI matrix](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/5223ff437e151647699c2f70eb24920e5868d1f8/.github/workflows/flavours.yml). Both pinned
+Use one of the toolchain images in [the CI matrix](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f24d7b340c332d3796c3f5016b3f3712cfc34814/.github/workflows/flavours.yml). Both pinned
 and rolling SDK images are supported; the latest SDK is not required. For a reproducible baseline,
 use the `PS2DEVPINNED` image digest from that matrix. From the repository root with Docker available:
 
@@ -860,7 +860,7 @@ With special and sincere thanks to:
 ### The wider Open PS2 Loader team
 
 RiptOPL inherits the work of everyone who built Open PS2 Loader over the years. They are
-credited in full in [CREDITS](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/5223ff437e151647699c2f70eb24920e5868d1f8/CREDITS), and named here so this fork never obscures whose
+credited in full in [CREDITS](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f24d7b340c332d3796c3f5016b3f3712cfc34814/CREDITS), and named here so this fork never obscures whose
 work it is built on:
 
 - **Core developers** — Ifcaro, volca, jimmikaelkael, polo35, izdubar, hominem.te.esse and
@@ -905,4 +905,4 @@ because that upstream work is open for everyone to learn from.
 
 ---
 
-Source: [README.md @ 5223ff437e15](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/5223ff437e151647699c2f70eb24920e5868d1f8/README.md).
+Source: [README.md @ f24d7b340c33](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f24d7b340c332d3796c3f5016b3f3712cfc34814/README.md).

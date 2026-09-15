@@ -314,4 +314,4 @@ Hand testers a **run-pinned nightly.link build**, never a bare artifact link.
 
 ---
 
-Source: [docs/RETROACHIEVEMENTS.md @ 5223ff437e15](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/5223ff437e151647699c2f70eb24920e5868d1f8/docs/RETROACHIEVEMENTS.md).
+Source: [docs/RETROACHIEVEMENTS.md @ f24d7b340c33](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f24d7b340c332d3796c3f5016b3f3712cfc34814/docs/RETROACHIEVEMENTS.md).

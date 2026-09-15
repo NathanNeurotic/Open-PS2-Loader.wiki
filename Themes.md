@@ -74,6 +74,8 @@ chain — so you override only what differs and inherit the rest.
 | `appsMain0…` / `appsInfo0…` | The **apps** device list / info | → `mainN` / `infoN` |
 | `favsMain0…` / `favsInfo0…` | The **Favorites** tab list / info | → `mainN` / `infoN` |
 | `vcdMain0…` / `vcdInfo0…` | A device's **PS1 / VCD** view (toggle with **L3**), plus every PS1 row's cover and info wherever it appears | main: → `appsMainN` → `mainN` · info: → `infoN` |
+| `favsVcdMain0…` / `favsVcdInfo0…` *(opt-in)* | The **Favorites PS1** view, plus PS1 covers and info on the Favorites **All in One** shelf | main: → `vcdMainN` → `appsMainN` → `mainN` · info: → `vcdInfoN` → `infoN` |
+| `favsAppsMain0…` / `favsAppsInfo0…` *(opt-in)* | The **Favorites ELF** view, plus app covers and info on the Favorites **All in One** shelf | main: → `favsMainN` → `mainN` · info: → `favsInfoN` → `infoN` |
 
 The parser reads as many base `main<N>` blocks as you define, then for each slot
 `0…N` resolves every family against that chain. Practically:
@@ -85,6 +87,13 @@ The parser reads as many base `main<N>` blocks as you define, then for each slot
 - The **VCD/PS1** main family falls back to `appsMain` *before* `main`, so a
   PS1 disc with no `vcdMain` blocks automatically uses the square apps box (jewel-case art is square),
   while `vcdInfo` falls back to the rich game `info` page.
+- The **Favorites per-kind** families (`favsVcd*`, `favsApps*`) are **opt-in**: a family
+  exists only if the theme declares at least one of its blocks. They give PS1 and app favorites their own layout,
+  list and cover proportions without touching the device pages. Undeclared slots fall back to the blocks those
+  Favorites views used before. A **cover** is taken from them only where you declared it, so an undeclared cover
+  keeps today's square PS1 or app cover rather than a copy of `favsMain`'s portrait case, and it is only
+  used where the page draws the same kind (a declared Coverflow styles a carousel, never an ItemCover panel). Their lists take
+  none of the four global list slots, and PS1 / app favorites keep sharing their existing cover caches.
 
 ### Mixed lists: the page picks the family, each row picks its own cover
 
@@ -100,8 +109,8 @@ panel, the `Coverflow` carousel — is resolved **per row, by media kind**:
 | Row | Cover drawn from |
 | --- | --- |
 | PS2 disc game | the page's own family — `main2` on a device page, `favsMain2` on Favorites |
-| PS1 / VCD | `vcdMain*` → `appsMain*` → `main*` |
-| App / ELF | `appsMain*` → `main*` |
+| PS1 / VCD | `vcdMain*` → `appsMain*` → `main*`; on Favorites, a cover declared in `favsVcdMain*` first |
+| App / ELF | `appsMain*` → `main*`; on Favorites, a cover declared in `favsAppsMain*` first |
 
 Only the cover is redirected — its `width`/`height`, `overlay`/`overlay2`
 and `default` placeholder. Everything else on the page is untouched, and on a single-kind page the row's
@@ -324,7 +333,8 @@ Rules worth knowing:
 RiptOPL themes are designed to load on regular/upstream OPL and degrade gracefully — one theme can
 serve both. Regular OPL's parser never aborts on fork content: keys it doesn't know
 (`devices=`, `reflection_offset`, `overlay2`,
-`plasma_blend_color`, the entire `favsMain*` and `vcdMain*` families…) are
+`plasma_blend_color`, the entire `favsMain*`, `vcdMain*`, `favsVcdMain*`
+and `favsAppsMain*` families…) are
 simply never read, and unknown element types (`Coverflow`) are skipped without stopping the
 parse. What to expect there:
 
@@ -489,7 +499,11 @@ square art. Define a `vcdMain` Coverflow block to give PS1 covers their own squa
 PS1 games reuse `appsMain` (see §2). More than one of these blocks is live at once on a
 **mixed** list, where each row's cover picks the one for its own media kind — so a theme that
 overrides `favsMain2` should size it as its **PS2** cover and define `vcdMain2` /
-`appsMain2` for the other two kinds, rather than leaving the whole shelf on one shape.
+`appsMain2` for the other two kinds, rather than leaving the whole shelf on one shape. To give PS1 or app
+*favorites* a carousel of their own, declare a Coverflow block in `favsVcdMain*` or
+`favsAppsMain*`: the Favorites PS1 / ELF view draws it, and the All in One shelf uses its cover shape for
+those rows. A Coverflow block in **any** family makes the whole theme a Coverflow theme (Left/Right steps
+through the list on every browse page), so do this in a theme that already uses Coverflow.
 
 A minimal three-family Coverflow setup (the shape the fork's `<Coverflow>` theme uses):
 
@@ -863,5 +877,5 @@ info15:
 
 ---
 
-Source: [themes.html @ 1fdbef0f4ffd](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1fdbef0f4ffd100ba8b40f1a5ad036dd58f8021a/themes.html).
+Source: [themes.html @ 5f70838c8115](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/5f70838c811514d61b076346591268cefc6f594f/themes.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/themes.html).
