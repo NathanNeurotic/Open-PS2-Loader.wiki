@@ -97,5 +97,5 @@ from the PlayStation Store, or RPCS3 on a PC).
 
 ---
 
-Source: [ps3-bc.html @ caf436146034](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/caf436146034eb316d6e51e12448fdcbf2906795/ps3-bc.html).
+Source: [ps3-bc.html @ 1fdbef0f4ffd](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1fdbef0f4ffd100ba8b40f1a5ad036dd58f8021a/ps3-bc.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/ps3-bc.html).

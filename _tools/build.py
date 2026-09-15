@@ -67,12 +67,14 @@ SITE_GROUPS = {
         ("zso", "ZSO", "ZSO format"),
         ("ps3-bc", "PS3-Compatibility", "Backward-compatible PS3"),
         ("credits", "Credits", "Credits and sources"),
+        ("fork-gaps", "Fork-Feature-Gaps", "Features in other forks"),
         ("index", "Project-Overview", "Project overview"),
     ],
 }
 DOCS = {
     "README.md": ("Repository-Guide", "Complete repository guide"),
     "ROLLING_RELEASE.md": ("Release-Reference", "Rolling release reference"),
+    "docs/APA-SAFETY.md": ("APA-Safety", "APA hard disk safety and code 402"),
     "docs/AUTOLAUNCH-GLOBAL-SETTINGS.md": ("Autolaunch", "Autolaunch and global settings"),
     "docs/CONTROLS.md": ("Controls-Reference", "Controls reference"),
     "docs/GSM.md": ("GSM-Reference", "GSM reference"),
@@ -87,6 +89,7 @@ DOCS = {
     "docs/THEME_ENGINE.md": ("Theme-Engine-Reference", "Theme engine: full authoring reference"),
     "docs/VCD.md": ("PS1-Reference", "PS1/VCD reference"),
     "pc/http/README.md": ("HTTP-Conformance", "HTTP server conformance tools"),
+    "pc/apa-recovery/README.md": ("APA-Recovery-Tool", "APA recovery tool"),
 }
 PAIRS = {
     "Controls": "docs/CONTROLS.md", "GSM": "docs/GSM.md", "HTTP": "docs/HTTP.md",
@@ -95,7 +98,7 @@ PAIRS = {
     "PADEMU": "docs/PADEMU.md", "RetroAchievements": "docs/RETROACHIEVEMENTS.md",
     "Themes": "docs/THEME_ENGINE.md", "PS1-Games": "docs/VCD.md",
     "Settings": "docs/INTERFACE.md", "Releases": "ROLLING_RELEASE.md",
-    "Project-Overview": "README.md",
+    "Project-Overview": "README.md", "Internal-HDD": "docs/APA-SAFETY.md",
 }
 SITE_MAP = {name + ".html": page for group in SITE_GROUPS.values() for name, page, _ in group}
 
@@ -266,7 +269,7 @@ and translation maintenance are covered under {link('Languages', 'Languages')}.
 | Run my first PS2 game | {link('Getting started', 'Getting-Started')} |
 | Use USB, MX4SIO or iLink storage | {link('USB, MX4SIO and iLink', 'USB-MX4SIO-and-iLink')} |
 | Use an SD2PSX or compatible MMCE device | {link('MMCE', 'MMCE')} |
-| Use an internal HDD | {link('APA and exFAT HDD', 'Internal-HDD')} |
+| Use an internal HDD | {link('APA and exFAT HDD', 'Internal-HDD')} · {link('Disk safety and code 402', 'APA-Safety')} |
 | Share games from a PC or NAS | {link('SMB', 'SMB')} · {link('UDPFS / UDPBD', 'Network-Boot')} · {link('HTTP', 'HTTP')} |
 | Choose between OPL and Neutrino | {link('Neutrino', 'Neutrino')} · {link('Per-game settings', 'Per-Game-Settings')} |
 | Play PS1 games | {link('POPStarter and Ember', 'PS1-Games')} · {link('Full PS1 reference', 'PS1-Reference')} |

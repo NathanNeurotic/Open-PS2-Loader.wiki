@@ -44,12 +44,14 @@
 - [ZSO format](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/ZSO)
 - [Backward-compatible PS3](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS3-Compatibility)
 - [Credits and sources](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Credits)
+- [Features in other forks](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Fork-Feature-Gaps)
 - [Project overview](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Project-Overview)
 
 **Detailed references**
 
 - [Complete repository guide](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Repository-Guide)
 - [Rolling release reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Release-Reference)
+- [APA hard disk safety and code 402](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/APA-Safety)
 - [Autolaunch and global settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Autolaunch)
 - [Controls reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Controls-Reference)
 - [GSM reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/GSM-Reference)
@@ -64,5 +66,6 @@
 - [Theme engine: full authoring reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Theme-Engine-Reference)
 - [PS1/VCD reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Reference)
 - [HTTP server conformance tools](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/HTTP-Conformance)
+- [APA recovery tool](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/APA-Recovery-Tool)
 
 [Wiki maintenance](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Wiki-Maintenance)

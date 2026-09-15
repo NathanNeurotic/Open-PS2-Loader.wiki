@@ -48,15 +48,15 @@ pad hook having attached.
 ## Where a reset takes you
 
 By default a reset returns you to the RiptOPL browser, started fresh. It does not restore what you had
-selected: **Remember Last Played** (*Settings → Interface*) is a separate setting, off by default,
+selected: **Remember Last Played Game** (*Settings → General \& System*) is a separate setting, off by default,
 and it is what re-selects the last game you ran.
 
-You can send it somewhere else with the **IGR Path** setting (*Settings → General*). Point it at
+You can send it somewhere else with the **IGR Path** setting (*Settings → General \& System*). Point it at
 an ELF and that ELF is booted on reset rather than the browser — a common use is to drop straight back into a
 different launcher or a homebrew menu. The file must live **on a memory card** (`mc0:` or
 `mc1:`); leave the setting blank to return to RiptOPL normally.
 
-If you use MMCE cards, **IGR Bootcard Slot(s)** (*Settings → MMCE*) additionally sends a
+If you use MMCE cards, **IGR Bootcard Slot(s)** (*Settings → Game Sources → MMCE Settings*) additionally sends a
 "switch to bootcard" command to slot 0, slot 1, both, or neither as the reset happens, so the card is already
 back on its boot image by the time the next thing loads. See [MMCE](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/MMCE).
 
@@ -118,7 +118,7 @@ source with `make IGS=1` works too. See [Releases](https://github.com/NathanNeur
 
 **⚠ RetroAchievements and IGS are mutually exclusive**
 
-The RA loader (`RIPTOPL-RA-*.zip`) is deliberately built without `EXTRA_FEATURES`:
+The RA loader (`RIPTOPL-RetroAchievements-*.zip`) is deliberately built without `EXTRA_FEATURES`:
 GSM 1080p plus IGS and RA will not both fit in the console's `ram84` region. You can have
 achievements or in-game screenshots, not both. See [RetroAchievements](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/RetroAchievements).
 
@@ -134,7 +134,7 @@ clicks. The screenshot combination uses **Up**, so it needs no analog mode.
 Try the console power button as a cross-check: if that resets and the pad combination does not, the hook is
 fine and the problem is in the pad half.
 
-**Reset takes me somewhere unexpected.** Check **IGR Path** in *Settings → General*. A stale
+**Reset takes me somewhere unexpected.** Check **IGR Path** in *Settings → General \& System*. A stale
 path left over from an earlier setup will boot that ELF instead of returning to the browser.
 
 **The game resets on its own during play.** A game that uses all four shoulders plus Start or Select in
@@ -154,5 +154,5 @@ normal play can trigger IGR by accident. Set **Mode 6 — Disable IGR** for that
 
 ---
 
-Source: [igr.html @ caf436146034](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/caf436146034eb316d6e51e12448fdcbf2906795/igr.html).
+Source: [igr.html @ 1fdbef0f4ffd](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1fdbef0f4ffd100ba8b40f1a5ad036dd58f8021a/igr.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/igr.html).

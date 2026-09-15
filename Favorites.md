@@ -3,9 +3,9 @@
 Press **R3** on any game or app to star it. A virtual **Favorites** page gathers every starred
 title from every connected device into one list — no matter which drive it lives on.
 
-**ℹ Favorites Start Mode ships Off**
+**ℹ Favorites Page Start Mode ships Off**
 
-The Favorites tab ships **Off** under **Settings → Game Sources → Favorites Start Mode** — set it to
+The Favorites tab ships **Off** under **Settings → Game Sources → Favorites Page Start Mode** — set it to
 **Manual** or **Auto** before the tab appears and R3 does anything. Use **Manual** to show the tab and
 control it yourself, **Auto** to have OPL manage it the same way it manages other device tabs, or
 **Off** to hide the tab and disable R3 entirely.
@@ -16,7 +16,7 @@ control it yourself, **Auto** to have OPL manage it the same way it manages othe
 
 ### Enable the Favorites tab
 
-Open **Settings → Game Sources** and set **Favorites Start Mode** to **Manual** (or **Auto**).
+Open **Settings → Game Sources** and set **Favorites Page Start Mode** to **Manual** (or **Auto**).
 Save settings. A **Favorites** tab now appears alongside your device pages.
 
 ### Star a game
@@ -95,11 +95,11 @@ Favorites has one enable/startup option in **Settings → Game Sources**:
 
 | Setting | Values | Notes |
 | --- | --- | --- |
-| **Favorites Start Mode** | Off / Manual / Auto | **Off** (default) hides the tab and disables R3 entirely. **Manual** shows the tab but does not auto-start into it. **Auto** behaves like Auto mode on a regular device tab. |
+| **Favorites Page Start Mode** | Off / Manual / Auto | **Off** (default) hides the tab and disables R3 entirely. **Manual** shows the tab but does not auto-start into it. **Auto** behaves like Auto mode on a regular device tab. |
 
-**ℹ R3 only works when Favorites Start Mode is on**
+**ℹ R3 only works when Favorites Page Start Mode is on**
 
-When Favorites Start Mode is set to **Off**, pressing R3 does nothing — no star is set and nothing is written
+When Favorites Page Start Mode is set to **Off**, pressing R3 does nothing — no star is set and nothing is written
 to disk. Enable the tab first.
 
 <a name="views"></a>
@@ -182,5 +182,5 @@ because the launch path proxies to the source device entry with all its settings
 
 ---
 
-Source: [favourites.html @ caf436146034](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/caf436146034eb316d6e51e12448fdcbf2906795/favourites.html).
+Source: [favourites.html @ 1fdbef0f4ffd](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1fdbef0f4ffd100ba8b40f1a5ad036dd58f8021a/favourites.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/favourites.html).

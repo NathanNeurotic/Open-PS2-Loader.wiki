@@ -7,7 +7,7 @@ Block Device Manager (BDM).
 
 **i All three ship off — you opt in**
 
-On a fresh install RiptOPL ships with **USB, iLink and MX4SIO all disabled** and **BDM Start Mode** set to
+On a fresh install RiptOPL ships with **USB, iLink and MX4SIO all disabled** and **BDM Devices Start Mode** set to
 **Off** — every device in Game Sources starts off so you enable exactly the hardware your rig has. Turn
 on the transport you use, and set a start mode, in **Game Sources**. Until you do, a fresh install boots
 to the start menu with no game-list tabs at all.
@@ -161,17 +161,17 @@ all games regardless of size. If your drive is FAT32, use USBExtreme for any gam
 ## Enabling devices in Game Sources
 
 Open **Game Sources** from the Settings Index for the start mode and the per-transport toggles. The
-cache and prefix rows are *not* on that screen — they were moved to **General Settings** so Game
+cache and prefix rows are *not* on that screen: they are on **General \& System**, so Game
 Sources is strictly device selection:
 
 | Setting | What it does | Default |
 | --- | --- | --- |
-| **BDM Start Mode** | Off / Manual / Auto — controls when OPL scans for mass devices (Game Sources) | Off |
+| **BDM Devices Start Mode** | Off / Manual / Auto — controls when OPL scans for mass devices (Game Sources) | Off |
 | **USB** | Enable/disable the USB mass storage driver (Game Sources) | Off |
 | **iLink** | Enable/disable the IEEE 1394 SBP-2 driver (Game Sources) | Off |
 | **MX4SIO** | Enable/disable the MX4SIO SD driver (Game Sources) | Off |
-| **BDM Cache** | Read-ahead cache size in sectors (0–32) — **General Settings → Cache \& Storage** | 16 |
-| **BDM Prefix** | Optional subfolder inside the drive root where OPL looks for its folders — **General Settings → Prefix Paths** | (empty) |
+| **BDM Cache** | Read-ahead cache size in sectors (0–32) — **General \& System** | 16 |
+| **BDM Prefix Path** | Optional subfolder inside the drive root where OPL looks for its folders — **General \& System** | (empty) |
 
 **i Start Mode: Off, Manual, Auto**
 
@@ -183,13 +183,17 @@ the scan until you navigate to it — the device is scanned on demand. **Auto** 
 
 ## BDM Prefix
 
-The **BDM Prefix** field lets you store your OPL folder tree inside a subfolder of the drive rather
+The **BDM Prefix Path** setting, on **General \& System**, lets you store your OPL folder tree inside a subfolder of the drive rather
 than at the drive root. For example, setting the prefix to `OPL` tells RiptOPL to look for
 `DVD/`, `CD/`, `CFG/`, etc. inside `mass0:/OPL/` rather than
 directly at `mass0:/`.
 
 The same prefix applies to all BDM mass devices (USB, MX4SIO, iLink, exFAT HDD). Leave it empty to use
 the drive root, which is the most common setup.
+
+With a prefix set, RiptOPL creates its folders **inside the prefix**, including every level of a
+nested one such as `PS2/OPL`, and leaves the drive root alone. Leading and trailing slashes
+are ignored, and backslashes are read as forward slashes.
 
 <a name="multiple-devices"></a>
 
@@ -198,7 +202,7 @@ the drive root, which is the most common setup.
 OPL can enumerate up to 8 BDM slots (`mass0:` through `mass7:`). Each connected
 device occupies one slot. If you have a USB drive in `mass0:` and an MX4SIO card in
 `mass1:`, both appear as separate game lists (with the slot number shown in the tab label). You
-do not need to configure them separately — one **BDM Start Mode** and one **BDM Prefix** applies to all
+do not need to configure them separately — one **BDM Devices Start Mode** and one **BDM Prefix Path** apply to all
 slots.
 
 <a name="troubleshooting"></a>
@@ -208,7 +212,7 @@ slots.
 **Drive is not detected / game list is empty**
 
 - Confirm the correct transport is enabled in **Game Sources** (USB / iLink / MX4SIO).
-- Check that **BDM Start Mode** is not set to **Off**.
+- Check that **BDM Devices Start Mode** is not set to **Off**.
 - Make sure the drive uses an **MBR** partition table (not GPT) and is formatted FAT32 or exFAT.
 - Verify the folder structure — games must be in `DVD/` or `CD/` (case-sensitive).
   If you set a BDM Prefix, games must be under that subfolder.
@@ -247,5 +251,5 @@ is SBP-2 compliant.
 
 ---
 
-Source: [usb.html @ caf436146034](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/caf436146034eb316d6e51e12448fdcbf2906795/usb.html).
+Source: [usb.html @ 1fdbef0f4ffd](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1fdbef0f4ffd100ba8b40f1a5ad036dd58f8021a/usb.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/usb.html).

@@ -35,7 +35,7 @@ exFAT with a GPT partition table instead (see below).
 ### The OPL data partition
 
 RiptOPL only mounts **existing** PFS partitions. It does not create, resize or format an APA
-partition. The selection order is:
+partition (see [Disk safety](#disk-safety)). The selection order is:
 
 1. A usable `hdd_partition` selection in `__common/OPL/conf_hdd.cfg`.
 2. An existing `+OPL` partition.
@@ -165,7 +165,8 @@ namespace alongside any USB/MX4SIO devices.
 
 Format the drive exFAT from your PC before use. Key rules:
 
-- Partition table: **MBR** (up to 2 TB) or **GPT** (larger drives)
+- Partition table: **MBR** (up to 2 TB) or **GPT** (larger drives). On GPT, a partition is found
+  even when an earlier slot in the partition table is empty, for example after deleting the first partition on a PC.
 - Filesystem: **exFAT**
 - Allocation unit size: **Default** — do not choose a custom cluster size
 
@@ -188,9 +189,9 @@ use or reformat and re-copy.
 
 ### Enabling BDM HDD in RiptOPL
 
-### Enable HDD (GPT/MBR)
+### Enable Internal HDD (exFAT)
 
-Go to **Game Sources** and enable **HDD (GPT/MBR)**. On the next boot (or scan) the exFAT HDD mounts into
+In **Settings → Game Sources**, turn **Internal HDD (exFAT)** on and set **BDM Devices Start Mode** to Manual or Auto. On the next boot (or scan) the exFAT HDD mounts into
 the `massN:` namespace and an **HDD Games** tab appears in the game list.
 
 ### Copy your games
@@ -251,6 +252,74 @@ reads its `POPS/usbd.irx.ata` \+ `POPS/usbhdfsd.irx.ata`).
 See [PS1 Games (VCD) — exFAT BDMA equip](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games#bdma) for the complete walkthrough,
 including the BDMA Source setting.
 
+<a name="disk-safety"></a>
+
+## Disk safety and code 402
+
+RiptOPL is a game loader, not a partition manager. On an APA disk it writes only *inside* PFS
+partitions (settings, covers, VMCs) and never edits the APA partition table. That changes a few things
+you may know from older OPL builds:
+
+- **No Delete on the HDD, and no Rename for PS2 games.** Both edited APA partition headers, so
+  the menu no longer offers them. Manage the HDLoader library from a PC with HDL-Dump over
+  [NBD](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/NBD-Server).
+- **A one-game `PP.*` PS1 install can't be renamed**, because it is its own APA partition;
+  RiptOPL says so and changes nothing. Loose VCDs in `__.POPS*` and Ember titles still rename:
+  that is a file write inside their partition.
+- **No formatting, and no creating, deleting or renaming partitions.** The driver refuses all of
+  them, and raw sector writes too.
+- **4Kn drives are refused.** A drive whose *logical* sectors are not 512 bytes gets no disk
+  I/O at all: formatted exFAT it shows **code 500**, formatted APA it is not detected. Ordinary
+  Advanced Format **512e** drives, which is nearly every modern disk, are unaffected.
+- **GPT/APA hybrid disks are left alone.** A disk with a GPT header is treated as GPT and never gets
+  the APA driver, so its APA side does not list.
+- **FAT/exFAT never writes the first 128 MB of an APA disk**, including on APA \+ exFAT hybrids.
+
+**⚠ Code 402, or "Formatted: NO" — do not format the disk**
+
+Code **402** means the HDD answered, but its APA partition table can't be read. The same damage shows
+as **"Connected: YES / Formatted: NO"** in wLaunchELF. Every partition header and every game is almost
+certainly still on the disk; only the start of the partition chain is gone. Formatting is what would
+destroy them. (Code **401** now means the drive really did not answer.)
+
+### Stop writing to the disk
+
+Don't format, "initialize", or run repair tools that write. Every write is a risk until you have a copy.
+
+### Connect it to a PC and image it
+
+Use a SATA/IDE adapter. If you have the space, image the whole disk first, for example with
+`dd` or Win32 Disk Imager's *Read*. At minimum the recovery tool saves the first 4 MB for you.
+
+### Diagnose (read-only)
+
+Get `apa_recover.py` from
+[`pc/apa-recovery`](https://github.com/NathanNeurotic/Open-PS2-Loader/tree/rebuild/main/pc/apa-recovery)
+(Python 3.8 or newer, no extra packages) and run it as root:
+
+```
+python3 apa_recover.py /dev/sdX
+```
+
+On Windows, from an Administrator prompt: `python apa_recover.py \\.\PhysicalDrive2`. Find the
+number in Disk Management; the APA disk shows as unallocated. The report says what is wrong and lists the
+partitions it can find.
+
+### Repair, if it says Repairable
+
+```
+python3 apa_recover.py /dev/sdX --repair
+```
+
+It backs up the first 4 MB, rewrites only the table's root (LBA 0–7), then re-reads the result and
+checks it with the same rules the PS2 driver applies. It refuses GPT hybrids, a chain broken in the
+middle, and anything else it cannot verify.
+
+[docs/APA-SAFETY.md](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/APA-Safety)
+lists every protection and what none of them can cover: other software (wLaunchELF, HDD-OSD, PC tools)
+uses its own driver, and a failing drive fails regardless. None of these protections has been through a
+hardware power-cut test yet.
+
 <a name="apa-vs-exfat"></a>
 
 ## APA/PFS vs. exFAT at a glance
@@ -264,7 +333,7 @@ including the BDMA Source setting.
 | PS1 support | `__.POPS*` (POPSTARTER) and `__.EMBER*` (Ember) APA partitions | `POPS/` \+ BDMA equip, and/or `EMBER/` |
 | Fragmentation risk | None (partition-based) | Yes — add files one at a time |
 | Tool ecosystem | HDL-Dump, pfs-shell, uLaunchELF | Any PC file manager |
-| Enable in RiptOPL | Game Sources → HDD (APA) Start Mode | Game Sources → HDD (GPT/MBR) |
+| Enable in RiptOPL | Game Sources → HDD (APA) Start Mode | Game Sources → Internal HDD (exFAT) |
 
 <a name="notes"></a>
 
@@ -280,7 +349,9 @@ including the BDMA Source setting.
 - On PS3 Backward Compatible units, HDD mode requires CFW with Cobra. See [PS3 BC](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS3-Compatibility).
 - ZSO compressed images are supported on exFAT HDD exactly as on USB. See [ZSO Format](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/ZSO).
 
+**Detailed reference:** [APA hard disk safety and code 402](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/APA-Safety).
+
 ---
 
-Source: [hdd.html @ caf436146034](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/caf436146034eb316d6e51e12448fdcbf2906795/hdd.html).
+Source: [hdd.html @ 1fdbef0f4ffd](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1fdbef0f4ffd100ba8b40f1a5ad036dd58f8021a/hdd.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/hdd.html).

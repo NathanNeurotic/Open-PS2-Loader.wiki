@@ -51,7 +51,9 @@ A language file must be named `lang_<Name>.lng`. RiptOPL takes the text between
 A language that needs characters the default font does not carry — Japanese, Chinese, Korean, Russian,
 Greek, Arabic, Thai — can ship its own font beside it, named to match: `font_<Name>.ttf` or
 `font_<Name>.otf`. RiptOPL loads it automatically when that language is selected, and returns
-to the built-in font when you switch back to English.
+to the built-in font when you switch back to English. The `RIPTOPL-LANGS` pack already includes these
+fonts. Serbian's is the Croatian font, because the built-in font has no `č`, `ć` or
+`đ` and Serbian Latin uses the same letters as Croatian.
 
 <a name="selecting"></a>
 
@@ -74,7 +76,7 @@ Two different things are called "language" in RiptOPL:
 | Setting | What it changes |
 | --- | --- |
 | **Language** (*Settings → Interface*) | The language of **RiptOPL's own menus**. This page. |
-| **OSD Language Settings** (per game, Triangle) | The language, TV aspect and video mode **written into EEPROM as a game boots** — it changes what the *game* sees, not what RiptOPL shows. OPL core only; not available under Neutrino. See [Per-game Settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Per-Game-Settings). |
+| **OSD Settings** (Triangle on a game, or Game Launching → OSD Defaults) | The language, TV aspect and video mode **written into EEPROM as a game boots** — it changes what the *game* sees, not what RiptOPL shows. OPL core only; not available under Neutrino. See [Per-game Settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Per-Game-Settings). |
 
 <a name="troubleshooting"></a>
 
@@ -101,5 +103,5 @@ download the language pack that goes with your build.
 
 ---
 
-Source: [languages.html @ caf436146034](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/caf436146034eb316d6e51e12448fdcbf2906795/languages.html).
+Source: [languages.html @ 1fdbef0f4ffd](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1fdbef0f4ffd100ba8b40f1a5ad036dd58f8021a/languages.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/languages.html).

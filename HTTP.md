@@ -56,7 +56,7 @@ On the PC, run an HTTP server meeting the profile above, with your ISOs under it
 and put a `games.csv` beside them. Docmine17's `http_server.py` does exactly this and defaults to
 port **1100**.
 
-On the console, enable **Network Start Mode → Manual** or **Auto** in **Game Sources**, then open **Settings → Network**:
+On the console, set **Network Connectivity** to **Manual** or **Auto** in **Game Sources**, then open **Settings → Network**:
 
 | Row | What it is |
 | --- | --- |
@@ -216,5 +216,5 @@ then reports a disc error. It will not sit there reconnecting forever.
 
 ---
 
-Source: [http.html @ caf436146034](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/caf436146034eb316d6e51e12448fdcbf2906795/http.html).
+Source: [http.html @ 1fdbef0f4ffd](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1fdbef0f4ffd100ba8b40f1a5ad036dd58f8021a/http.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/http.html).

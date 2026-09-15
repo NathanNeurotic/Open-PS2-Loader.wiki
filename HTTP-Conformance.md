@@ -1,6 +1,6 @@
 # HTTP catalog and range conformance
 
-Phase 1 of [docs/HTTP-INTEGRATION-PLAN.md](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f487d18bd37e269f6eeb41096f1a73ccac7b5da6/docs/HTTP-INTEGRATION-PLAN.md): the contract the
+Phase 1 of [docs/HTTP-INTEGRATION-PLAN.md](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/5223ff437e151647699c2f70eb24920e5868d1f8/docs/HTTP-INTEGRATION-PLAN.md): the contract the
 console client must implement, written down and made executable *before* any of it is ported to C.
 
 Nothing here ships to a PlayStation 2. These are host-side tools.
@@ -71,4 +71,4 @@ not reasoned about.
 
 ---
 
-Source: [pc/http/README.md @ f487d18bd37e](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f487d18bd37e269f6eeb41096f1a73ccac7b5da6/pc/http/README.md).
+Source: [pc/http/README.md @ 5223ff437e15](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/5223ff437e151647699c2f70eb24920e5868d1f8/pc/http/README.md).

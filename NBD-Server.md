@@ -12,7 +12,7 @@ OPL used to ship an HDL server for remote HDD access. NBD supersedes it. The pro
 
 - An internal HDD installed in the PS2 (original or HDD OSD-format is fine; APA layout).
 - A network adapter and Ethernet cable — the same adapter used for SMB or network boot.
-- RiptOPL configured with an IP address: either a static IP or DHCP, set under **Network Config** in the main menu. The PS2's IP address is what you will connect to.
+- RiptOPL configured with an IP address: either a static IP or DHCP, set under **Settings → Network**. The PS2's IP address is what you will connect to.
 - An NBD client installed on the host PC (see the per-OS sections below).
 
 **ℹ Read-only vs read-write**
@@ -200,5 +200,5 @@ The lwNBD source is vendored from [github.com/bignaux/lwNBD](https://github.com/
 
 ---
 
-Source: [nbd.html @ caf436146034](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/caf436146034eb316d6e51e12448fdcbf2906795/nbd.html).
+Source: [nbd.html @ 1fdbef0f4ffd](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1fdbef0f4ffd100ba8b40f1a5ad036dd58f8021a/nbd.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/nbd.html).

@@ -119,4 +119,4 @@ part of this change.
 
 ---
 
-Source: [docs/AUTOLAUNCH-GLOBAL-SETTINGS.md @ f487d18bd37e](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f487d18bd37e269f6eeb41096f1a73ccac7b5da6/docs/AUTOLAUNCH-GLOBAL-SETTINGS.md).
+Source: [docs/AUTOLAUNCH-GLOBAL-SETTINGS.md @ 5223ff437e15](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/5223ff437e151647699c2f70eb24920e5868d1f8/docs/AUTOLAUNCH-GLOBAL-SETTINGS.md).

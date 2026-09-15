@@ -78,7 +78,9 @@ Only the cover is redirected — its `width`/`height`, `overlay`/`overlay2` and 
 Everything else on the page is untouched, and on a single-kind page the row's kind *is* the page's
 kind, so nothing is redirected at all. The same rule picks the info screen's cover from the matching
 `*Info*` family. In a Coverflow carousel the cover **width** stays uniform (so spacing stays even) and
-only the height follows each row's own element aspect.
+only the height follows each row's own element aspect. Every cover stands on the same **bottom edge**
+as a cover of the page's own shape, so portrait and square covers share one baseline and their
+reflections start together.
 
 > The games / apps / favs families share one cover-art cache (deduplicated by `pattern`). The **PS1/VCD
 > view keeps its OWN cover cache**: separate PS2 and PS1 views reuse the device's game *list* indices,
@@ -220,6 +222,7 @@ Set with `type=`. Elements marked **item** redraw when you move the selection.
 | `attribute` | `AttributeText`, `AttributeImage` | The metadata key (§6). |
 | `display` | text | `0` = always (label + value), `1` = only when the value exists, `2` = value only (no label). |
 | `wrap` | text | `1` = word-wrap within `width`/`height`. |
+| `show_run` | `InfoHintText` | **This fork:** `0` hides the Run hint, for a theme that draws its own launch prompt. Back is always shown. Default `1`. |
 | `title` | `AttributeText` | Override the auto label for the attribute. |
 
 ### List extras
@@ -417,7 +420,7 @@ SIO2 bus quiet — those covers still load on selection, as before.
 | `default` | Fallback cover (e.g. `cover`, or `coverapp` for the apps list). |
 | `overlay` + `overlay_*` corners | The case art drawn around each cover (e.g. `case` / `apps_case`). The corners place the cover **inside** the case frame; the engine auto-centers the visible frame and keeps it aspect-correct in both 4:3 and widescreen. |
 | `reflection` | `1` to draw the mirrored reflection below each cover (alpha-faded). |
-| `x`, `y`, `width`, `height` | Position and per-cover size. `width`/`height` should match your case art's pixel size so the overlay corners line up. `y` is the **vertical centerline** of the carousel: every cover is centered on it, whatever its shape, so a mixed shelf (Favorites *All*, a Mixed device page) keeps one horizontal center across portrait and square covers instead of aligning their top edges. |
+| `x`, `y`, `width`, `height` | Position and per-cover size. `width`/`height` should match your case art's pixel size so the overlay corners line up. `y` is the vertical **center of a cover of this element's own shape**. On a mixed shelf (Favorites *All*, a Mixed device page) a cover of another shape stands on that cover's **bottom edge**, so every cover rests on one baseline and the reflections line up. On a single-kind page every cover is this shape, so `y` is simply each cover's center. |
 
 A minimal example (this fork's `<Coverflow>` theme uses values like these):
 
@@ -506,4 +509,4 @@ For a complete, working reference, open the bundled `<OPL>` and `<Coverflow>` th
 
 ---
 
-Source: [docs/THEME_ENGINE.md @ f487d18bd37e](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f487d18bd37e269f6eeb41096f1a73ccac7b5da6/docs/THEME_ENGINE.md).
+Source: [docs/THEME_ENGINE.md @ 5223ff437e15](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/5223ff437e151647699c2f70eb24920e5868d1f8/docs/THEME_ENGINE.md).

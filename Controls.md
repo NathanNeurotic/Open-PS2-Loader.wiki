@@ -5,7 +5,7 @@ game, and at boot.
 
 **ℹ Two settings change what you read below**
 
-**Select button** (*Settings → Interface*) swaps which face button confirms. The tables use
+**Select Button** (*Settings → Controller Settings*) swaps which face button confirms. The tables use
 **Cross \= confirm, Circle \= back**, which is the default everywhere except **Japanese consoles**, where
 RiptOPL starts with Circle as confirm to match the regional convention. If Circle is your select button, swap
 those two everywhere *except* the Settings screens (see the note under [Settings
@@ -194,7 +194,7 @@ See [Troubleshooting](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Tro
 ## Rumble
 
 RiptOPL can give a short vibration when you move the cursor, confirm, or go back. It is controlled by
-**Rumble** in *Settings → Controller*.
+**Controller Vibration in Menus** in *Settings → Controller Settings*.
 
 It needs a **DualShock in analog mode** — with the analog light off the controller has no motors
 available and the setting does nothing. Third-party pads and most adapters vary in whether they report
@@ -207,5 +207,5 @@ This is menu rumble only, and is independent of in-game vibration, which is the 
 
 ---
 
-Source: [controls.html @ caf436146034](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/caf436146034eb316d6e51e12448fdcbf2906795/controls.html).
+Source: [controls.html @ 1fdbef0f4ffd](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1fdbef0f4ffd100ba8b40f1a5ad036dd58f8021a/controls.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/controls.html).

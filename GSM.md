@@ -17,12 +17,12 @@ changes how that picture is scanned out. Expect a cleaner, more stable signal, n
 GSM lives in two places:
 
 - **Per game** — Triangle on a title → **Configure GSM**.
-- **Globally** — *Settings → Display Settings → GSM Defaults*. This is what every game with no GSM
+- **Globally** — **GSM Defaults (All Games)** on *Settings → Game Launching* (also on Interface and General \& System). This is what every game with no GSM
   settings of its own inherits.
 
-The per-game page's first row, **GSM Source**, decides which of those wins:
+The per-game page's first row, **Settings Mode** (stored as `$GSMSource`), decides which of those wins:
 
-| GSM Source | Meaning |
+| Settings Mode | Meaning |
 | --- | --- |
 | **Global** | Ignore this game's GSM keys entirely and follow the global defaults. Selecting it also *removes* the game's stored GSM keys. |
 | **Per Game** | This game's GSM settings apply, as a complete set. |
@@ -101,7 +101,7 @@ game without its own GSM settings inherits.
 The RiptOPL menu never uses GSM, so whatever you set, **you can always get back to the browser and undo
 it**. Which setting to undo depends on where you set it.
 
-**If you set it for one game** (GSM Source \= Per Game), only that title is affected:
+**If you set it for one game** (Settings Mode \= Per Game), only that title is affected:
 
 1. Return to the browser — reset the console if the game has no picture at all.
 2. Triangle on the affected title → **Configure GSM**.
@@ -112,12 +112,12 @@ it**. Which setting to undo depends on where you set it.
 lose the picture at once. That is the wider blast radius the 1080p confirmation warns about:
 
 1. Return to the browser.
-2. *Settings → Display Settings → **GSM Defaults***.
+2. *Settings → Game Launching → **GSM Defaults (All Games)***.
 3. Turn **GSM Selector** off there, or pick a conservative mode, and save.
 
 **ℹ Fixing the global default will not repair a game you broke individually**
 
-A game whose GSM Source is **Per Game** keeps its own settings and ignores the global one. If only some
+A game whose Settings Mode is **Per Game** keeps its own settings and ignores the global one. If only some
 games are affected, check both.
 
 **ℹ If the *menu* has no picture, that is not GSM**
@@ -156,9 +156,9 @@ above are named "PS1 NTSC/PAL" because of the raster they produce, not because t
 
 Two settings are easy to mistake for GSM options:
 
-- **Overscan** (*Settings → Display*) trims the edges of the **RiptOPL menu**, not of games. It
+- **Overscan** (*Settings → Interface*) trims the edges of the **RiptOPL menu**, not of games. It
   is a UI setting and is unrelated to the GSM H-POS/V-POS offsets.
-- **Video Mode** (*Settings → Display*) sets the mode the **menu** runs in. GSM never affects
+- **Video Mode** (*Settings → Interface*) sets the mode the **menu** runs in. GSM never affects
   it.
 
 **Notes for builders**
@@ -183,5 +183,5 @@ In-game screenshots (IGS) require GSM to be enabled — see [In-Game Reset](http
 
 ---
 
-Source: [gsm.html @ caf436146034](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/caf436146034eb316d6e51e12448fdcbf2906795/gsm.html).
+Source: [gsm.html @ 1fdbef0f4ffd](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1fdbef0f4ffd100ba8b40f1a5ad036dd58f8021a/gsm.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/gsm.html).

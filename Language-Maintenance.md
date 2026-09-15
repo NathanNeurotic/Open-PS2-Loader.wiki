@@ -66,10 +66,24 @@ Repeat per language you want to cover. Untranslated languages fall back to Engli
 ## Important: there is **no auto-translator** in the build
 
 `tools/lang_compiler.py` only *merges* translations that already exist in `lng_fork/*.yml`. The
-initial bulk fill of the 32 fork languages was a **one-off external step** (a machine
+initial bulk fill of the 31 fork languages was a **one-off external step** (a machine
 translation pass), not part of this repo's build. So to keep translations current you must
 supply the translated text for `lng_fork/*.yml` yourself (by hand, an external MT tool, or
 an assistant) — the build will not invent it.
+
+## Which languages are built, and adding one
+
+The `TRANSLATIONS` list in the `Makefile` decides which `lang_<Language>.lng` files get built. A
+language exists upstream as `lng_src/<Language>.yml`; to ship it, add its name to that list.
+
+- **Fonts.** A language that needs glyphs the built-in font lacks has a `font_<Language>.ttf` (or
+  `.otf`) in the upstream repo's `thirdparty/` folder. `tools/lng_pack.sh` copies it beside the
+  `.lng` in the `RIPTOPL-LANGS` pack, and the loader picks it up from the same folder.
+- **Serbian** has no font upstream, and the built-in font has no `č`, `ć` or `đ`. Serbian Latin uses
+  exactly Croatian's letters, so `lng_pack.sh` ships `font_Croatian.ttf` as `font_Serbian.ttf`.
+  Check a new language's characters against the built-in font before assuming it needs no font.
+- **Fork strings.** A language with no `lng_fork/<Language>.yml` (Galician and Serbian today) shows
+  the fork's own strings in English until someone adds that file.
 
 ## Building just the languages
 
@@ -89,4 +103,4 @@ see which are still English-only in a given language, run `make languages` and l
 
 ---
 
-Source: [docs/LANGUAGES.md @ f487d18bd37e](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f487d18bd37e269f6eeb41096f1a73ccac7b5da6/docs/LANGUAGES.md).
+Source: [docs/LANGUAGES.md @ 5223ff437e15](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/5223ff437e151647699c2f70eb24920e5868d1f8/docs/LANGUAGES.md).

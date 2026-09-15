@@ -20,7 +20,7 @@ If `RIPTOPL.ELF` is already on your PS2 and booting, skip ahead to
 
 **Which release should I download?**
 
-The **rolling** channel is rebuilt from `rebuild/main` on every push during the rebuild and is intentionally published as GitHub's full, non-pre-release **Latest** release. It may occasionally be unstable. The **Current Fan Favorite Build** is a preserved development snapshot selected after positive feedback; compatibility still varies by setup. Either way, the full installable package zip (`RIPTOPL-<rel>-<sha>.zip`) normally contains four labelled loader folders (the notes identify any omitted best-effort flavour), one canonical `POPS/` folder (including every loose BDMA pair and the iLink `.ilink` pair), `EMBER/`, and normally an extracted `neutrino/` folder (check release notes for download/extraction omissions). No duplicate release-root `POPSTARTER/` folder or embedded BDMA pair is used. The language pack is a separate optional `RIPTOPL-LANGS-*.zip` release asset. See [Releases](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Releases) for details.
+The **rolling** channel is rebuilt from `rebuild/main` on every push during the rebuild and is intentionally published as GitHub's full, non-pre-release **Latest** release. It may occasionally be unstable. The **Current Fan Favorite Build** is a preserved development snapshot selected after positive feedback; compatibility still varies by setup. Either way, the full installable package zip (`RIPTOPL-<version>.zip`) normally contains four labelled loader folders (the notes identify any omitted best-effort flavour), one canonical `POPS/` folder (including every loose BDMA pair and the iLink `.ilink` pair), `EMBER/`, and normally an extracted `neutrino/` folder (check release notes for download/extraction omissions). No duplicate release-root `POPSTARTER/` folder or embedded BDMA pair is used. The language pack is a separate optional `RIPTOPL-LANGS-*.zip` release asset. See [Releases](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Releases) for details.
 
 
 
@@ -49,7 +49,7 @@ A USB drive is the fastest path to a first working game. Format it FAT32 (or exF
 
 ## The OPL folder structure
 
-All folder-based devices — USB, MX4SIO, MMCE, iLink, SMB, and an exFAT HDD — share the same directory layout under a root `OPL/` folder (or at the root of the device, depending on your setup). **RiptOPL creates these folders automatically** the first time it boots and you enable a device — you do not need to create them by hand.
+All folder-based devices — USB, MX4SIO, MMCE, iLink, SMB, and an exFAT HDD — share the same directory layout, at the root of the device (or inside a subfolder, if you set a prefix). **RiptOPL creates these folders automatically** the first time it boots and you enable a device — you do not need to create them by hand.
 
 ```
 DVD/        PS2 DVD games (ISO, ZSO, or USBExtreme ul.* split files)
@@ -66,7 +66,7 @@ APPS/       Homebrew ELF applications
 
 **ℹ APA/PFS HDD is different**
 
-An APA-formatted internal HDD stores games as HDLoader partitions, **not** as files in `DVD/` or `CD/`. The `CFG/`, `ART/`, `VMC/`, `THM/`, `CHT/`, `LNG/`, and `APPS/` folders still apply, but they live under `hdd0:__common/OPL/`. See [Internal HDD](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Internal-HDD) for the full workflow.
+An APA-formatted internal HDD stores games as HDLoader partitions, **not** as files in `DVD/` or `CD/`. The `CFG/`, `ART/`, `VMC/`, `THM/`, `CHT/`, `LNG/`, and `APPS/` folders still apply, but they live in the OPL data partition: at the root of `+OPL`, or in `OPL/` on `__common`. See [Internal HDD](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Internal-HDD#apa-opl-partition) for how the partition is chosen.
 
 ### Supported game image formats
 
@@ -101,10 +101,9 @@ Connect the USB drive to the PS2's USB port, then launch `RIPTOPL.ELF` from your
 
 On a fresh install, enable your storage options under **Game Sources**:
 
-1. Press **Start** to open the main menu.
-2. Navigate to **Game Sources**.
-3. Set **USB Start Mode** to **Auto** (or **Manual**).
-4. Press **Cross** to confirm and return (on Japanese consoles, Circle confirms — the confirm button follows the console's regional convention).
+1. Press **Start**, choose **Settings**, then open **Game Sources**.
+2. Turn **USB** on, and set **BDM Devices Start Mode** to **Auto** (or **Manual**).
+3. Press **OK** to return to the Settings Index, then choose **Save Changes** (on Japanese consoles, Circle confirms — the confirm button follows the console's regional convention).
 
 The game list refreshes and your title should now appear in the Coverflow carousel.
 
@@ -188,5 +187,5 @@ First confirm the game files are in the correct folder on the device: `DVD/` for
 
 ---
 
-Source: [getting-started.html @ caf436146034](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/caf436146034eb316d6e51e12448fdcbf2906795/getting-started.html).
+Source: [getting-started.html @ 1fdbef0f4ffd](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1fdbef0f4ffd100ba8b40f1a5ad036dd58f8021a/getting-started.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/getting-started.html).

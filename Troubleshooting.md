@@ -74,6 +74,23 @@ The menu recovery combo does not clear per-game GSM settings. Open the affected 
 and disable/change its GSM override, or its Neutrino video options for that core. Check global video
 defaults too. Retry with the game's normal output before adding overrides again.
 
+<a name="hdd-code-402"></a>
+
+## Internal HDD — code 402, 500, or "Formatted: NO"
+
+**Code 402:** the HDD answered, but its APA partition table can't be read. wLaunchELF shows the same
+disk as **"Connected: YES / Formatted: NO"**. Your games are almost certainly still on it.
+**Do not format it.** Stop using the disk, then follow the recovery steps under
+[Internal HDD — Disk safety and code 402](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Internal-HDD#disk-safety). Code **401** means the
+drive did not answer at all.
+
+**Code 500:** a drive was not mounted because its sectors are not 512 bytes, as on a 4Kn drive.
+This applies to any USB, iLink, MX4SIO or internal exFAT drive: RiptOPL only reads 512-byte sectors.
+Ordinary 512e drives are unaffected.
+
+**Delete is missing on the HDD, or Rename on an HDD PS2 game:** by design. RiptOPL does not edit
+the APA partition table, so the HDD library is managed from a PC with HDL-Dump.
+
 <a name="vcd-list-empty"></a>
 
 ## PS1/VCD — "my VCDs don't show up" (works elsewhere)
@@ -84,7 +101,7 @@ Work down this ladder; each step isolates a different stage:
 
 ### Does the device page appear at all?
 
-If not, it's the device enables, not VCD. Every device ships **OFF** on a fresh install, so check **Game Sources** first: USB/MX4SIO/iLink need their own toggles on *and* **BDM Start Mode** set to Manual or Auto, and the **internal exFAT** page additionally needs **HDD (GPT/MBR)** ON. The two internal-HDD backends are **no longer mutually exclusive** — APA (HDD start mode) and exFAT/BDM-ATA may both be enabled at once, since one shared ATA stack serves both, so leaving APA on does not suppress the exFAT page.
+If not, it's the device enables, not VCD. Every device ships **OFF** on a fresh install, so check **Game Sources** first: USB/MX4SIO/iLink need their own toggles on *and* **BDM Devices Start Mode** set to Manual or Auto, and the **internal exFAT** page additionally needs **Internal HDD (exFAT)** ON. The two internal-HDD backends are **no longer mutually exclusive** — APA (HDD start mode) and exFAT/BDM-ATA may both be enabled at once, since one shared ATA stack serves both, so leaving APA on does not suppress the exFAT page.
 
 ### Do PS2 ISOs list from the device?
 
@@ -161,7 +178,7 @@ RiptOPL resolves the **BDMA Source** by its block-device **driver**, not by scan
 
 ### Re-apply the equip
 
-With the files in place, open **PS Emulation Settings** from the main menu — BDMA has its own page, it is not under General Settings — set **BDMA Source** / **BDMA Mode**, and save. (The two manual pickers are hidden while **VCD BDMA Apply on Launch** is ON, because that option equips automatically; turn it off to set them by hand.) RiptOPL will copy the modules to `mc?:/POPSTARTER/` and record the equipped state in a marker file (compatible with POPSLoader).
+With the files in place, open **Settings → PS Emulation Settings** — the BDMA rows are on that page, not on General \& System — set **BDMA Source** / **BDMA Mode**, and save. (The two manual pickers are hidden while **VCD BDMA Apply on Launch** is ON, because that option equips automatically; turn it off to set them by hand.) RiptOPL will copy the modules to `mc?:/POPSTARTER/` and record the equipped state in a marker file (compatible with POPSLoader).
 
 **What exactly does "equipping" BDMA do?**
 
@@ -180,7 +197,7 @@ POPSTARTER's built-in path handles ordinary USB FAT32; the other supported block
 - If **PS2/PS1 Game Display** is **PS2** or **PS1**, L3 is completely disabled by design — no hint, sound, notification, pause, or response. Choose **Both (L3)** or **Mixed** on either **Interface** or **PS Emulation Settings** to enable an L3 ring.
 - Under **Both (L3)**, L3 switches PS2 / PS1. Under **Mixed**, it cycles Mixed / PS2 / PS1. A setting change queues the affected lists automatically; a separate restart is not required.
 - If the PS1 list still appears empty, confirm the `*.VCD` files are in a `POPS/` folder at the device root (USB / MMCE / MX4SIO / iLink / SMB) or, for the internal APA HDD, inside the correct `__.POPS` / `__.POPS0`–`__.POPS9` partitions. Files in any other location are not scanned.
-- For exFAT HDD, confirm **HDD (GPT/MBR)** is enabled in **Game Sources** and that the HDD has mounted — the game list should show an **HDD Games** entry. VCDs on the exFAT HDD live in `massN:/POPS/`.
+- For exFAT HDD, confirm **Internal HDD (exFAT)** is enabled in **Game Sources** and that the HDD has mounted — the game list should show an **HDD Games** entry. VCDs on the exFAT HDD live in `massN:/POPS/`.
 
 **i UDPFS / UDPBD are Ember-only PS1 pages**
 
@@ -246,5 +263,5 @@ Boot combos only. For every button RiptOPL responds to — the game list, menus,
 
 ---
 
-Source: [troubleshooting.html @ caf436146034](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/caf436146034eb316d6e51e12448fdcbf2906795/troubleshooting.html).
+Source: [troubleshooting.html @ 1fdbef0f4ffd](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1fdbef0f4ffd100ba8b40f1a5ad036dd58f8021a/troubleshooting.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/troubleshooting.html).

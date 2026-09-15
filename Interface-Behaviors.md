@@ -9,7 +9,7 @@ For the button map, see [CONTROLS.md](https://github.com/NathanNeurotic/Open-PS2
 
 ## Folder browsing
 
-**Settings → Interface → Browse Folders in Game List.** Off by default.
+**Settings → General & System → Browse Folders in Game List.** Off by default.
 
 With it on, subfolders of `CD/` and `DVD/` appear in the game list as browsable entries instead of
 the loader flattening everything into one long list.
@@ -40,8 +40,8 @@ Turning the setting on simply has no effect on those pages.
 
 ## Parental lock
 
-**Settings → Parental Lock Settings.** Sets a password that must be entered before configuration can
-be changed.
+**Parental Lock Password**, on **Settings → General & System**. Sets a password that must be entered
+before configuration can be changed. Leave it blank to disable the lock.
 
 ### What it actually gates
 
@@ -125,4 +125,4 @@ volume. See [THEME_ENGINE.md](https://github.com/NathanNeurotic/Open-PS2-Loader/
 
 ---
 
-Source: [docs/INTERFACE.md @ f487d18bd37e](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f487d18bd37e269f6eeb41096f1a73ccac7b5da6/docs/INTERFACE.md).
+Source: [docs/INTERFACE.md @ 5223ff437e15](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/5223ff437e151647699c2f70eb24920e5868d1f8/docs/INTERFACE.md).

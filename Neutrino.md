@@ -16,14 +16,20 @@ The **Loader Core** selector, the **Neutrino Device** picker, the structured **L
 
 ## 1\. Install Neutrino
 
-Neutrino is **not bundled** with OPL — you supply the ELF. Place it on a memory card in **all-caps** at one of these paths; OPL checks them in order:
+The release package includes a complete `neutrino/` folder: copy the whole folder to a
+device OPL searches. A memory card is the zero-config choice, but it is the **last** place OPL looks,
+not the first. The full order is:
 
-| Priority | Path |
+| Priority | Where OPL looks |
 | --- | --- |
-| 1 | `mc0:NEUTRINO/neutrino.elf` |
-| 2 | `mc1:NEUTRINO/neutrino.elf` |
+| 1 | The device type chosen in **Neutrino Device** (**Settings → Game Launching**), when it is not *Auto* |
+| 2 | A custom path in the `neutrino_path` key of `settings_riptopl.cfg` (see below) |
+| 3 | The active game's own device: `<games prefix>/neutrino/`, then `<device root>/neutrino/` |
+| 4 | The internal **APA HDD**'s OPL data partition, while the HDD is started (see below) |
+| 5 | `mc0:` / `mc1:`: `NEUTRINO/neutrino.elf` and its lowercase / `NEUTRINO.ELF` variants |
 
-Auto-detection also checks a handful of lowercase and `NEUTRINO.ELF` spelling variants on `mc0:` and `mc1:` (e.g. `mc0:/neutrino/neutrino.elf`, `mc0:/neutrino/NEUTRINO.ELF`, etc.) so minor capitalisation differences are tolerated.
+A miss on the device you picked falls through to the automatic tiers. The exception is **Game's Device**,
+which only looks on the game's own device and reports "not found" instead of falling back.
 
 The **internal APA HDD** is also searched, through the OPL data partition OPL has already mounted — the same partition NHDDL resolves for its own `hdd0:/<OPL partition>/neutrino/neutrino.elf` rule (read from `hdd0:__common/OPL/conf_hdd.cfg`, with `+OPL` or `__common/OPL` as fallbacks). In practice that means one of these two layouts, with nothing to configure:
 
@@ -38,7 +44,7 @@ If none of those paths exist when you launch a game set to the Neutrino core, OP
 
 ### Custom Neutrino ELF path
 
-You can override the lookup entirely: **Settings → General Settings → Neutrino ELF Path**. When that field is set and the file exists it takes priority over every candidate above. Leave it blank to use the auto-detection. The in-app text editor caps at 31 visible characters; for a longer path, set `neutrino_path` directly in `settings_riptopl.cfg` — OPL reads and uses the full string at launch regardless of how it was entered.
+You can override the lookup entirely with the `neutrino_path` key in `settings_riptopl.cfg`; there is no menu row for it. When it is set and the file exists it takes priority over every candidate above. Leave it out to use the auto-detection. To pick a device type instead, use **Neutrino Device** on **Settings → Game Launching**.
 
 ### Network boot exception
 
@@ -48,9 +54,9 @@ The [UDPBD / UDPFS](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Netwo
 
 ## 2\. Pick the core per game
 
-### Open Compatibility Settings
+### Open Game Settings
 
-Highlight a game and open **Game Settings → Compatibility Settings**.
+Highlight a game, press **Triangle** and choose **Game Settings**.
 
 ### Set Loader Core
 
@@ -133,7 +139,7 @@ OPL always builds the **mandatory Neutrino arguments** automatically from the ga
 | `-gc=<modes>` | Only when OPL compat modes are set for the game |
 | `-dbc` | Only when **Debug Colors** is enabled |
 | `-logo` | Only when **PS2 Logo** is enabled |
-| `-gsm=<mode>` | Only when a **Neutrino Video** mode resolves — the per-game picker, or the global **Settings → Neutrino Video** default when the per-game picker is “Default” (see §5) |
+| `-gsm=<mode>` | Only when a **Neutrino Video** mode resolves — the per-game picker, or the global **Settings → Game Launching → Neutrino Video** default when the per-game picker is “Default” (see §5) |
 | `-mc0=<path>` / `-mc1=<path>` | Only when a per-game VMC is configured for that slot |
 
 <a name="extra-args"></a>
@@ -142,8 +148,8 @@ OPL always builds the **mandatory Neutrino arguments** automatically from the ga
 
 On top of the auto-built arguments you can pass **extra Neutrino flags** in two places. Both sets are appended after the auto-built arguments; global first, then per-game, so a game can extend or override the global defaults.
 
-- **Global (every Neutrino launch):** **Settings → General Settings → Neutrino Launch Args** — config key `neutrino_args` in `settings_riptopl.cfg`.
-- **Per game (one title only):** **Game Settings → Compatibility Settings → Neutrino Launch Args** — config key `$NeutrinoArgs` in the game's `.cfg`.
+- **Global (every Neutrino launch):** **Settings → Game Launching → Neutrino Advanced Arguments** — config key `neutrino_args` in `settings_riptopl.cfg`.
+- **Per game (one title only):** **Triangle → Game Settings → Neutrino Launch Args** — config key `$NeutrinoArgs` in the game's `.cfg`.
 
 Arguments are space-separated. Example:
 
@@ -153,13 +159,13 @@ Arguments are space-separated. Example:
 
 **ℹ Editing long argument strings**
 
-Both the global and per-game Neutrino Launch Args open a **structured sub-screen** (see below) whose individual fields each hold up to 31 visible characters. If you need a longer value in a single field, edit `neutrino_args` (global, in `settings_riptopl.cfg`) or `$NeutrinoArgs` (per game, in the game's `.cfg`) directly — OPL reads and forwards the full string at launch. The editor preserves every field you do not touch at its full stored length, so opening and closing the dialog never truncates a hand-edited value.
+Both the global Neutrino Advanced Arguments and the per-game Neutrino Launch Args open a **structured sub-screen** (see below) whose individual fields each hold up to 31 visible characters. If you need a longer value in a single field, edit `neutrino_args` (global, in `settings_riptopl.cfg`) or `$NeutrinoArgs` (per game, in the game's `.cfg`) directly — OPL reads and forwards the full string at launch. The editor preserves every field you do not touch at its full stored length, so opening and closing the dialog never truncates a hand-edited value.
 
 <a name="args-subscreen"></a>
 
 ### Structured Neutrino Args sub-screen
 
-Both the **global** Neutrino Launch Args entry (**Settings → General Settings → Neutrino Launch Args**) and the **per-game** field (**Game Settings → Compatibility Settings → Neutrino Launch Args**) are buttons that open the *same* companion sub-screen. It breaks the argument string into named fields — Quick Boot (`-qb`), Debug Colors (`-dbc`), PS2 Logo (`-logo`), Working Dir (`-cwd`), Config (`-cfg`), Boot ELF (`-elf`), ATA0 Image (`-ata0`), ATA0 ID (`-ata0id`), ATA1 Image (`-ata1`), plus a free-form **Extra** field — reassembles them in a valid canonical order with `--b` kept last, and writes the result back as a single flat string: the global into `neutrino_args`, the per-game value into `$NeutrinoArgs` (each game edited independently).
+Both the **global** entry (**Settings → Game Launching → Neutrino Advanced Arguments**) and the **per-game** field (**Triangle → Game Settings → Neutrino Launch Args**) are buttons that open the *same* companion sub-screen. It breaks the argument string into named fields — Quick Boot (`-qb`), Debug Colors (`-dbc`), PS2 Logo (`-logo`), Working Dir (`-cwd`), Config (`-cfg`), Boot ELF (`-elf`), ATA0 Image (`-ata0`), ATA0 ID (`-ata0id`), ATA1 Image (`-ata1`), plus a free-form **Extra** field — reassembles them in a valid canonical order with `--b` kept last, and writes the result back as a single flat string: the global into `neutrino_args`, the per-game value into `$NeutrinoArgs` (each game edited independently).
 
 | Field | Argument emitted | Notes |
 | --- | --- | --- |
@@ -186,7 +192,7 @@ The canonical reassembly order is: `-qb` → `-dbc` → `-logo` → `-cwd` → `
 
 ## 5\. Per-game Neutrino Video (-gsm)
 
-When a game's Loader Core is set to **Neutrino**, a **Neutrino Video** picker appears in **Compatibility Settings**. This is the Neutrino-side stand-in for the OPL GSM panel (which is an OPL-core-only feature and is greyed under Neutrino). The picker maps to Neutrino's `-gsm` flag:
+When a game's Loader Core is set to **Neutrino**, a **Neutrino Video** picker appears in **Game Settings**. This is the Neutrino-side stand-in for the OPL GSM panel (which is an OPL-core-only feature and is greyed under Neutrino). The picker maps to Neutrino's `-gsm` flag:
 
 | Picker value | Neutrino flag emitted |
 | --- | --- |
@@ -196,7 +202,7 @@ When a game's Loader Core is set to **Neutrino**, a **Neutrino Video** picker ap
 | 1080i x1 | `-gsm=1080ix1` |
 | 1080i x2 | `-gsm=1080ix2` |
 | 1080i x3 | `-gsm=1080ix3` |
-| Default | *follows the global **Settings → Neutrino Video** value (no per-game key saved)* |
+| Default | *follows the global **Settings → Game Launching → Neutrino Video** value (no per-game key saved)* |
 
 **Global default:** the same picker also exists in **Settings** (with its GSM-comp half). Games whose per-game picker is “Default” follow it — so one global change forces e.g. `-gsm=1080ix3` for every Neutrino game. An explicit per-game value — *including Off* — overrides the global.
 
@@ -217,7 +223,7 @@ The picker is the *default* source for `-gsm`. If you manually type `-gsm=<value
 
 ### Mode 7 — fix IOP buffer overrun (`-gc=7`)
 
-The compat modes list contains a Neutrino-only entry: **Mode 7 (Fix IOP Buffer Overrun)**. This maps to `-gc=7` and targets a small class of games that overrun an IOP buffer during loading. It is greyed out when the Loader Core is set to `<OPL>` (the inverse of Modes 4 and 6, which are greyed under Neutrino). Enable it from the compat modes screen inside Compatibility Settings when the game's core is Neutrino.
+The compat modes list contains a Neutrino-only entry: **Mode 7**. This maps to `-gc=7` and targets a small class of games that overrun an IOP buffer during loading. It is greyed out when the Loader Core is set to `<OPL>` (the inverse of Modes 4 and 6, which are greyed under Neutrino). Enable it in **Game Settings** when the game's core is Neutrino.
 
 <a name="core-aware-settings"></a>
 
@@ -230,9 +236,9 @@ The per-game settings screen adapts to the **Loader Core** chosen for each title
 - **Neutrino Launch Args** and **Neutrino Video** picker are active and editable.
 - **Compat Modes 4 (Skip Videos) and 6 (Disable IGR)** are greyed — these are OPL ee-core features with no Neutrino equivalent. OPL never forwards them.
 - **Mode 7** is available (Neutrino-only; see above).
-- **DL Defaults** is greyed — it pulls OPL bitmask data that does not map to `-gc`.
-- **GSM, Cheats, PADEMU, OSD Language** panels show a "not used with the Neutrino core" message instead of dead controls. Use the Neutrino Video picker for video forcing.
-- **VMC** and the rest of **Compatibility** remain fully available — VMC is passed to Neutrino as `-mc0`/`-mc1` arguments on BDM devices (USB/iLink/MX4SIO/exFAT HDD/UDPBD), MMCE and UDPFS. The one exception is **APA HDD**: Neutrino has no APA/pfs backing store to open the `.bin` from, so the game boots *without* the VMC and OPL shows a warning (the OPL core honors the same card normally). See [VMC with the Neutrino core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Virtual-Memory-Cards#neutrino-vmc).
+- **Download Defaults** is greyed — it pulls OPL bitmask data that does not map to `-gc`.
+- The **Configure GSM**, **Cheat Settings**, **Controller Emulation** and **OSD Settings** screens show a "not used with the Neutrino core" message instead of dead controls. Use the Neutrino Video picker for video forcing.
+- **VMC** and the rest of **Game Settings** remain fully available — VMC is passed to Neutrino as `-mc0`/`-mc1` arguments on BDM devices (USB/iLink/MX4SIO/exFAT HDD/UDPBD), MMCE and UDPFS. The one exception is **APA HDD**: Neutrino has no APA/pfs backing store to open the `.bin` from, so the game boots *without* the VMC and OPL shows a warning (the OPL core honors the same card normally). See [VMC with the Neutrino core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Virtual-Memory-Cards#neutrino-vmc).
 - **UDPBD / UDPFS games** have no OPL core backend, so the Loader Core selector is locked to Neutrino for them and cannot be changed.
 
 ### When Loader Core \= \<OPL\>
@@ -271,5 +277,5 @@ Full setup, server instructions, and the UDPBD vs UDPFS protocol comparison are 
 
 ---
 
-Source: [neutrino.html @ caf436146034](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/caf436146034eb316d6e51e12448fdcbf2906795/neutrino.html).
+Source: [neutrino.html @ 1fdbef0f4ffd](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1fdbef0f4ffd100ba8b40f1a5ad036dd58f8021a/neutrino.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/neutrino.html).

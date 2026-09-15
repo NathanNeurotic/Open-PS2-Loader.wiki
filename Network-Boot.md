@@ -1,14 +1,14 @@
 # Network Boot (SMB / UDP)
 
-UDPFS and UDPBD stream PS2 games from a PC and require Neutrino. Set **Network Start Mode** (Off / Manual / Auto) in **Game Sources**, then choose **Protocol** in **Network**. The picker contains SMB / UDPFS / UDPBD / HTTP. SMB and [HTTP](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/HTTP) use OPL's own core; HTTP has separate setup and limits.
+UDPFS and UDPBD stream PS2 games from a PC and require Neutrino. Set **Network Connectivity** (Off / Manual / Auto) in **Game Sources**, then choose **Protocol** in **Network**. The picker contains SMB / UDPFS / UDPBD / HTTP. SMB and [HTTP](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/HTTP) use OPL's own core; HTTP has separate setup and limits.
 
 **ℹ Four rows, Off by default**
 
 The old **Network Boot** ON/OFF toggle and the separate **Net Boot Protocol** picker are retired
-placeholders. The network is now four rows: row 1 **Network Start Mode** is an **Off / Manual / Auto**
-start mode and defaults to **Off** (no network device); row 2 **Protocol** chooses
-**SMB / UDPFS / UDPBD / HTTP** and greys while row 1 is Off; rows 3 and 4 (**SMB Version** and
-**Access**) qualify the chosen protocol. UDPFS needs a static PS2 IP and a matching
+placeholders. The network is now four rows. **Network Connectivity**, on Game Sources, is an
+**Off / Manual / Auto** start mode and defaults to **Off** (no network device). On the Network page,
+**Protocol** chooses **SMB / UDPFS / UDPBD / HTTP**, and **SMB Version** and **Access**
+qualify the chosen protocol. UDPFS needs a static PS2 IP and a matching
 PC-side server. Pick a protocol only when you have those pieces in place. Local devices
 (USB / internal HDD / MMCE) are independent and browse alongside whichever network protocol you choose.
 
@@ -16,7 +16,7 @@ PC-side server. Pick a protocol only when you have those pieces in place. Local 
 
 ## The Network rows
 
-**Game Sources** holds **Network Start Mode**. **Network** holds **Protocol**, **SMB Version** and **Access**. The SMB version is editable for SMB. Access is Files/IMG for UDPFS, locked to Files for SMB/HTTP and IMG for UDPBD. The first protocol can start while the NIC is unused; switching an already loaded protocol requires restarting RiptOPL.
+**Game Sources** holds **Network Connectivity**. **Network** holds **Protocol**, **SMB Version** and **Access**. The SMB version is editable for SMB. Access is Files/IMG for UDPFS, locked to Files for SMB/HTTP and IMG for UDPBD. The first protocol can start while the NIC is unused; switching an already loaded protocol requires restarting RiptOPL.
 
 | Choice | Wire protocol | On the PS2 | PC server | Core |
 | --- | --- | --- | --- | --- |
@@ -77,8 +77,7 @@ it mandates packet signing that this tree does not implement.
 
 **⚠ Your server must speak the dialect you pick**
 
-An SMBv1-only server lists **nothing** under **SMB2** — including the bundled
-`pc/smbserver/smbserver_opl.py`, which is SMBv1 only. If your share stops listing after you
+An SMBv1-only server lists **nothing** under **SMB2**. If your share stops listing after you
 switch to SMB2, switch back to SMBv1 or point RiptOPL at a server that speaks SMB2.
 
 <a name="udpfs-vs-udpfsbd"></a>
@@ -181,10 +180,10 @@ the RiptOPL source tree into your `neutrino/config/` folder.
 ## Requirements
 
 - **Static PS2 IP address** (UDPFS only). The UDPFS IOP modules (both Files and IMG)
-  have no DHCP client — they read the IP set in **Settings → Network Config** and use it
-  directly. If DHCP is currently on there, RiptOPL warns you when you select UDPFS in Game
-  Sources. (SMB can use DHCP or a static IP; it keeps its own address/port/share/credentials fields
-  on the Network Config page, hidden automatically when UDPFS is selected.)
+  have no DHCP client — they read the IP set in **Settings → Network** and use it
+  directly. If DHCP is currently on there, RiptOPL warns you when you select UDPFS as the
+  Protocol. (SMB can use DHCP or a static IP; it keeps its own address/port/share/credentials fields
+  on the Network page, hidden automatically when UDPFS is selected.)
 - **PC-side UDPFS server running on the same LAN**, matching the Access mode you chose.
   RiptOPL does **not** embed one. Open the package's `PS2-Servers.url` shortcut or visit
   [PS2 Servers](https://github.com/NathanNeurotic/PS2-Servers) for the maintained UDPFS /
@@ -216,20 +215,20 @@ the RiptOPL source tree into your `neutrino/config/` folder.
 
 ### Set a static IP on the PS2 (UDPFS only)
 
-For UDPFS (either access mode), go to **Settings → Network Config** and set a fixed
+For UDPFS (either access mode), go to **Settings → Network** and set a fixed
 IP address, subnet mask, and gateway; turn DHCP **off**. The UDPFS IOP modules read this address at
 module-load time and have no way to acquire a lease later. (SMB can stay on DHCP if you prefer.)
 
 ### Pick your Network Protocol (and Access)
 
-In **Settings → Game Sources**, set **Network Start Mode** (row 1\) to **Manual** or
-**Auto**, then set **Protocol** (row 2\) to **SMB**, **UDPFS**, or **UDPBD**; set row 1 back
-to **Off** to disable networking. When Protocol \= **SMB**, pick the **SMB Version** — **SMBv1**
+In **Settings → Game Sources**, set **Network Connectivity** to **Manual** or
+**Auto**. Then, on **Settings → Network**, set **Protocol** to **SMB**, **UDPFS**, or
+**UDPBD**. Set Network Connectivity back to **Off** to disable networking. When Protocol \= **SMB**, pick the **SMB Version** — **SMBv1**
 (default) or **SMB2**. The **Access** row (**Files** / **IMG**) is always present, but it is
 only free to change under **UDPFS**: under SMB it is locked to **Files** and under UDPBD to
 **IMG**, greyed in both cases. Because the PS2 has a single
 NIC, choosing one excludes the others automatically. Save settings. When UDPFS is selected, SMB's server / port / share / credentials fields on the
-Network Config page are hidden automatically. Switching between Files and IMG needs an OPL restart to
+Network page are hidden automatically. Switching between Files and IMG needs an OPL restart to
 take effect (only one UDPFS backend can bind the transport per boot).
 
 ### Start the PC server
@@ -296,9 +295,8 @@ The PS2 has a single Ethernet adapter (SMAP), and every network transport — SM
 loads a SMAP driver on it. Only one can own the adapter at a time, so RiptOPL exposes them as
 mutually exclusive **values of one Protocol row** rather than independent toggles. That replaces the
 old model, where a separate **Network Boot** toggle and an **Ethernet (SMB)** mode had to be greyed
-against each other. The four rows still interlock live, but only downward: **Network Start Mode**
-(row 1\) gates the rest — while it is **Off**, **Protocol**, **SMB Version** and **Access**
-are all greyed — and the chosen protocol then qualifies its own sub-rows (SMB Version is live only under
+against each other. **Network Connectivity** decides whether the stack starts at all, and on the Network page the chosen
+protocol qualifies its own sub-rows (SMB Version is live only under
 SMB; Access is free only under UDPFS, and is value-locked to **Files** under SMB and to **IMG**
 under UDPBD). Switching between SMB, UDPFS and UDPBD is just changing the **Protocol** value and
 saving. (The same one-transport-per-boot rule is why Access \= Files vs IMG is a config-time choice,
@@ -316,7 +314,7 @@ These values are stored in `settings_riptopl.cfg`.
 | Key | Type | Default | Meaning |
 | --- | --- | --- | --- |
 | `network_protocol` | int (0–4) | `0` | **Authoritative selector.** User-facing: `0`\=Off, `1`\=SMB, `2`\=UDPFS (Access \= Files). `3`\=UDPFSBD is the internal value for Access \= IMG — the picker maps both `2` and `3` onto the single "UDPFS" menu entry, and the **Access** row picks between them. `4`\=UDPBD is a **first-class value** for the retained UDPBD (SUDPBDv2) choice: it is **preserved as-is on load**, never migrated, so users still on the old `udpbd-server` keep it. |
-| `net_start_mode` | int (0–2) | `0` | Row 1 **Network Start Mode**: `0`\=Off, `1`\=Manual, `2`\=Auto. Reconciled with `network_protocol` on load — a protocol of Off forces this to Off, and a live protocol with an Off (or out-of-range) start mode is floored to Manual. |
+| `net_start_mode` | int (0–2) | `0` | **Network Connectivity**: `0`\=Off, `1`\=Manual, `2`\=Auto. Reconciled with `network_protocol` on load — a protocol of Off forces this to Off, and a live protocol with an Off (or out-of-range) start mode is floored to Manual. |
 | `smb_dialect` | int (0/1) | `0` | Row 3 **SMB Version**: `0`\=SMBv1 (default), `1`\=SMB2. Only meaningful while the protocol is SMB; the value is kept (not reset) when the row is greyed. SMB3 is reserved internally and is not a selectable value. |
 | `enable_udpbd` | bool (0/1) | `0` | **Legacy back-compat shadow** (superseded by `network_protocol`). Still dual-written: `1` whenever the protocol resolves to UDPFSBD (IMG) *or* UDPBD — both block-device transports set it. |
 | `net_boot_protocol` | int (0/1) | `0` | **Legacy back-compat shadow** (superseded). Derived from the selector; only meaningful when the legacy `enable_udpbd=1`. Selecting **UDPBD** sets `enable_udpbd=1` with the classic UDPBD encoding, so a fresh UDPBD config still produces the legacy UDPBD shadow values. |
@@ -327,7 +325,7 @@ into `network_protocol` itself (`2` \= Files, `3` \= IMG). RiptOPL
 writes the legacy `enable_udpbd` / `net_boot_protocol` / `eth_mode`
 keys alongside the new one (a dual-write) purely so older builds can still read the config;
 `network_protocol` is the source of truth. The PS2 IP address used by the UDPFS IOP modules is
-read from the standard Network Config fields (the same ones SMB uses); there are no protocol-specific
+read from the standard Network page fields (the same ones SMB uses); there are no protocol-specific
 network keys.
 
 <a name="folder-layout"></a>
@@ -373,11 +371,11 @@ in IMG mode, only standard ISO images work.
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
 | No network games list appears | Network Protocol is Off, or the IOP module failed to load (no network link at boot). | Check **Game Sources → Network Protocol** is **Manual** or **Auto** (not Off), and that **Protocol** is set to your chosen transport. Verify the PS2 has a physical Ethernet link before power-on. |
-| "needs a static PS2 IP" warning when selecting UDPFS | DHCP is enabled in Network Config. | Go to **Settings → Network Config**, disable DHCP, and enter a static IP. |
-| List appears but game list is empty | PC server not running, wrong IP, or the server is in a different mode than the Access you selected. | Confirm the server is running. Confirm the PS2 IP in Network Config matches the server's expected client address. Confirm the **Access** mode matches the server flag (`-fsroot` for Files, `-bdpath` for IMG). |
-| Game launches but immediately crashes or freezes | `neutrino.elf` not found, wrong `ip=` in the Neutrino toml, or server disconnect mid-launch. | Verify `neutrino.elf` exists (bundled `neutrino/` folder or the custom Neutrino ELF Path). Check the `ip=` line in the active mode's toml (`neutrino/config/bsd-udpfs.toml` for Files, `bsd-udpfsbd.toml` for IMG) matches your PS2's static IP. Keep the PC server running throughout play. |
+| "needs a static PS2 IP" warning when selecting UDPFS | DHCP is enabled on the Network page. | Go to **Settings → Network**, disable DHCP, and enter a static IP. |
+| List appears but game list is empty | PC server not running, wrong IP, or the server is in a different mode than the Access you selected. | Confirm the server is running. Confirm the PS2 IP on the Network page matches the server's expected client address. Confirm the **Access** mode matches the server flag (`-fsroot` for Files, `-bdpath` for IMG). |
+| Game launches but immediately crashes or freezes | `neutrino.elf` not found, wrong `ip=` in the Neutrino toml, or server disconnect mid-launch. | Verify `neutrino.elf` exists (bundled `neutrino/` folder or the custom `neutrino_path`). Check the `ip=` line in the active mode's toml (`neutrino/config/bsd-udpfs.toml` for Files, `bsd-udpfsbd.toml` for IMG) matches your PS2's static IP. Keep the PC server running throughout play. |
 | UDPFS IMG game fails but Files works (or vice-versa) | For IMG: `bsd-udpfsbd.toml` missing from the Neutrino config folder, or the server is in the wrong mode for the Access you selected. (Switching Files ↔ IMG also needs an OPL restart.) | Use the bundled Neutrino folder from the RiptOPL release (it contains `config/bsd-udpfsbd.toml` pre-injected). If you installed Neutrino manually, copy `neutrino/bsd-udpfsbd.toml` from the RiptOPL source into `neutrino/config/`. Make sure the server runs with `-bdpath` for IMG (block) or `-fsroot` for Files (filesystem), and that you restarted OPL after switching Access. |
-| Existing UDPBD setup stopped working after updating | The **Protocol** row is set to something other than **UDPBD** (UDPBD is wire-incompatible with UDPFS, so a UDPFS pick won't talk to `udpbd-server`). | Set **Game Sources → Protocol** back to **UDPBD** (with **Network Start Mode** on **Manual** or **Auto**) and keep running the same `udpbd-server` on the PC — a config saved as UDPBD is preserved as-is, never migrated. (Alternatively, switch to **UDPFS** and run `udpfsd` instead — but that is a different protocol and server.) |
+| Existing UDPBD setup stopped working after updating | The **Protocol** row is set to something other than **UDPBD** (UDPBD is wire-incompatible with UDPFS, so a UDPFS pick won't talk to `udpbd-server`). | Set **Network → Protocol** back to **UDPBD** (with **Network Connectivity** on **Manual** or **Auto**) and keep running the same `udpbd-server` on the PC — a config saved as UDPBD is preserved as-is, never migrated. (Alternatively, switch to **UDPFS** and run `udpfsd` instead — but that is a different protocol and server.) |
 
 For further reading see [Neutrino Core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino) (per-game settings,
 launch args) and [SMB (network share)](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/SMB) (the SMB protocol in depth, which uses
@@ -385,5 +383,5 @@ the OPL built-in core and does not require Neutrino).
 
 ---
 
-Source: [network-boot.html @ caf436146034](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/caf436146034eb316d6e51e12448fdcbf2906795/network-boot.html).
+Source: [network-boot.html @ 1fdbef0f4ffd](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1fdbef0f4ffd100ba8b40f1a5ad036dd58f8021a/network-boot.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/network-boot.html).

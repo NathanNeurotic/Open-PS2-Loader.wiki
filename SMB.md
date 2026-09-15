@@ -77,9 +77,9 @@ Copy PS2 ISOs into `DVD\` (for DVD games) or `CD\` (for CD-ROM games). USBExtrem
 
 <a name="network-settings"></a>
 
-## 2\. Configure Network Settings in OPL
+## 2\. Configure the Network page in OPL
 
-In RiptOPL, go to **Settings → Network Settings**. This dialog has two sections: the PS2's own network identity, and the share address.
+In RiptOPL, go to **Settings → Network**. The page has two sections: the PS2's own network identity, and the share address.
 
 <a name="ps2-ip"></a>
 
@@ -89,10 +89,10 @@ In RiptOPL, go to **Settings → Network Settings**. This dialog has two section
 | --- | --- |
 | **IP address type** | **Static** or **DHCP**. Static is recommended — it avoids re-needing to update the settings when your router assigns a different lease. |
 | **IP Address** | The PS2's IP address (e.g. `192.168.0.10`). Grayed out when DHCP is selected. |
-| **Subnet Mask** | Typically `255.255.255.0` for a home /24 network. |
+| **Mask** | Typically `255.255.255.0` for a home /24 network. |
 | **Gateway** | Your router's IP (e.g. `192.168.0.1`). |
 | **DNS Server** | Usually the same as the gateway, or your ISP/public DNS. Not required for SMB itself (which connects by IP), but needed if DHCP negotiation touches DNS. |
-| **Eth. Link Mode** | Leave on **Auto** unless your switch forces a specific speed/duplex. Options: Auto, 100Mbps Full-Duplex, 100Mbps Half-Duplex, 10Mbps Full-Duplex, 10Mbps Half-Duplex. |
+| **Ethernet Link Mode** | Leave on **Auto** unless your switch forces a specific speed/duplex. Options: Auto, 100Mbps Full-Duplex, 100Mbps Half-Duplex, 10Mbps Full-Duplex, 10Mbps Half-Duplex. |
 
 <a name="share-address"></a>
 
@@ -102,14 +102,14 @@ In RiptOPL, go to **Settings → Network Settings**. This dialog has two section
 | --- | --- |
 | **Address Type** | **IP Address** or **NetBIOS**. For most setups use IP address — it connects directly without name resolution. NetBIOS lets you type a Windows machine name (e.g. `MYPC`) but requires the PS2 to resolve the name first; if the name lookup fails, OPL cannot connect at all. |
 | **Address** | Either the server's IPv4 address (e.g. `192.168.0.5`) or its NetBIOS name (up to 15 characters, e.g. `MYPC`), depending on Address Type. |
-| **Port** | RiptOPL defaults to **1111**, but the client and server must match. [PS2 Servers](https://github.com/NathanNeurotic/PS2-Servers) currently defaults to **1111**; enter the value its launcher displays. Standard Samba/native SMB commonly uses port 445\. Network Settings opens with advanced options on, so the Port field is always visible and editable. |
-| **Share** | The share name, e.g. `PS2SMB`. This is the name you gave the share on the server — not a path. Default is `PS2SMB`. |
-| **User** | The username to log on with. Default is `GUEST`. For a guest/public share leave this as-is. For a password-protected share enter the correct account name. |
+| **Port** | RiptOPL defaults to **1111**, but the client and server must match. [PS2 Servers](https://github.com/NathanNeurotic/PS2-Servers) currently defaults to **1111**; enter the value its launcher displays. Standard Samba/native SMB commonly uses port 445\. The Network page opens with Advanced Options on, so the Port field is editable straight away. |
+| **Share** | The share name, e.g. `PS2SMB`. This is the name you gave the share on the server — not a path. A fresh RiptOPL install defaults to `games`. |
+| **User** | The username to log on with. A fresh install defaults to `guest`. For a guest/public share leave this as-is. For a password-protected share enter the correct account name. |
 | **Password** | Leave empty for no-password shares. For password-protected shares OPL first asks the loaded SMB driver to pre-hash the password. The SMBv1 driver does that and sends the hash; the SMB2 driver declines, because its own NTLMSSP exchange wants the password verbatim — so OPL hands it over as-is and the driver still turns it into an NTLM response rather than putting it on the wire in the clear. |
 
 **ℹ Subfolder prefix (ETH Prefix)**
 
-If your share contains more than one OPL layout — for example you have multiple consoles sharing one NAS share — you can point OPL at a subfolder inside the share. Set **ETH Prefix Path** under **Settings → General Settings → Prefix Paths** (config key `eth_prefix`) to the subfolder name. OPL will prepend that path to every read/write inside the share. Leave it empty to use the share root directly.
+If your share contains more than one OPL layout — for example you have multiple consoles sharing one NAS share — you can point OPL at a subfolder inside the share. Set **ETH Prefix Path** on **Settings → General \& System** (config key `eth_prefix`) to the subfolder name. OPL will prepend that path to every read/write inside the share. Leave it empty to use the share root directly.
 
 <a name="save-connect"></a>
 
@@ -121,14 +121,14 @@ After filling in the fields, press **OK** to save. The dialog also has a **Recon
 
 ## 3\. Enable SMB in Game Sources
 
-Network Settings stores the *how* (address, credentials). **Game Sources** stores the *whether* — open **Settings → Game Sources**. The network block is **four separate rows**, not one combined picker. For SMB you set the first row to Manual or Auto, the second to SMB, and the third to the dialect your server speaks:
+The **Network** page stores the *how*: protocol, address and credentials. **Game Sources** stores the *whether*. For SMB, set **Network Connectivity** on Game Sources to Manual or Auto, then on the Network page set **Protocol** to SMB and **SMB Version** to the dialect your server speaks:
 
 | Row | Values | What it does |
 | --- | --- | --- |
-| **Network Start Mode** | Off / Manual / Auto | The network *start mode*, using the same three options as every other device. **Off** loads no network transport at all and greys out the three rows below it. **Manual** registers the **ETH Games** tab and connects when you navigate into it — boot stays fast and you only pay the connection cost on entry. **Auto** brings the stack up during startup instead. |
-| **Protocol** | SMB / UDPFS / UDPBD / HTTP | Which transport owns the single Ethernet adapter. **SMB** is the network-share client documented on this page; UDPFS and UDPBD select Network Boot instead — see [Network Boot](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot). |
-| **SMB Version** | SMBv1 / SMB2 | Which SMB dialect to speak. **SMBv1** is the default. Live only while **Protocol** is SMB, and greyed out otherwise — but the value is kept, so detouring through UDPFS and back does not silently reset you to SMBv1. See [SMB Version](#smb-version) below. |
-| **Access** | Files / IMG | Only meaningful for UDPFS. Under **SMB** it is locked to **Files** and greyed out; under UDPBD it is locked to **IMG**. You never need to touch it for an SMB setup. |
+| **Network Connectivity** (Game Sources) | Off / Manual / Auto | The network *start mode*, using the same three options as every other device. **Off** loads no network transport at all. **Manual** registers the **ETH Games** tab and connects when you navigate into it — boot stays fast and you only pay the connection cost on entry. **Auto** brings the stack up during startup instead. |
+| **Protocol** (Network) | SMB / UDPFS / UDPBD / HTTP | Which transport owns the single Ethernet adapter. **SMB** is the network-share client documented on this page; UDPFS and UDPBD select Network Boot instead — see [Network Boot](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot). |
+| **SMB Version** (Network) | SMBv1 / SMB2 | Which SMB dialect to speak. **SMBv1** is the default. Live only while **Protocol** is SMB, and greyed out otherwise — but the value is kept, so detouring through UDPFS and back does not silently reset you to SMBv1. See [SMB Version](#smb-version) below. |
+| **Access** (Network) | Files / IMG | Only meaningful for UDPFS. Under **SMB** it is locked to **Files** and greyed out; under UDPBD it is locked to **IMG**. You never need to touch it for an SMB setup. |
 
 **ℹ SMB is interlocked with Network Boot**
 
@@ -196,11 +196,11 @@ Launching a PS1 game over SMB has one extra requirement: POPSTARTER needs its ow
 
 The release package ships a `POPSTARTER/` folder containing the four network IRX modules POPSTARTER needs for SMB: `smbman.irx`, `ps2ip.irx`, `ps2smap.irx`, and `ps2dev9.irx`. Copy them to `mc0:/POPSTARTER/` (or `mc1:/POPSTARTER/`). OPL checks for all four on one card before an SMB VCD launch and warns you rather than hanging if any are missing. OPL does not install them for you.
 
-### Write the POPSTARTER network config
+### Set up the POPSTARTER network config
 
-Enable **Settings → Network Settings → Write POPSTARTER Network Config** (off by default). When you save Network Settings with this enabled, OPL mirrors the IP address and share values you just entered directly into `mc?:/POPSTARTER/IPCONFIG.DAT` and `mc?:/POPSTARTER/SMBCONFIG.DAT`, in the exact format POPSTARTER expects. You do not need to edit those files by hand.
+Open **POPSTARTER Network Settings**, from **Settings → Network** or **Settings → PS Emulation Settings**. It edits POPSTARTER's own `mc?:/POPSTARTER/IPCONFIG.DAT` and `SMBCONFIG.DAT` in the format POPSTARTER expects, so you do not need to edit those files by hand.
 
-The write is free-space-gated and truncation-safe — it will not corrupt the memory card even if the card is nearly full. If writing fails, OPL shows an error message.
+The screen shows what those files already contain, or says none were found. **Import from SMB POPS Directory** copies both from the connected share's `POPS` folder. On OK, only the values you changed are written, to the card the existing files came from, and replacing an existing configuration asks first. On a first setup, with neither file on the card, saving the SMB values writes `IPCONFIG.DAT` too, as DHCP unless a complete static IP is entered. If writing fails, OPL shows an error message.
 
 **⚠ The PS1 leg is SMBv1 regardless of the SMB Version row**
 
@@ -210,7 +210,7 @@ For deeper PS1 coverage — cover art by PS1 disc ID, the four **PS2/PS1 Game Di
 
 **Does the BDMA exFAT equip apply to SMB?**
 
-No. The BDMA equip copies block-device driver modules for POPSTARTER to use when reading an exFAT drive. SMB is a pure network path — there is no block device involved. The BDMA Mode and BDMA Source settings in General Settings have no effect on an SMB VCD launch. The only prerequisite for PS1 over SMB is the four network IRX modules above plus the POPSTARTER network config files.
+No. The BDMA equip copies block-device driver modules for POPSTARTER to use when reading an exFAT drive. SMB is a pure network path — there is no block device involved. The BDMA Mode and BDMA Source settings on PS Emulation Settings have no effect on an SMB VCD launch. The only prerequisite for PS1 over SMB is the four network IRX modules above plus the POPSTARTER network config files.
 
 
 
@@ -235,13 +235,13 @@ The two approaches serve different use cases: SMB lets any device on the LAN (NA
 | --- | --- |
 | OPL shows "Network startup error: CONN" or similar | The PS2 cannot reach the server. Check: server IP is correct, server is on and reachable, the server answers the dialect selected in **SMB Version**, no firewall is blocking the configured port, and the PS2 IP is valid. With PS2 Servers, copy the protocol-specific IP and port shown by its launcher rather than assuming RiptOPL's default 1111\. |
 | OPL shows "LOGON" error | Wrong username or password. Try `GUEST` / empty password for a guest share, or confirm the account credentials. Check that the Samba user (if Linux) has been added with `smbpasswd`. |
-| OPL shows "SHARE" error (open share failed) | The share name does not match. Verify the exact share name on the server (case-sensitive on Linux). The default OPL share name is `PS2SMB`. |
+| OPL shows "SHARE" error (open share failed) | The share name does not match. Verify the exact share name on the server (case-sensitive on Linux). RiptOPL's default share name is `games` (stock OPL uses `PS2SMB`). |
 | Game list is empty even after connecting | Check that ISOs are in the correct subfolder (`DVD\` or `CD\`) and that the user has read access to those folders. On Windows, NTFS permissions and share permissions are separate — verify both. |
 | ETH Games tab lists nothing at all after switching to SMB2 | Almost always a dialect mismatch: the server only speaks SMBv1. The session does not negotiate down, so nothing is listed. Set **Game Sources → SMB Version** back to **SMBv1** (required for the bundled PS2 Servers SMBv1 server), or point OPL at a server that speaks SMB2. If you just changed the row and nothing moved at all, restart OPL — see below. |
 | Changing SMB Version appears to do nothing | The SMB module chain loads once per boot and the in-game reader latches its dialect when the game starts, so the new dialect only applies after a restart if a network stack was already up this session. OPL shows a restart notice in that case; save and restart OPL. |
 | Games load slowly or stutter | Wired Ethernet is strongly recommended. If using a media bridge or powerline adapter, test with a direct cable run first. Neither dialect compresses or caches on OPL's side; all disc reads go across the wire in real time. |
 | DHCP fails / no IP assigned | OPL waits up to 30 seconds for a valid DHCP lease. If it times out, it logs "Unable to get valid IP address via DHCP." Switch to a static IP if your DHCP server is slow or if the PS2's MAC is not being offered a lease. |
-| PS1 VCD launch fails or hangs | Check that the four SMB IRX modules (`smbman.irx`, `ps2ip.irx`, `ps2smap.irx`, `ps2dev9.irx`) are present in `mc?:/POPSTARTER/`, and that the network config files (`IPCONFIG.DAT`, `SMBCONFIG.DAT`) have been written. Use the **Write POPSTARTER Network Config** toggle in Network Settings. Note that this leg is SMBv1 whatever **SMB Version** is set to, so the server must still answer SMBv1 for PS1 VCDs. |
+| PS1 VCD launch fails or hangs | Check that the four SMB IRX modules (`smbman.irx`, `ps2ip.irx`, `ps2smap.irx`, `ps2dev9.irx`) are present in `mc?:/POPSTARTER/`, and that the network config files (`IPCONFIG.DAT`, `SMBCONFIG.DAT`) have been written. Set them up from **POPSTARTER Network Settings** on **Settings → Network**. Note that this leg is SMBv1 whatever **SMB Version** is set to, so the server must still answer SMBv1 for PS1 VCDs. |
 | Windows: share works from PC but PS2 cannot connect | Use [PS2 Servers](https://github.com/NathanNeurotic/PS2-Servers) instead of enabling Windows' built-in SMB1 feature, and match the IP, port, share and credentials shown by its launcher. Confirm its firewall rule allows the selected SMB port on your private LAN. |
 
 <a name="config-keys"></a>
@@ -262,8 +262,8 @@ The PS2's network identity and the share address are stored in `conf_network.cfg
 | `smb_share_nb_addr` | NetBIOS name of the server (used when `smb_share_use_nbns=1`) |
 | `smb_ip` | Server IP address (used when `smb_share_use_nbns=0`) |
 | `smb_port` | SMB TCP port (default `1111`) |
-| `smb_share` | Share name (default `PS2SMB`) |
-| `smb_user` | Login username (default `GUEST`) |
+| `smb_share` | Share name (default `games`) |
+| `smb_user` | Login username (default `guest`) |
 | `smb_pass` | Password (empty for no-password shares) |
 
 Two more keys affect SMB but live in `settings_riptopl.cfg` rather than `conf_network.cfg`, because they belong to OPL's own settings rather than to the share address:
@@ -275,7 +275,7 @@ Two more keys affect SMB but live in `settings_riptopl.cfg` rather than `conf_ne
 
 **What about eth\_prefix / ETH Prefix?**
 
-The `eth_prefix` key (set via **General Settings → Prefix Paths → ETH Prefix Path**) is stored in `settings_riptopl.cfg`, not in `conf_network.cfg`. When non-empty, OPL appends it (plus a backslash) between the share root and every path it constructs — so `smb0:PS2\DVD\game.iso` instead of `smb0:DVD\game.iso`. Use this if the share hosts multiple setups and OPL's root is not the share root.
+The `eth_prefix` key (set via **Settings → General \& System → ETH Prefix Path**) is stored in `settings_riptopl.cfg`, not in `conf_network.cfg`. When non-empty, OPL appends it (plus a backslash) between the share root and every path it constructs — so `smb0:PS2\DVD\game.iso` instead of `smb0:DVD\game.iso`. Use this if the share hosts multiple setups and OPL's root is not the share root.
 
 
 
@@ -299,5 +299,5 @@ The `eth_prefix` key (set via **General Settings → Prefix Paths → ETH Prefix
 
 ---
 
-Source: [smb.html @ caf436146034](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/caf436146034eb316d6e51e12448fdcbf2906795/smb.html).
+Source: [smb.html @ 1fdbef0f4ffd](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1fdbef0f4ffd100ba8b40f1a5ad036dd58f8021a/smb.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/smb.html).

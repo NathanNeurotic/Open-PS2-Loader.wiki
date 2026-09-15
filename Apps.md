@@ -58,7 +58,7 @@ boot=RIPTOPL.ELF
 
 **ℹ `argv1` and the per-app settings screen**
 
-`argv1` shares storage with the per-app **Alternate Startup** field, so an argument set in
+`argv1` shares storage with the per-app **Custom ELF** field (`$AltStartup`), so an argument set in
 `title.cfg` shows up there and can be edited from the console. When a folder-based entry and a
 legacy entry resolve to the same ELF, the folder-based one donates its `argv1` to the legacy entry
 if that entry has none of its own.
@@ -145,5 +145,5 @@ positions the other entries rely on. Remove the extra line yourself if you do no
 
 ---
 
-Source: [apps.html @ caf436146034](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/caf436146034eb316d6e51e12448fdcbf2906795/apps.html).
+Source: [apps.html @ 1fdbef0f4ffd](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1fdbef0f4ffd100ba8b40f1a5ad036dd58f8021a/apps.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/apps.html).

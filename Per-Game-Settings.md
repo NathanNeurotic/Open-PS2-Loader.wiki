@@ -10,15 +10,16 @@ and the loader core independently for each game — without touching any other t
 
 Highlight a game in any list and press the **Triangle** button. A small menu drops down with these entries:
 
-- **Compatibility Settings** — compatibility modes, Loader Core, Neutrino args \& video, DMA mode, Game ID, Alt-Startup
+- **Game Settings** — Loader Core, DMA Mode, Game ID, Custom ELF, compatibility modes, Neutrino args \& video
 - **Cheat Settings** — enable/disable PS2RD cheats for this title
-- **GSM Settings** — per-game video-mode override (OPL core only)
-- **VMC** — assign Virtual Memory Cards to slot 1 and slot 2
-- **PADEMU Settings** — DualShock 3 / DualShock 4 pad emulation (OPL core only)
-- **OSD Language Settings** — per-game OSD language override (OPL core only)
+- **Configure GSM** — per-game video-mode override (OPL core only)
+- **Configure VMC** — assign Virtual Memory Cards to slot 1 and slot 2
+- **Controller Emulation** — DualShock 3 / DualShock 4 pad emulation (OPL core only)
+- **Controller Macros** — analog slow-down, axis invert and turbo speed
+- **OSD Settings** — per-game OSD language, screen size and video mode (OPL core only)
 - **Save Changes** — write the current settings to `CFG/`
 - **Test Changes** — launch the game immediately with the current (unsaved) settings
-- **Remove All Settings** — delete per-game (and optionally global) config entries for this title
+- **Remove Settings** — delete per-game (and optionally global) config entries for this title
 
 **i Config file location**
 
@@ -29,9 +30,9 @@ RiptOPL / OPL / wOPL builds that read from the same device; only the master sett
 
 <a name="compatibility-settings"></a>
 
-## Compatibility Settings
+## Game Settings
 
-The Compatibility Settings screen is the main per-game workhorse. It is split into several sections.
+The **Game Settings** screen, the first entry in the Triangle menu, is the main per-game workhorse. It is split into several sections.
 
 <a name="loader-core"></a>
 
@@ -43,7 +44,7 @@ The **Loader Core** picker selects which engine launches this title:
 | --- | --- |
 | `<OPL>` | Pin this title to OPL's built-in EE core. |
 | `Neutrino` | Hand the game off to an external `neutrino.elf`. See [Neutrino Core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino). |
-| `Default` | Make no per-game choice — follow the global **Settings → General Settings → Default Loader Core** value. This is what a title shows while it has no saved `$CoreLoader` key, so it is the state every game starts in. |
+| `Default` | Make no per-game choice — follow the global **Settings → Game Launching → Default Loader Core** value. This is what a title shows while it has no saved `$CoreLoader` key, so it is the state every game starts in. |
 
 Config key: `$CoreLoader` — no key is written while the picker reads **Default**.
 The screen adapts immediately when you change this picker — see
@@ -70,8 +71,8 @@ Core is Neutrino. They are greyed under `<OPL>`.
   a free-form Extra field) reassembled in a valid order with `--b` last. Stored in config key
   `$NeutrinoArgs` as a single flat string (e.g. `-mt=dvd`). Each sub-field holds 31
   visible characters; for a longer single value, edit `$NeutrinoArgs` in the `.cfg`
-  directly — OPL forwards the full value at launch. A global default is set in **Settings → General
-  Settings → Neutrino Launch Args**; per-game args are appended after it.
+  directly — OPL forwards the full value at launch. A global default is set in **Settings → Game
+  Launching → Neutrino Advanced Arguments**; per-game args are appended after it.
 - **Neutrino Video** — structured picker for Neutrino's `-gsm` video-mode flag.
   Config key: `$NeutrinoVideo`.
 - **Neutrino GSM Compatibility** — the `:c` field-flipping half of `-gsm`, for
@@ -91,7 +92,7 @@ Core is Neutrino. They are greyed under `<OPL>`.
 | 1080i x1 | `-gsm=1080ix1` | Force 1080i |
 | 1080i x2 | `-gsm=1080ix2` | Force 1080i |
 | 1080i x3 | `-gsm=1080ix3` | Force 1080i — the community "1080p impression" setting |
-| Default | *(nothing per-game)* | Removes `$NeutrinoVideo` entirely, so the title follows the global **Settings → General Settings → Neutrino Video** value |
+| Default | *(nothing per-game)* | Removes `$NeutrinoVideo` entirely, so the title follows the global **Settings → Game Launching → Neutrino Video** value |
 
 See [Neutrino Core §5](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino#neutrino-video) for the same table with the global
 default explained.
@@ -110,6 +111,13 @@ Seven toggle switches control low-level loading behavior. OPL stores them as a b
 `$Compatibility`; under the Neutrino core the set that maps to Neutrino's `-gc`
 flag is forwarded automatically.
 
+**ℹ Some games start with a mode already on**
+
+A few titles are known to need a mode and default to it until you save your own choice. Today that is
+**Pro Evolution Soccer 2** (`SLES_511.14`), which defaults to **Accurate Reads** so its streamed
+audio plays correctly. The screen shows the default ticked. Untick it and save to turn it off, or use
+**Remove Settings** to return to the default.
+
 | Mode | Label | What it does | Core |
 | --- | --- | --- | --- |
 | 1 | Accurate Reads | Use a slower but more accurate CD/DVD read path. Fixes some games that fail with the fast default reads. | OPL \+ Neutrino (`-gc`) |
@@ -124,7 +132,7 @@ flag is forwarded automatically.
 
 When the Loader Core is Neutrino, OPL converts the compatibility bitmask to Neutrino's
 `-gc=<value>` format, forwarding modes 1, 2, 3, 5, and 7 (mode 4 and mode 6 have
-no Neutrino equivalent and are silently skipped). The **DL Defaults** button — which downloads
+no Neutrino equivalent and are silently skipped). The **Download Defaults** button — which downloads
 OPL-bitmask compatibility data from the network — is greyed under the Neutrino core because
 that data does not map to `-gc`.
 
@@ -139,11 +147,11 @@ picker is hidden for devices that do not support DMA (USB, SMB, MMCE, etc.).
 
 <a name="game-id-alt-startup"></a>
 
-### Game ID \& Alt-Startup
+### Game ID \& Custom ELF
 
 **Game ID** (`$DNAS`) stores the hexadecimal startup ID used to look up the game in the
 OPL compatibility database. Use **Load from Disc** to read it automatically from an inserted disc, or
-type it manually. **Alt-Startup** (`$AltStartup`) overrides the ELF that is executed at boot —
+type it manually. **Custom ELF** (`$AltStartup`) overrides the ELF that is executed at boot —
 useful for multi-disc sets or non-standard disc layouts. Both fields are 31 characters maximum in the
 on-screen editor.
 
@@ -188,28 +196,28 @@ For the cheat file format and a full how-to, see [Cheats](https://github.com/Nat
 
 <a name="gsm"></a>
 
-## GSM Settings
+## Configure GSM
 
 **GSM** (Game Screen Mode) forces a specific video output mode for a game — useful for titles that
 output an unusual or unsupported signal. The per-game GSM screen is an **OPL core feature**; it is not
 available under Neutrino.
 
-If the game's Loader Core is set to Neutrino, opening GSM Settings displays the message
+If the game's Loader Core is set to Neutrino, opening Configure GSM displays the message
 *"This setting is not used with the Neutrino core."* Use the **Neutrino Video** picker on the
-Compatibility Settings screen instead.
+Game Settings screen instead.
 
-The GSM screen is covered in full on the [GSM Video Modes](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/GSM) page: the GSM Source
+The GSM screen is covered in full on the [GSM Video Modes](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/GSM) page: the Settings Mode
 (Global / Per Game / Per Game \+ Global), all 30 modes, the three-step confirmation on 1080p, Emulate FIELD
 Flipping, and how to recover a game that loses the picture.
 
 <a name="pademu"></a>
 
-## PADEMU Settings
+## Controller Emulation
 
 **PADEMU** enables DualShock 3 and DualShock 4 controller emulation for a game. It is an
 **OPL core feature** and is not available under Neutrino.
 
-If the game's Loader Core is set to Neutrino, opening PADEMU Settings displays the message
+If the game's Loader Core is set to Neutrino, opening Controller Emulation displays the message
 *"This setting is not used with the Neutrino core."*
 
 DualSense / DualShock 5 (USB) support is off in the default builds, but you do not have to build it
@@ -221,13 +229,13 @@ modes, per-port emulation and vibration, multitap, and the fake-DS3 workaround.
 
 <a name="osd-language"></a>
 
-## OSD Language Settings
+## OSD Settings
 
 OPL can patch the OSD language, TV aspect ratio, and video output mode written into EEPROM during
-game boot via the per-game **OSD Language Settings** screen. This is an **OPL core feature**;
+game boot via the per-game **OSD Settings** screen. This is an **OPL core feature**;
 it is not available under Neutrino.
 
-If the game's Loader Core is set to Neutrino, opening OSD Language Settings displays the message
+If the game's Loader Core is set to Neutrino, opening OSD Settings displays the message
 *"This setting is not used with the Neutrino core."*
 
 <a name="core-aware-adaptation"></a>
@@ -245,7 +253,7 @@ will be silently ignored at launch.
 | Mode 4 — Skip Videos | **Active** | Greyed (no Neutrino equivalent) |
 | Mode 6 — Disable IGR | **Active** | Greyed (no Neutrino equivalent) |
 | Mode 7 — Fix IOP buffer overrun | Greyed (no OPL effect) | **Active** |
-| DL Defaults button | **Active** | Greyed (OPL bitmask data, not -gc) |
+| Download Defaults button | **Active** | Greyed (OPL bitmask data, not -gc) |
 | Cheats panel | **Active** | Shows "not used with Neutrino core" |
 | GSM panel | **Active** | Shows "not used with Neutrino core" |
 | PADEMU / Pad Macro panels | **Active** | Shows "not used with Neutrino core" |
@@ -279,7 +287,7 @@ Launches the game immediately using whatever is currently loaded in the Game Set
 including any unsaved edits. Use this to verify a compatibility tweak before committing it to disk.
 If the settings turn out to work, follow up with **Save Changes**.
 
-### Remove All Settings
+### Remove Settings
 
 Prompts you to choose what to delete:
 
@@ -335,5 +343,5 @@ on the same drive.
 
 ---
 
-Source: [per-game-settings.html @ caf436146034](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/caf436146034eb316d6e51e12448fdcbf2906795/per-game-settings.html).
+Source: [per-game-settings.html @ 1fdbef0f4ffd](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1fdbef0f4ffd100ba8b40f1a5ad036dd58f8021a/per-game-settings.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/per-game-settings.html).

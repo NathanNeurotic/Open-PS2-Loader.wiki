@@ -18,8 +18,9 @@ PADEMU is compiled in by default, so stock builds have it.
 
 ## Setting it up
 
-PADEMU is configured per game: Triangle on a title → **PADEMU Settings**. The first row, **PADEMU
-Source**, chooses between **Global** (follow the defaults set in *Settings*) and **Per Game**
+PADEMU is configured per game: Triangle on a title → **Controller Emulation**. The first row, **Settings
+Mode**, chooses between **Global** (follow the defaults set in *Settings → Controller Settings →
+Controller Emulation*) and **Per Game**
 (this title's own settings). See [Per-game Settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Per-Game-Settings).
 
 | Option | What it does |
@@ -83,7 +84,7 @@ connected (USB vs BT).
 
 **No vibration.** Vibration is per port and only becomes available once that port's Emulation is on.
 Confirm the port is right, then that vibration is enabled on it. This is separate from the menu's own
-**Rumble** setting, which is about the RiptOPL browser rather than the game — see
+**Controller Vibration in Menus** setting, which is about the RiptOPL browser rather than the game — see
 [Controls](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Controls#rumble).
 
 **A Bluetooth controller will not pair.** Confirm the adapter is one PADEMU supports and is plugged into
@@ -96,5 +97,5 @@ Emulation itself is on.
 
 ---
 
-Source: [pademu.html @ caf436146034](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/caf436146034eb316d6e51e12448fdcbf2906795/pademu.html).
+Source: [pademu.html @ 1fdbef0f4ffd](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1fdbef0f4ffd100ba8b40f1a5ad036dd58f8021a/pademu.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/pademu.html).

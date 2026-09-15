@@ -72,12 +72,10 @@ The device prefix is `mmce0:/` (slot 0\) or `mmce1:/` (slot 1). In
 
 ## Where the MMCE settings live
 
-MMCE is configured across **three** pages of the RiptOPL main menu. **MMCE Start Mode** stays in
-**Game Sources**, alongside the other device start modes. The MMCE tuning rows — **Slot**,
-**IGR Bootcard Slot(s)**, **Send GameID on Launch**, **Wait Cycles after /ACK low** and
-**Use Timeout Alarms** — moved out to their own **Settings → MMCE Settings** page.
-**MMCE Prefix Path** is on a third page: **Settings → General Settings**, under the
-**Prefix Paths** group with the BDM and ETH prefixes.
+**MMCE Start Mode** is in **Settings → Game Sources**, alongside the other device start
+modes. Everything else is on the **MMCE Settings** screen, opened from the **MMCE Settings** row just
+below it: **MMCE Slot**, **IGR Bootcard Slot(s)**, **Send GameID on Launch**,
+**Wait cycles after /ACK low**, **Use timeout alarms** and **MMCE Prefix Path**.
 
 <a name="start-mode"></a>
 
@@ -110,8 +108,7 @@ Selects which memory-card slot the MMCE device occupies.
 
 ### MMCE Prefix Path
 
-*(**Settings → General Settings**, under **Prefix Paths** — not Game Sources or MMCE
-Settings.)* An optional sub-path appended after the device root before OPL looks for game folders.
+*(On the **MMCE Settings** screen, opened from Game Sources.)* An optional sub-path appended after the device root before OPL looks for game folders.
 Useful when your SD card serves multiple purposes and you want to keep OPL files in a subdirectory — for example, setting the prefix to
 `OPL` causes OPL to look for games in `mmce0:/OPL/DVD/` instead of
 `mmce0:/DVD/`. Leave blank (the default) to use the root of the SD card.
@@ -188,8 +185,8 @@ meaning POPSTARTER can read BDMA module files from the MMCE card when you use an
 Per-game [Neutrino](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino) is fully supported for games stored on MMCE. When a game's
 Loader Core is set to Neutrino, OPL hands the launch to `neutrino.elf`. Neutrino itself can be stored
 on the MMCE card at `mmce0:/neutrino/neutrino.elf` (or `mmce1:/`) — select
-**MMCE** in the Neutrino ELF Path device picker under General Settings. That picker lists device
-*types* (Auto, Memory Card, USB, MX4SIO, MMCE, HDD (exFAT), HDD (APA), Game's Device), not per-slot entries, so there is
+**MMCE** in the **Neutrino Device** picker on **Settings → Game Launching**. That picker lists device
+*types* (Auto, Memory Card, USB, MX4SIO, MMCE, HDD (exFAT), HDD (APA), Game's Device, iLink), not per-slot entries, so there is
 no separate `mmce0`/`mmce1` choice. **Auto** also works: it probes the active game device
 for a co-located `neutrino/neutrino.elf` before falling back to `mc0:`/`mc1:`, so a
 neutrino.elf on the MMCE card is found automatically when you launch an MMCE game — an explicit device pick is no
@@ -244,5 +241,5 @@ save.
 
 ---
 
-Source: [mmce.html @ caf436146034](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/caf436146034eb316d6e51e12448fdcbf2906795/mmce.html).
+Source: [mmce.html @ 1fdbef0f4ffd](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1fdbef0f4ffd100ba8b40f1a5ad036dd58f8021a/mmce.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/mmce.html).

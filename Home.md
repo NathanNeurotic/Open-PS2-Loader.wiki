@@ -22,7 +22,7 @@ and translation maintenance are covered under [Languages](https://github.com/Nat
 | Run my first PS2 game | [Getting started](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Getting-Started) |
 | Use USB, MX4SIO or iLink storage | [USB, MX4SIO and iLink](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/USB-MX4SIO-and-iLink) |
 | Use an SD2PSX or compatible MMCE device | [MMCE](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/MMCE) |
-| Use an internal HDD | [APA and exFAT HDD](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Internal-HDD) |
+| Use an internal HDD | [APA and exFAT HDD](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Internal-HDD) · [Disk safety and code 402](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/APA-Safety) |
 | Share games from a PC or NAS | [SMB](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/SMB) · [UDPFS / UDPBD](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot) · [HTTP](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/HTTP) |
 | Choose between OPL and Neutrino | [Neutrino](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino) · [Per-game settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Per-Game-Settings) |
 | Play PS1 games | [POPStarter and Ember](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games) · [Full PS1 reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Reference) |
@@ -84,12 +84,14 @@ a guide does not establish hardware compatibility.
 - [ZSO format](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/ZSO)
 - [Backward-compatible PS3](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS3-Compatibility)
 - [Credits and sources](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Credits)
+- [Features in other forks](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Fork-Feature-Gaps)
 - [Project overview](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Project-Overview)
 
 ### Detailed repository references
 
 - [Complete repository guide](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Repository-Guide)
 - [Rolling release reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Release-Reference)
+- [APA hard disk safety and code 402](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/APA-Safety)
 - [Autolaunch and global settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Autolaunch)
 - [Controls reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Controls-Reference)
 - [GSM reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/GSM-Reference)
@@ -104,5 +106,6 @@ a guide does not establish hardware compatibility.
 - [Theme engine: full authoring reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Theme-Engine-Reference)
 - [PS1/VCD reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Reference)
 - [HTTP server conformance tools](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/HTTP-Conformance)
+- [APA recovery tool](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/APA-Recovery-Tool)
 
 For documentation corrections and rebuilding this wiki, see [Wiki maintenance](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Wiki-Maintenance).

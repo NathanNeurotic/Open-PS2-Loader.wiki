@@ -20,8 +20,9 @@ PADEMU is compiled in by default (`PADEMU ?= 1`), so stock builds have it.
 
 ## Setting it up
 
-PADEMU is configured per game: Triangle on a title → **PADEMU Settings**. The first row, **PADEMU
-Source**, chooses between **Global** (follow the defaults set in *Settings*) and **Per Game** (this
+PADEMU is configured per game: Triangle on a title → **Controller Emulation**. The first row,
+**Settings Mode**, chooses between **Global** (follow the defaults set in *Settings → Controller
+Settings → Controller Emulation*) and **Per Game** (this
 title's own settings).
 
 | Option | What it does |
@@ -101,4 +102,4 @@ Emulation itself is on.
 
 ---
 
-Source: [docs/PADEMU.md @ f487d18bd37e](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f487d18bd37e269f6eeb41096f1a73ccac7b5da6/docs/PADEMU.md).
+Source: [docs/PADEMU.md @ 5223ff437e15](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/5223ff437e151647699c2f70eb24920e5868d1f8/docs/PADEMU.md).

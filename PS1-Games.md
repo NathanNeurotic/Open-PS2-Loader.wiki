@@ -239,7 +239,7 @@ POPSTARTER should use:
 | **USB (exFAT)** | Equips the USB exFAT BDMAssault modules. |
 | **MX4SIO (exFAT)** | Equips the MX4SIO exFAT BDMAssault modules. |
 | **MMCE (exFAT)** | Equips the MMCE exFAT BDMAssault modules. |
-| **HDD (exFAT)** | Equips the internal ATA HDD BDMAssault modules. Requires *HDD (GPT/MBR)* enabled in Game Sources. |
+| **HDD (exFAT)** | Equips the internal ATA HDD BDMAssault modules. Requires *Internal HDD (exFAT)* enabled in Game Sources. |
 | **iLink** | Equips the iLink / IEEE 1394 BDMAssault modules from the `.ilink` pair. |
 
 ### BDMA Source
@@ -293,9 +293,10 @@ POPSTARTER will use the new modules on next launch.
 
 PS1 games on an SMB share need POPSTARTER's own network config
 (`IPCONFIG.DAT` \+ `SMBCONFIG.DAT`) on the memory card, plus its SMB
-modules. RiptOPL can write those config files for you: enable
-**Settings → Network Settings → Write POPSTARTER Network Config** (off by default). On save it
-mirrors the same IP and share values OPL already uses into `mc?:/POPSTARTER/`.
+modules. Edit those files from **POPSTARTER Network Settings**, on **Settings → PS Emulation
+Settings** or **Settings → Network**. The screen shows what the files on the memory card already
+contain, can import both from the connected share's `POPS` folder, and writes back only what you
+change. On a first setup, with neither file on the card, saving the SMB values writes `IPCONFIG.DAT` too, as DHCP unless a complete static IP is entered. See [POPSTARTER Network Settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Settings#pops-network-settings).
 
 The SMB modules themselves ship in the release's `POPS/` folder — copy them to
 `mc?:/POPSTARTER/`. If they are missing, an SMB VCD launch warns you rather than
@@ -311,7 +312,7 @@ The internal HDD supports PS1 games through two paths that coexist:
   `__.POPS0` … `__.POPS9`). RiptOPL scans all of them and lists their
   `*.VCD` files in the HDD device's PS1 view. No BDMA equip is needed here because
   POPSTARTER reads PFS natively.
-- **exFAT HDD (BDM)** — enable *HDD (GPT/MBR)* in Game Sources. The exFAT volume
+- **exFAT HDD (BDM)** — enable *Internal HDD (exFAT)* in Game Sources. The exFAT volume
   mounts as a normal BDM block device (one of the `massN:` slots) and its
   `POPS/` folder appears in the same PS1 view as USB. Equip the
   **HDD (exFAT)** BDMA mode so POPSTARTER can read back off the exFAT volume at launch time.
@@ -362,5 +363,5 @@ re-documented here:
 
 ---
 
-Source: [ps1-vcd.html @ caf436146034](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/caf436146034eb316d6e51e12448fdcbf2906795/ps1-vcd.html).
+Source: [ps1-vcd.html @ 1fdbef0f4ffd](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1fdbef0f4ffd100ba8b40f1a5ad036dd58f8021a/ps1-vcd.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/ps1-vcd.html).

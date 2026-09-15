@@ -29,7 +29,7 @@ Choose current development or a preserved development snapshot. Neither is a uni
 | **Rolling (Latest)** | `rolling` | Latest code from the publishing branch (`rebuild/main`), rebuilt on every push and published as GitHub's full, non-pre-release Latest release. Best for eager testers; it may be unstable. |
 | Current Fan Favorite Build | `current-fan-favorite` | Preserved development snapshot selected after positive feedback; compatibility is setup-dependent. |
 
-See [Releases](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Releases) for the full asset listing and pull instructions. The short version: download the `RIPTOPL-<rel>-<sha>.zip` installable package, unzip it, and start with `APP_RIPTOPL-PS2DEVPINNED/RIPTOPL.ELF` when that best-effort flavour is present.
+See [Releases](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Releases) for the full asset listing and pull instructions. The short version: download the `RIPTOPL-<version>.zip` installable package, unzip it, and start with `APP_RIPTOPL-PS2DEVPINNED/RIPTOPL.ELF` when that best-effort flavour is present.
 
 **ℹ Already have RiptOPL installed?**
 
@@ -42,7 +42,7 @@ want a pinned flavour, or if any of those companion folders are missing.
 
 **What is inside the installable zip?**
 
-The `RIPTOPL-<rel>-<sha>.zip` package contains:
+The `RIPTOPL-<version>.zip` package contains:
 
 - `APP_RIPTOPL-PS2DEVPINNED/RIPTOPL.ELF` — #1 recommended primary, built with a digest-pinned ps2dev SDK.
 - `APP_RIPTOPL-OFFICIALPINNED/RIPTOPL.ELF` — #2 recommended official pinned control.
@@ -50,7 +50,7 @@ The `RIPTOPL-<rel>-<sha>.zip` package contains:
 - `APP_RIPTOPL-OFFICIALROLLING/RIPTOPL.ELF` — #4 moving official `ps2homebrew:main` canary.
 - `POPS/` — the single canonical release folder for POPSTARTER support. It contains `POPSTARTER.ELF`, the SMB externals, `PATCH_5.BIN`, and every loose BDMA `usbd.irx.*` / `usbhdfsd.irx.*` pair, including `.ilink`. No BDMA pair is embedded in `RIPTOPL.ELF`, and there is no duplicate release-root `POPSTARTER/` folder. Only `POPS.ELF` — Sony's PS1 emulator — is not distributed here.
 - `EMBER/` — the bundled external Ember PS1 core, unmodified and ready for the user-supplied BIOS and games.
-- `neutrino/` — the bundled Neutrino external core, shipped extracted as a drag-and-drop folder (`neutrino.elf` \+ `config/` \+ `modules/`) used by the **network-boot (UDPBD/UDPFS)** subsystem (pre-populated with the UDPFS config). Copy it to `mc?:/neutrino/` — that path is exactly what **Neutrino ELF Path** auto-detect looks for, and the same copy serves both per-game Neutrino launching and network boot. No separate download is needed.
+- `neutrino/` — the bundled Neutrino external core, shipped extracted as a drag-and-drop folder (`neutrino.elf` \+ `config/` \+ `modules/`) used by the **network-boot (UDPBD/UDPFS)** subsystem (pre-populated with the UDPFS config). Copy it to `mc?:/neutrino/` — that path is exactly what **Neutrino Device** auto-detect looks for, and the same copy serves both per-game Neutrino launching and network boot. No separate download is needed.
 - Five `.url` shortcuts — [PS2-Servers](https://github.com/NathanNeurotic/PS2-Servers), [udpfs-server](https://github.com/YouKnow-sys/udpfs-server), [OrbitPS2 Manager](https://github.com/Luden02/OrbitPS2-Manager), [OPL PS1 AIO Converter GUI](https://github.com/shaanhomebrew-cloud/OPL-PS1-AIO-Converter-GUI), and [PS2RD CHT Manager](https://github.com/TheRealNextria/PS2RD-CHT-Manager). These are links to the maintained external tools; the tools themselves are not embedded in the RiptOPL package.
 
 The final GitHub asset set contains archives by purpose (including the separate experimental RA package): the unified package, exact source snapshot, variants, and the language/debug packs when those optional jobs produce them. Bare loader ELFs and build/checksum manifests are not separate public assets; standard loaders are inside the unified package, and DualSense loaders are inside `RIPTOPL-VARIANTS-*.zip`.
@@ -65,7 +65,7 @@ RiptOPL requires a way to boot unsigned ELFs on the PS2. The two most common are
 
 ### 1\. Download the package
 
-Go to the [Releases page](https://github.com/NathanNeurotic/Open-PS2-Loader/releases) and grab the `rolling` development build or preserved `current-fan-favorite` snapshot. Download the unified `RIPTOPL-<rel>-<sha>.zip` installable package (the archive without `LANGS`, `VARIANTS`, `DEBUG`, `RA`, or `src` in its name) and unzip it locally.
+Go to the [Releases page](https://github.com/NathanNeurotic/Open-PS2-Loader/releases) and grab the `rolling` development build or preserved `current-fan-favorite` snapshot. Download the unified `RIPTOPL-<version>.zip` installable package (the archive without `LANGS`, `VARIANTS`, `DEBUG`, `RetroAchievements`, or `src` in its name) and unzip it locally.
 
 ### 2\. Copy RIPTOPL.ELF to your boot location
 
@@ -79,7 +79,7 @@ The ELF filename itself does not matter to RiptOPL, only to your launcher's menu
 
 ### 3\. (Optional) Place the Neutrino folder
 
-Copy the bundled `neutrino/` folder (drag-and-drop: `neutrino.elf` \+ `config/` \+ `modules/`, pre-populated with the UDPFS config) to `mc0:/neutrino/` or `mc1:/neutrino/`. That one copy serves both **per-game Neutrino launching** and **network boot (UDPBD/UDPFS)** — the resolver finds `mc?:/neutrino/neutrino.elf` automatically, and the `mc?:NEUTRINO/neutrino.elf` form is accepted too. You can also set **Neutrino Device** / **Neutrino ELF Path** to a custom location after first boot. See [Neutrino Core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino).
+Copy the bundled `neutrino/` folder (drag-and-drop: `neutrino.elf` \+ `config/` \+ `modules/`, pre-populated with the UDPFS config) to `mc0:/neutrino/` or `mc1:/neutrino/`. That one copy serves both **per-game Neutrino launching** and **network boot (UDPBD/UDPFS)** — the resolver finds `mc?:/neutrino/neutrino.elf` automatically, and the `mc?:NEUTRINO/neutrino.elf` form is accepted too. You can also pick a device type with **Neutrino Device** (**Settings → Game Launching**) after first boot, or set a full custom path with the `neutrino_path` key in `settings_riptopl.cfg`. See [Neutrino Core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino).
 
 ### 4\. Prepare your storage device
 
@@ -132,19 +132,19 @@ Unlike upstream OPL — which ships with most features off and expects you to en
 | Setting | Default | Where to change |
 | --- | --- | --- |
 | Widescreen (16:9) | ON | Interface |
-| Cover art display | ON | Interface |
+| Cover Art | ON | Interface → Artwork Settings |
 | Notifications (popups) | ON | Interface |
-| PS2 logo on boot | ON | Interface |
-| Sound effects (SFX) | ON (volume 80\) | Audio Settings |
-| Boot sound | ON (volume 80\) | Audio Settings |
-| BGM (background music) | ON (volume 70\) | Audio Settings |
-| USB, iLink, MX4SIO, exFAT HDD, UDPBD | OFF | Game Sources |
-| Device start mode (all tabs) | Off (disabled) | Game Sources |
+| PS2 Logo | ON | Game Launching |
+| Sound effects (SFX) | ON (volume 90\) | Audio Settings |
+| Boot sound | ON (volume 90\) | Audio Settings |
+| BGM (background music) | ON (volume 90\) | Audio Settings |
+| USB, iLink, MX4SIO, Internal HDD (exFAT) | OFF | Game Sources |
+| Every start mode (HDD, MMCE, BDM devices, network, Apps, Favorites) | Off | Game Sources |
 | Video mode | Auto (0) | Interface (menu only) |
-| Default theme | \<Coverflow\> (built-in) | Theme Settings |
-| Delete/rename games | Enabled | General Settings |
-| Visual GameID barcode | OFF | Interface |
-| UDPBD/UDPFS network boot | OFF | Game Sources |
+| Theme | \<Coverflow\> (built-in) | Interface |
+| Write Operations (rename, delete, VMC creation) | ON | General \& System |
+| Show GameID Barcode (Pixel FX) | On (POPSTARTER only) | Interface |
+| Network Connectivity | Off | Game Sources |
 
 **ℹ Start modes**
 
@@ -228,5 +228,5 @@ On a slow device a folder of loose images costs one file open per cover. **Cover
 
 ---
 
-Source: [install.html @ caf436146034](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/caf436146034eb316d6e51e12448fdcbf2906795/install.html).
+Source: [install.html @ 1fdbef0f4ffd](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1fdbef0f4ffd100ba8b40f1a5ad036dd58f8021a/install.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/install.html).

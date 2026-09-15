@@ -44,7 +44,8 @@ On a **mixed** carousel — the Favorites **All in One** shelf, or a device page
 **PS2/PS1 Game Display \= Mixed** — more than one of these blocks is live at once, and each cover
 is drawn from the block for its *own* media kind rather than one shape being stretched onto
 all three. The cover **width** stays uniform so carousel spacing does not move; only the height
-follows each row's aspect, and covers align along a common top edge. See
+follows each row's aspect, and every cover stands on a common bottom edge, so portrait and square covers
+share one baseline and their reflections start together. See
 [Block families](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes#block-families) for the full resolution rules.
 
 <a name="coverflow-settings"></a>
@@ -134,5 +135,5 @@ not appear in the Coverflow Settings menu.
 
 ---
 
-Source: [coverflow.html @ caf436146034](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/caf436146034eb316d6e51e12448fdcbf2906795/coverflow.html).
+Source: [coverflow.html @ 1fdbef0f4ffd](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1fdbef0f4ffd100ba8b40f1a5ad036dd58f8021a/coverflow.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/coverflow.html).

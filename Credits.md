@@ -123,7 +123,7 @@ rcheevos, the RetroAchievements servers, your login — happens on the PC. That 
 console side stays small enough to live inside a loader.
 
 RiptOPL implements the **published wire protocol** and ships
-as its own `RIPTOPL-RA-*.zip` build with a shortcut to xeRAbora inside. Please report
+as its own `RIPTOPL-RetroAchievements-*.zip` build with a shortcut to xeRAbora inside. Please report
 *RiptOPL* problems to [us](https://github.com/NathanNeurotic/Open-PS2-Loader/issues)
 first, not to him — the loader side is ours.
 
@@ -301,5 +301,5 @@ is where the community's energy should go for long-term development.
 
 ---
 
-Source: [credits.html @ caf436146034](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/caf436146034eb316d6e51e12448fdcbf2906795/credits.html).
+Source: [credits.html @ 1fdbef0f4ffd](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1fdbef0f4ffd100ba8b40f1a5ad036dd58f8021a/credits.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/credits.html).
