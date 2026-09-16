@@ -268,7 +268,7 @@ How the menu looks: game display, theme, artwork, colours, language, and screen 
 | --- | --- | --- |
 | PS2/PS1 Game Display | Both (L3) / Mixed / PS2 / PS1 | *Both (L3)* keeps separate PS2 and PS1 pages toggled with L3. *Mixed* combines them and L3 cycles Mixed / PS2 / PS1. *PS2* or *PS1* shows only that type and fully disables L3. APPS and Favorites use their own rules. The same setting as on PS Emulation Settings. See [PS1 Games](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games). |
 | Applications Display | Mixed / Apps / PS1ELF (L3) | *Mixed* shows every ELF in one APPS list with L3 disabled. *Apps / PS1ELF (L3)* moves titles containing `[PS1]` to a second L3 page; launch behaviour is unchanged. |
-| Video Mode | Auto / PAL / NTSC / … | Output mode for the **menu**. *Auto* follows the console. Games use GSM instead; see [GSM Video Modes](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/GSM). |
+| Video Mode | Auto / PAL / NTSC / … | Output mode for the **menu**. *Auto* follows the console. The two *FLICKER-FREE* entries at the end of the list send the same 480i/576i signal but read both fields from the same lines, so thin lines and font edges stop strobing on a CRT — at the cost of half the vertical detail. Games use GSM instead; see [GSM Video Modes](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/GSM). |
 | Theme | *installed themes* | Active theme. The default is *Coverflow*. Themes are read from `THM/` on each device. See [Theme Engine](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes). |
 | Coverflow Settings | \[sub-screen\] | See [Coverflow Settings](#coverflow-settings). |
 | Artwork Settings | \[sub-screen\] | See [Artwork Settings](#artwork-settings). |
@@ -499,5 +499,5 @@ of core. See [Per-game Settings](https://github.com/NathanNeurotic/Open-PS2-Load
 
 ---
 
-Source: [settings.html @ 5f70838c8115](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/5f70838c811514d61b076346591268cefc6f594f/settings.html).
+Source: [settings.html @ fc2e13154e51](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fc2e13154e51e53d3928a71de7462d25c40feaad/settings.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/settings.html).

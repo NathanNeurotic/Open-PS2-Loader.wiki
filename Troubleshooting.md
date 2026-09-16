@@ -263,5 +263,5 @@ Boot combos only. For every button RiptOPL responds to — the game list, menus,
 
 ---
 
-Source: [troubleshooting.html @ 5f70838c8115](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/5f70838c811514d61b076346591268cefc6f594f/troubleshooting.html).
+Source: [troubleshooting.html @ fc2e13154e51](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fc2e13154e51e53d3928a71de7462d25c40feaad/troubleshooting.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/troubleshooting.html).

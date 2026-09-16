@@ -113,7 +113,7 @@ whether the bleeding-edge build succeeded.
 
 ## How it updates
 
-[`.github/workflows/rolling-release.yml`](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f24d7b340c332d3796c3f5016b3f3712cfc34814/.github/workflows/rolling-release.yml):
+[`.github/workflows/rolling-release.yml`](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/3ce281b0793c35d77407ef3ce5ed003856c43dec/.github/workflows/rolling-release.yml):
 
 - Triggers on every push to `rebuild/main` (updates `rolling`), on every `v*` **tag** push (cuts a
   curated per-version release with identical packaging), and on manual **Run workflow** (workflow_dispatch).
@@ -160,4 +160,4 @@ Neutrino download/extraction is best-effort: a failed fetch can omit `neutrino/`
 
 ---
 
-Source: [ROLLING_RELEASE.md @ f24d7b340c33](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f24d7b340c332d3796c3f5016b3f3712cfc34814/ROLLING_RELEASE.md).
+Source: [ROLLING_RELEASE.md @ 3ce281b0793c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/3ce281b0793c35d77407ef3ce5ed003856c43dec/ROLLING_RELEASE.md).

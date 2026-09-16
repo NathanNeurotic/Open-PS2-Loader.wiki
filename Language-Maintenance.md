@@ -103,4 +103,4 @@ see which are still English-only in a given language, run `make languages` and l
 
 ---
 
-Source: [docs/LANGUAGES.md @ f24d7b340c33](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f24d7b340c332d3796c3f5016b3f3712cfc34814/docs/LANGUAGES.md).
+Source: [docs/LANGUAGES.md @ 3ce281b0793c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/3ce281b0793c35d77407ef3ce5ed003856c43dec/docs/LANGUAGES.md).
