@@ -14,6 +14,15 @@ PC.
 Based on the RetroAchievements implementation by **[hacan359 (yoba)](https://github.com/hacan359/Open-PS2-Loader/pull/1)**.
 Use the upstream **[xeRAbora PC client](https://github.com/hacan359/xerabora)** with RiptOPL's RA build.
 
+# oMrRexD — RetroAchievements stabilization
+
+[[oMrRexD](https://github.com/oMrRexD)](https://github.com/oMrRexD) contributed the real-hardware investigation and stabilization work that made RiptOPL's RetroAchievements integration reliably boot and communicate on the tested USB and MMCE paths.
+
+His work in PRs #702–#705 identified and corrected the ee_core stack squeeze that caused hardware black screens, restored the missing MMCE DEV9 dependency required for in-game networking, fixed cold-launch network initialization and unusable-IP/DHCP fallback behavior, and restored the RetroAchievements controls to the Network settings page where they are actually read and saved.
+
+The fixes were deliberately kept narrow and isolated from normal builds, and were developed and validated through real PlayStation 2 hardware testing.
+
+RetroAchievements in RiptOPL remains based on hacan359's original design and console implementation and uses hacan359's xeRAbora PC client. oMrRexD's work represents the major RiptOPL-specific hardware stabilization pass that followed that integration.
 ---
 
 
@@ -292,7 +301,7 @@ Hand testers a **run-pinned nightly.link build**, never a bare artifact link.
   and the PC client. Physical-disc integration follows the
   [upstream disc implementation](https://github.com/hacan359/Open-PS2-Loader/tree/cb713e686acb2fb63de20aa44b3fd4e8c59ca680).
 - `src/md5.c`, `include/md5.h` — L. Peter Deutsch, zlib licence, vendored unchanged.
-
+- [[oMrRexD](https://github.com/oMrRexD)](https://github.com/oMrRexD) contributed the real-hardware investigation and stabilization work that made RiptOPL's RetroAchievements integration reliably boot and communicate on the tested USB and MMCE paths.
 **Detailed reference:** [RetroAchievements reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/RetroAchievements-Reference).
 
 ---
