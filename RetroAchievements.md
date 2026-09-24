@@ -14,15 +14,10 @@ PC.
 Based on the RetroAchievements implementation by **[hacan359 (yoba)](https://github.com/hacan359/Open-PS2-Loader/pull/1)**.
 Use the upstream **[xeRAbora PC client](https://github.com/hacan359/xerabora)** with RiptOPL's RA build.
 
-# oMrRexD — RetroAchievements stabilization
+RiptOPL's real-hardware stabilization was contributed by **[oMrRexD](https://github.com/oMrRexD)**
+through PRs **#702–#705**, covering the ee\_core stack squeeze, MMCE DEV9 dependency,
+cold-launch network bring-up / unusable-IP fallback, and the misplaced RA settings rows.
 
-[[oMrRexD](https://github.com/oMrRexD)](https://github.com/oMrRexD) contributed the real-hardware investigation and stabilization work that made RiptOPL's RetroAchievements integration reliably boot and communicate on the tested USB and MMCE paths.
-
-His work in PRs #702–#705 identified and corrected the ee_core stack squeeze that caused hardware black screens, restored the missing MMCE DEV9 dependency required for in-game networking, fixed cold-launch network initialization and unusable-IP/DHCP fallback behavior, and restored the RetroAchievements controls to the Network settings page where they are actually read and saved.
-
-The fixes were deliberately kept narrow and isolated from normal builds, and were developed and validated through real PlayStation 2 hardware testing.
-
-RetroAchievements in RiptOPL remains based on hacan359's original design and console implementation and uses hacan359's xeRAbora PC client. oMrRexD's work represents the major RiptOPL-specific hardware stabilization pass that followed that integration.
 ---
 
 
@@ -31,8 +26,8 @@ RetroAchievements in RiptOPL remains based on hacan359's original design and con
 
 ## Status
 
-**Implemented, not yet validated on PS2 hardware.** Every part below exists in the build; not one of them
-has run on a PlayStation 2\. Treat the RA variant as a development build until that changes.
+**Implemented, with the USB/MMCE telemetry path now exercised on real PS2 hardware during oMrRexD's stabilization work.**
+Broader launch paths and edge cases remain development-grade and should still be validated individually before being treated as finished.
 
 | Part | State |
 | --- | --- |
@@ -300,11 +295,14 @@ Hand testers a **run-pinned nightly.link build**, never a bare artifact link.
 - **hacan359 (yoba)** — the RetroAchievements design, the console implementation this port follows,
   and the PC client. Physical-disc integration follows the
   [upstream disc implementation](https://github.com/hacan359/Open-PS2-Loader/tree/cb713e686acb2fb63de20aa44b3fd4e8c59ca680).
+- **[oMrRexD](https://github.com/oMrRexD)** — the real-hardware RA stabilization work merged through
+  PRs #702–#705: ee\_core stack recovery, MMCE DEV9, launch-time network readiness/fallback, and the
+  RA settings-page correction, plus the hardware investigation that exposed those failures.
 - `src/md5.c`, `include/md5.h` — L. Peter Deutsch, zlib licence, vendored unchanged.
-- [[oMrRexD](https://github.com/oMrRexD)](https://github.com/oMrRexD) contributed the real-hardware investigation and stabilization work that made RiptOPL's RetroAchievements integration reliably boot and communicate on the tested USB and MMCE paths.
+
 **Detailed reference:** [RetroAchievements reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/RetroAchievements-Reference).
 
 ---
 
-Source: [retroachievements.html @ fc2e13154e51](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fc2e13154e51e53d3928a71de7462d25c40feaad/retroachievements.html).
+Source: [retroachievements.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/retroachievements.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/retroachievements.html).

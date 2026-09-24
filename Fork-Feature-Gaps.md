@@ -7,10 +7,21 @@ project implements it.
 **ℹ A tracking list, not a roadmap**
 
 An entry here means another project has something RiptOPL does not; it does not mean the feature is scheduled.
-Checked on 2026-09-14 against `rebuild/main` at
-[3f2e9b1d](https://github.com/NathanNeurotic/Open-PS2-Loader/commit/3f2e9b1da04d19a10d7799a3a1f1435ed3c6f293), and updated on 2026-09-15 when
-[PR #658](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/658) shipped three entries (see [Notes](#notes)).
-Every entry has a short ID whose letter names its source (see [Sources surveyed](#sources)), so it can be
+Re-audited on 2026-09-22 against `rebuild/main` at
+[abf14079](https://github.com/NathanNeurotic/Open-PS2-Loader/commit/abf14079e66ae5a5f3f943011dbe3356e2e1152b).
+This pass adds a source-level audit of [LUNA](#luna) at
+[`main@23112ec`](https://github.com/dnunezx/LUNA/commit/23112ecce73823b13d11d57fda0abd5968808d7c),
+a new visual loader derived from NHDDL and Neutrino, and retains the completed eight-project
+**Awaiting Comparison** audit plus the expanded [Project Titan Magenta Edition](#project-titan) pass.
+The legacy-variant sweep adds confirmed gaps from
+[E2OPL](#e2opl), [Modular PADEMU](#modular-pademu), [historical uOPL](#uopl-historical),
+[exaconn's RRVE / wheel work](#rrve) and [Stable OPL](#sopl), while moving OPL Daily Build,
+Grimdoomer OPL and X2P to [Checked, nothing missing](#checked). Titan was audited against upstream
+[`2a69c259`](https://github.com/sobecapaklebs-dev/project-titan-magenta-edition/commit/2a69c259c80e351da118cb416de1e6f0129e2816)
+(`VERSION` 0.3.93-rc17), expanding its confirmed code-level gaps from 2 to 10 while preserving Titan's own
+target/hardware-validation caveats below. The 2026-09-20 pass added [NHDDL v1.2.2](#nhddl); the earlier 2026-09-15 update also records
+[PR #658](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/658) shipping three former entries (see [Notes](#notes)).
+Every entry has a short ID whose prefix names its source (see [Sources surveyed](#sources)), so it can be
 referenced in issues and chat. Entries in the **Beyond game loading** area are general-purpose tools from PS2
 environments built on OPL, listed so the survey is complete.
 
@@ -25,20 +36,27 @@ environments built on OPL, listed so the survey is complete.
 | `U` | [Upstream OPL](https://github.com/ps2homebrew/Open-PS2-Loader/pulls) | Pull requests not yet merged into Open PS2 Loader | 6 |
 | `B` | [BoliviaOS](https://boliviaos.site/) | A multifunction PS2 environment built on OPL | 7 |
 | `P` | [PS2-Launcher](https://github.com/Irfanlesnar/PS2-Launcher) | An OPL-based launcher with a console-style interface | 5 |
-| `T` | [Project Titan](https://github.com/sobecapaklebs-dev/project-titan-magenta-edition) | A PS2 system shell and application platform | 2 |
+| `T` | [Project Titan Magenta Edition](https://github.com/sobecapaklebs-dev/project-titan-magenta-edition) | A PS2 operating-system/system-platform project with integrated game engines | 10 |
 | `E` | [OPL-Evolution](https://github.com/officialjuicedesigns/OPL-Evolution) | An experimental OPL fork with a unified dashboard | 1 |
 | `H` | [xeRAbora](https://github.com/hacan359/xerabora) | RetroAchievements for real PS2 hardware | 1 |
 | `R` | [RETROLauncher](https://github.com/Spaghetticode-Boon-Tobias/RETROLauncher) | A Lua launcher for retro emulators and PS2 games | 1 |
 | `M` | [Modulo R1](https://github.com/AdityaKumar7209/Modulo-R1-Beta-Preview---PS2) | A Neutrino-based loader in beta | 1 |
+| `N` | [NHDDL](https://github.com/pcm720/nhddl) | A deliberately small Neutrino front-end and launcher | 2 |
+| `LU` | [LUNA](https://github.com/dnunezx/LUNA) | An NHDDL/Neutrino-derived visual loader with a coordinated frontend/runtime | 8 |
 | `L` | [Extended APA](https://github.com/L10N37/Open-PS2-Loader-Extended-APA) | An OPL build for internal HDDs larger than 2 TiB | 1 |
+| `X` | [E2OPL](https://sourceforge.net/projects/e2opl/) | A historical OPL fork adding EXT2 USB storage | 1 |
+| `MP` | [Modular PADEMU](https://github.com/belek666/Open-PS2-Loader/tree/modularPademu) | A historical modular controller-emulation branch | 2 |
+| `K` | [uOPL (historical)](https://github.com/slimpuggamer/uOPL/tree/uOPL-1) | KrahJohlito-era uOPL before the later wOPL line | 1 |
+| `RR` | [RRVE / exaconn OPL](https://github.com/exaconn/Open-PS2-Loader) | The former RRVE repository, now carrying wheel and negCon experiments | 1 |
+| `S` | [Stable OPL](https://github.com/mystyq/Stable-Open-PS2-Loader) | A stability-focused OPL fork with storage-driver changes | 1 |
 
-Nine more projects were checked and had nothing RiptOPL lacks — see [Checked, nothing missing](#checked).
+Twelve more projects were checked and had nothing RiptOPL lacks — see [Checked, nothing missing](#checked).
 
 <a name="at-a-glance"></a>
 
 ## At a glance
 
-All 46 entries in one list. Click a column heading to sort.
+All 70 entries in one list. Click a column heading to sort.
 
 | ID | Feature | Area | Source | Type |
 | --- | --- | --- | --- | --- |
@@ -81,13 +99,37 @@ All 46 entries in one list. Click a column heading to sort.
 | `P3` | One games list across every device | Library \& menu | PS2-Launcher | Feature |
 | `P4` | Hold SELECT to leave a game | Controllers \& input | PS2-Launcher | Feature |
 | `P5` | Launch transition animation | Library \& menu | PS2-Launcher | Feature |
-| `T1` | Graphics patches kept apart from cheats | Cheats, launching \& network | Project Titan | Feature |
-| `T2` | Installable app packages and runtime | Beyond game loading | Project Titan | Feature |
+| `T1` | Graphics patches kept apart from cheats | Cheats, launching \& network | Project Titan Magenta Edition | Feature |
+| `T2` | Installable TPKG apps, in-process runtime and SDK | Beyond game loading | Project Titan Magenta Edition | Feature |
+| `T3` | Smart IGR overlay with Resume / Return | Game compatibility | Project Titan Magenta Edition | Feature Hardware pending |
+| `T4` | Named user profiles with per-profile VMC | Beyond game loading | Project Titan Magenta Edition | Feature |
+| `T5` | Notification center and background-progress UI | Library \& menu | Project Titan Magenta Edition | Feature |
+| `T6` | Integrated lightweight web browser | Beyond game loading | Project Titan Magenta Edition | Feature |
+| `T7` | Transactional `.pup` system updater | Beyond game loading | Project Titan Magenta Edition | Feature |
+| `T8` | Installable animated scene themes with audio | Theme engine | Project Titan Magenta Edition | Feature |
+| `T9` | Xbox Bluetooth/BLE plus USB keyboard and mouse input | Controllers \& input | Project Titan Magenta Edition | Feature Hardware pending |
+| `T10` | Repository-backed package download pipeline | Beyond game loading | Project Titan Magenta Edition | Feature Target pending |
 | `E1` | Controller, memory card, storage and network status | Library \& menu | OPL-Evolution | Feature |
 | `H1` | RetroAchievements pointer chains | RetroAchievements | xeRAbora | Feature |
 | `R1` | Retro emulator ROM libraries | Beyond game loading | RETROLauncher | Feature |
 | `M1` | Choose between several network servers | Cheats, launching \& network | Modulo R1 | Optional |
+| `N1` | Generic forward-boot CLI | Launcher integration | NHDDL | Optional |
+| `N2` | Reuse `SYS-CONF/IPCONFIG.DAT` for UDPFS IP | Cheats, launching \& network | NHDDL | Optional |
+| `LU1` | Constellation spatial library view with Random Scan | Library \& menu | LUNA | Feature |
+| `LU2` | Orbit depth-sorted ring library view | Library \& menu | LUNA | Feature |
+| `LU3` | Grid fast-track paging with deferred artwork and page cascades | Library \& menu | LUNA | Feature |
+| `LU4` | Animated rotating `ICO` disc-label artwork | Library \& menu | LUNA | Feature |
+| `LU5` | Per-drive Favorites that travel with the game HDD | Library \& menu | LUNA | Optional |
+| `LU6` | Staged temp-file writes for key persistent library state | Reliability / persistence | LUNA | Fix |
+| `LU7` | Neutrino physical power-button DEV9-safe shutdown | Game compatibility | LUNA | Fix |
+| `LU8` | Neutrino in-game return / IGR | Game compatibility | LUNA | Feature WIP |
 | `L1` | APA HDDs over 2 TiB | Internal HDD | Extended APA | Not planned |
+| `X1` | EXT2 USB filesystem support | USB / game sources | E2OPL | Feature |
+| `MP1` | Xbox 360 controllers over USB | Controllers \& input | Modular PADEMU | Feature Historical |
+| `MP2` | Generic USB HID gamepads | Controllers \& input | Modular PADEMU | Feature Historical |
+| `K1` | Write debug logs to a BDM device | Developer / diagnostics | uOPL (historical) | Feature Debug build |
+| `RR1` | USB Driving Force wheel with negCon presentation | Controllers \& input | RRVE / exaconn OPL | Feature Experimental |
+| `S1` | ATA DRDY waiting for slow-starting SMR / SSD drives | Internal HDD | Stable OPL | Fix |
 
 <a name="wopl"></a>
 
@@ -181,15 +223,31 @@ console-style interface. Checked against its published v4.0 source, not only its
 
 <a name="project-titan"></a>
 
-## Project Titan
+## Project Titan Magenta Edition
 
 [sobecapaklebs-dev/project-titan-magenta-edition](https://github.com/sobecapaklebs-dev/project-titan-magenta-edition)
-— a PS2 system shell and application platform whose game launching is one subsystem among many.
+— a PS2 operating-system/system-platform project with its own shell, services, application runtime and integrated
+Titan Neutrino / Titan UL game engines. Re-audited against [`main@2a69c259`](https://github.com/sobecapaklebs-dev/project-titan-magenta-edition/commit/2a69c259c80e351da118cb416de1e6f0129e2816)
+with [`VERSION` 0.3.93-rc17](https://github.com/sobecapaklebs-dev/project-titan-magenta-edition/blob/main/VERSION).
 
 | ID | Feature | What it does | Source |
 | --- | --- | --- | --- |
-| `T1` | **Graphics patches kept apart from cheats** | Graphics patches such as widescreen live in `ENH/<id>.enh`, separate from gameplay cheats in `CHT/`, and the selection is remembered per game. See [Cheats](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Cheats) for what RiptOPL reads today. | [TITAN\_GAME\_PATCHES.md](https://github.com/sobecapaklebs-dev/project-titan-magenta-edition/blob/main/docs/TITAN_GAME_PATCHES.md) |
-| `T2` | **Installable app packages and runtime** | Installable packages and an application runtime, so native apps run as part of the system instead of as separately launched ELFs. | [README](https://github.com/sobecapaklebs-dev/project-titan-magenta-edition#readme) |
+| `T1` | **Graphics patches kept apart from cheats** | Graphics patches such as widescreen live in `ENH/<id>.enh`, separate from gameplay cheats in `CHT/`. Per-game selections persist independently and graphics patches can carry `@auto` / `@experimental` metadata. RiptOPL currently feeds these through its normal cheat path instead of a separate enhancement class. | [TITAN\_GAME\_PATCHES.md](https://github.com/sobecapaklebs-dev/project-titan-magenta-edition/blob/main/docs/TITAN_GAME_PATCHES.md) |
+| `T2` | **Installable TPKG apps, in-process runtime and SDK** | TPKG v2 can install native R5900 application modules that execute inside Titan's application runtime and consume shared UI, input, notification, storage and media services. A public App/Game SDK lets software target Titan itself rather than only launching a separate ELF. | [README](https://github.com/sobecapaklebs-dev/project-titan-magenta-edition#product-components) [TPKG format](https://github.com/sobecapaklebs-dev/project-titan-magenta-edition/blob/main/docs/TITAN_PACKAGE_FORMAT.md) [SDK](https://github.com/sobecapaklebs-dev/project-titan-magenta-edition/blob/main/docs/reference/TITAN_STANDALONE_SDK.md) |
+| `T3` | **Smart IGR overlay with Resume / Return** Hardware pending | For titles with a safe compatibility profile, Titan can suspend the running title, show a small in-game overlay, then resume the same threads without ResetEE/GS/IOP or return through the engine cleanup path. Unknown titles fail closed to return-only/legacy behavior. RiptOPL's IGR returns out of the game; it has no equivalent resumable in-game overlay. | [TITAN\_SMART\_IGR.md](https://github.com/sobecapaklebs-dev/project-titan-magenta-edition/blob/main/docs/history/imported-root-artifacts/TITAN_SMART_IGR.md) |
+| `T4` | **Named user profiles with per-profile VMC** | Up to four named users can be created, selected and renamed, each carrying its own avatar and VMC path. RiptOPL has per-game VMC configuration but no system-wide user/profile layer that selects an exclusive VMC by user. | [titan\_user\_profile.h](https://github.com/sobecapaklebs-dev/project-titan-magenta-edition/blob/main/kernel/src/services/titan_user_profile.h) [titan\_profile\_storage.c](https://github.com/sobecapaklebs-dev/project-titan-magenta-edition/blob/main/kernel/src/services/titan_profile_storage.c) |
+| `T5` | **Notification center and background-progress UI** | A system Notifications page and top status/ticker surface alerts plus background activity and download progress, including transfer bytes, percentage and speed. RiptOPL has transient dialogs/status text but no comparable system notification/activity service. | [titan\_notifications.h](https://github.com/sobecapaklebs-dev/project-titan-magenta-edition/blob/main/kernel/src/ui/titan_notifications.h) [titan\_shell\_catalog.c](https://github.com/sobecapaklebs-dev/project-titan-magenta-edition/blob/main/kernel/src/ui/titan_shell_catalog.c) |
+| `T6` | **Integrated lightweight web browser** | An installed system app stays inside the running shell and provides URL entry, lightweight HTML text/link parsing, scrolling and back/forward history. HTTP uses PS2IP directly; HTTPS is translated through Titan's configurable Stream Bridge. RiptOPL has network game protocols but no interactive web browser. | [Internet / Titan Browser](https://github.com/sobecapaklebs-dev/project-titan-magenta-edition/blob/main/apps/internet-browser/README.md) |
+| `T7` | **Transactional `.pup` system updater** | Settings can discover forward-only TPUP update packages, verify table/payload CRCs, stage files privately and roll back already-published files if a multi-file update fails. RiptOPL updates are distributed as release artifacts rather than installed by an in-console transactional updater. | [SYSTEM\_UPDATE\_PUP.md](https://github.com/sobecapaklebs-dev/project-titan-magenta-edition/blob/main/docs/SYSTEM_UPDATE_PUP.md) |
+| `T8` | **Installable animated scene themes with audio** | `.tthm` packages can provide full HOME/TOP scene frames, reversible transition keyframes, bounded idle loops, background music, navigation/interface sounds and icon styling. RiptOPL's theme engine does not have Titan's packaged state/keyframe scene-animation model. | [THEME\_AUTHORING.md](https://github.com/sobecapaklebs-dev/project-titan-magenta-edition/blob/main/docs/THEME_AUTHORING.md) |
+| `T9` | **Xbox Bluetooth/BLE plus USB keyboard and mouse input** Hardware pending | Titan's Unified Input has source paths for Bluetooth-capable Xbox One and Xbox Series pads over Bluetooth/BLE, plus USB keyboard and mouse input. Wired Xbox USB is already counted as [P1](#ps2-launcher); this row counts Titan's additional Bluetooth/HID input classes. Titan explicitly labels these host-contract PASS but physical-PS2 validation pending. | [Modern Controller Matrix](https://github.com/sobecapaklebs-dev/project-titan-magenta-edition/blob/main/docs/history/imported-root-artifacts/TITAN_MODERN_CONTROLLER_MATRIX.md) |
+| `T10` | **Repository-backed package download pipeline** Target pending | Titan can accept a static repository catalog, resolve package/dependency metadata, queue HTTP/HTTPS package downloads, verify size and SHA-256 plus TPKG structure, then atomically publish the package for installation. Its documentation calls this a Store foundation rather than a finished storefront and says real target downloads remain pending. | [Store architecture](https://github.com/sobecapaklebs-dev/project-titan-magenta-edition/blob/main/docs/TITAN_STORE_ARCHITECTURE.md) [Download Service](https://github.com/sobecapaklebs-dev/project-titan-magenta-edition/blob/main/docs/TITAN_DOWNLOAD_SERVICE.md) |
+
+**ℹ Titan validation and overlap notes**
+
+Titan distinguishes source/host-contract completion from physical-PS2 validation. In particular, Smart IGR, the modern-controller paths and Store/Download path are kept above because this page audits implemented code capabilities, but Titan's own hardware/target-pending labels are preserved rather than treating them as proven compatibility.\
+\
+Several other Titan capabilities are real but do not get extra T-series IDs because the same RiptOPL gap is already represented elsewhere on this page: direct cover/background fetching overlaps [P2](#ps2-launcher), its native wLaunchELF work overlaps [B1](#boliviaos), Project NES overlaps [R1](#retrolauncher), its launch transition overlaps [P5](#ps2-launcher), and wired Xbox USB overlaps [P1](#ps2-launcher). Titan's Neutrino/UL launching, VMC support and ordinary PS2RD cheats also have RiptOPL equivalents and are not gaps by themselves.
 
 <a name="opl-evolution"></a>
 
@@ -236,6 +294,76 @@ branch [`ra`](https://github.com/hacan359/Open-PS2-Loader/tree/ra).
 | --- | --- | --- | --- |
 | `M1` | **Choose between several network servers** Optional | Lists every UDPFS server found on the network and lets you pick one. RiptOPL already finds a server automatically — see [Network Boot](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot). | [README](https://github.com/AdityaKumar7209/Modulo-R1-Beta-Preview---PS2#readme) |
 
+<a name="nhddl"></a>
+
+## NHDDL
+
+[pcm720/nhddl](https://github.com/pcm720/nhddl) — a deliberately small Neutrino front-end whose
+README explicitly keeps OPL-only features such as PADEMU, IGR and cheats out of scope unless Neutrino itself provides
+them. Audited against the released [v1.2.2](https://github.com/pcm720/nhddl/tree/v1.2.2) code and documentation.
+The core features most likely to look unique at first glance are already present in RiptOPL: PixelFX/RetroGEM visual
+Game ID signalling, per-title SD2PSX/MemCard PRO2 card switching, cover art, persistent title caching, remembered
+last-played selection, global and per-game Neutrino arguments, VMC handoff and the principal Neutrino storage backends.
+The two remaining differences below are launcher/network conveniences rather than missing game-source support.
+
+| ID | Feature | What it does | Source |
+| --- | --- | --- | --- |
+| `N1` | **Generic forward-boot CLI** Optional | Launching NHDDL with `-mode=<type>` and `-dvd=<path>` bypasses its UI and hands the target straight to Neutrino; `-noinit` can reuse an environment whose modules are already loaded. RiptOPL has positional HDD/BDM autolaunch entry points, but not an equivalent documented generic backend/path command line. | [Forward Boot Mode](https://github.com/pcm720/nhddl/blob/v1.2.2/README.md#forward-boot-mode) |
+| `N2` | **Reuse `SYS-CONF/IPCONFIG.DAT` for UDPFS IP** Optional | When no explicit `udpfs_ip` is supplied, NHDDL can obtain the PS2 network address from the wLaunchELF/uLaunchELF-style `SYS-CONF/IPCONFIG.DAT`. RiptOPL's [UDPFS](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot) path currently uses its own Network settings and the active Neutrino TOML instead of inheriting that shared file. | [UDPFS documentation](https://github.com/pcm720/nhddl/blob/v1.2.2/README.md#udpfs) [IPCONFIG.DAT fix](https://github.com/pcm720/nhddl/commit/81905e1f68f50ded828fe59a04f6313a9c4f21de) |
+
+**ℹ What did not become a gap**
+
+NHDDL's visual Game ID output and SD2PSX/MemCard PRO2 per-title switching both have direct RiptOPL equivalents.
+RiptOPL also already remembers the last-played title, caches parsed ISO metadata, supports global and per-game Neutrino
+arguments, and can hand VMCs to Neutrino. NHDDL's backend-forcing ELF filename suffixes are a different configuration
+interface for selecting a device mode, not a separate game-loading capability, so they are not counted independently.
+
+<a name="luna"></a>
+
+## LUNA
+
+[dnunezx/LUNA](https://github.com/dnunezx/LUNA) — **Lightweight Unified Neutrino Access**, a
+new visual loader built from pinned NHDDL and Neutrino sources. Audited against current
+[`main@23112ec`](https://github.com/dnunezx/LUNA/commit/23112ecce73823b13d11d57fda0abd5968808d7c);
+the published [v1.0.0-rc.1](https://github.com/dnunezx/LUNA/releases/tag/v1.0.0-rc.1) tag points to
+`f758fa0b`. LUNA preserves NHDDL's scanning/launch contracts but adds an original multi-view frontend,
+per-drive state handling and Neutrino-side shutdown work.
+
+| ID | Feature | What it does | Source |
+| --- | --- | --- | --- |
+| `LU1` | **Constellation spatial library view with Random Scan** | Places the ten-entry artwork window on an irregular constellation map and animates focus between spatial anchors. Square starts **Random Scan**: it chooses a different title, walks toward it one adjacent cache step at a time and cancels immediately on deliberate navigation. RiptOPL has no spatial-map or random-title browsing mode. | [view\_constellation.c](https://github.com/dnunezx/LUNA/blob/main/nhddl/src/ui/view_constellation.c) [Random Scan control](https://github.com/dnunezx/LUNA/blob/main/nhddl/src/ui/gui.c) |
+| `LU2` | **Orbit depth-sorted ring library view** | Renders the selected game at the front of a tilted ring while the other cached covers move around it with perspective narrowing, size/brightness/opacity depth falloff and explicit rear-to-front sorting. RiptOPL's Coverflow is a linear carousel and has no equivalent orbital presentation. | [view\_orbit.c](https://github.com/dnunezx/LUNA/blob/main/nhddl/src/ui/view_orbit.c) |
+| `LU3` | **Grid fast-track paging with deferred artwork and page cascades** | The 4×4 Grid keeps three page buffers and two selected-cover buffers. Shoulder taps request one page; holding L1/L2 or R1/R2 enters a 140 ms fast-track step loop after a 500 ms hold, suppressing intermediate PNG work until release. Normal page changes prepare the destination first and then run a staggered row cascade. The basic idea of a grid is already tracked as [O1](#oplattice); this row records LUNA's additional navigation/cache behavior rather than counting Grid twice. | [navigation constants](https://github.com/dnunezx/LUNA/blob/main/nhddl/include/ui/navigation.h) [Grid state/input](https://github.com/dnunezx/LUNA/blob/main/nhddl/src/ui/gui.c) [Grid renderer](https://github.com/dnunezx/LUNA/blob/main/nhddl/src/ui/view_grid.c) |
+| `LU4` | **Animated rotating `ICO` disc-label artwork** | Classic view pairs the normal OPL `_COV.png` with `_ICO.png` disc art and rotates the disc texture continuously on a textured quad. RiptOPL already understands `ICO` as disc artwork and can toggle it at runtime, so the gap is specifically the animated disc presentation, not disc-art support itself. | [view\_classic.c](https://github.com/dnunezx/LUNA/blob/main/nhddl/src/ui/view_classic.c) [paired-art fidelity note](https://github.com/dnunezx/LUNA/blob/main/NHDDL_FIDELITY.md) |
+| `LU5` | **Per-drive Favorites that travel with the game HDD** Optional | LUNA resolves Favorites against the selected title's metadata device and stores them under that drive's `/LUNA/favorites.txt`; swapping game HDDs therefore swaps the Favorites set with the library. RiptOPL deliberately keeps one cross-device `favourites.bin` beside its shared master configuration, so this is a different persistence model rather than missing Favorites functionality. | [favorites.c](https://github.com/dnunezx/LUNA/blob/main/nhddl/src/favorites.c) [RiptOPL favsupport.c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/97af27d9f35d01c507a098093a2495d828a76d2a/src/favsupport.c) |
+| `LU6` | **Staged temp-file writes for key persistent library state** Fix | LUNA writes a complete temporary file before replacing `favorites.txt`, `lastTitle.bin` and the ISO title-ID `cache.bin`; readers can recover completed temporary last-title/cache records after interrupted replacement. RiptOPL has substantial config-write verification/restore logic, but its centralized Favorites store still opens `favourites.bin` with `O_TRUNC` and writes the replacement in place. | [Favorites staging](https://github.com/dnunezx/LUNA/blob/main/nhddl/src/favorites.c) [last-title staging](https://github.com/dnunezx/LUNA/blob/main/nhddl/src/options.c) [cache staging](https://github.com/dnunezx/LUNA/blob/main/nhddl/src/devices/iso.c) |
+| `LU7` | **Neutrino physical power-button DEV9-safe shutdown** Fix | LUNA modifies Neutrino's IOP CD/DVD service so the native front-panel power event is handled by a priority-1 listener: it stops/synchronizes active emulated optical work, invokes DEV9's shutdown export when present, then issues the normal `sceCdPowerOff`. RiptOPL's OPL core already has its own orderly IGR/power-off path, but its **Neutrino** core does not include this coordinated DEV9 shutdown behavior. | [LUNA cdvdfsv.c](https://github.com/dnunezx/LUNA/blob/main/neutrino/iop/cdvdfsv/src/cdvdfsv.c) [RiptOPL Neutrino baseline](https://github.com/NathanNeurotic/neutrino/blob/master/iop/cdvdfsv/src/cdvdfsv.c) |
+| `LU8` | **Neutrino in-game return / IGR** WIP | LUNA extends the **Neutrino** runtime itself with a held `L1+L2+R1+R2+START+SELECT` IGR path. After 45 VBlank frames (roughly one second) it calls LUNA's shutdown RPC to quiesce optical/DEV9 activity, then uses the configured `eec.ExitPath` as the return ELF path, resets IOP and EE/GS state, and uses `ExecPS2()` to return directly to the memory-card ELF. RiptOPL has OPL-side IGR, but games launched through its current Neutrino core do **not** have Neutrino IGR, so this is a distinct missing runtime capability. LUNA's current README still labels in-game return Work in progress, so the gap is tracked as WIP rather than presented as a stable feature. | [pad hook / combo](https://github.com/dnunezx/LUNA/blob/main/neutrino/ee/ee_core/src/padhook.c) [EE IGR RPC client](https://github.com/dnunezx/LUNA/blob/main/neutrino/ee/ee_core/src/luna_igr_rpc.c) [IOP shutdown RPC](https://github.com/dnunezx/LUNA/blob/main/neutrino/iop/cdvdfsv/src/cdvdfsv.c) [RiptOPL IGR scope](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/IGR-Reference) |
+
+**ℹ LUNA overlap and validation notes**
+
+LUNA inherits NHDDL's storage discovery, title cache, Neutrino arguments and launch handoff, so the existing N1/N2 audit is
+not duplicated here. Classic is still fundamentally a list, Collection overlaps RiptOPL's Coverflow, the basic Grid
+concept is already O1, and ordinary Favorites/disc-art support already exists in RiptOPL. LUNA's square
+`/ART/PSBBN/<TITLE_ID>.png` cache is treated as support for its new views rather than another standalone gap.
+Its HDD-only library filter and ATA-only `mass1:` probe shortcut are intentional scope/performance choices, not
+general capabilities RiptOPL lacks.
+
+**ℹ LU8 is source-backed but still marked WIP by LUNA**
+
+LUNA's source contains the Neutrino-side pad hook, `0x80000598` shutdown RPC and direct ELF-return
+path, while the v1.0.0-rc.1 release text and `FMCB.md` also describe direct return. The **current top-level
+README nevertheless marks in-game return as Work in progress**. LU8 is therefore counted because it is a concrete
+Neutrino capability RiptOPL does not have, but it remains explicitly labeled WIP rather than being represented as a
+finished or hardware-proven feature.
+
+**ℹ Hardware evidence scope**
+
+LUNA's current `FMCB.md` says the complete 2026-09-19 FMCB package passed user-reported testing on the tested
+fat PS2 / adapter setup, while the fidelity/build notes separately distinguish PCSX2 visual checks from physical-console
+proof for individual UI paths. The rows above describe code that exists in the published tree; they do not generalize
+one reported package pass to every console, adapter, storage mode or individual visual behavior.
+
 <a name="extended-apa"></a>
 
 ## Extended APA
@@ -246,6 +374,94 @@ build for internal HDDs formatted with PS2 HDD Manager's banked APA layout.
 | ID | Feature | What it does | Source |
 | --- | --- | --- | --- |
 | `L1` | **APA HDDs over 2 TiB** Not planned | Splits a large internal HDD into APA “banks” and lists and launches games from every bank. RiptOPL stays on the standard APA layout — see [Internal HDD](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Internal-HDD#apa-pfs). | [EXTENDED\_APA.md](https://github.com/L10N37/Open-PS2-Loader-Extended-APA/blob/main/EXTENDED_APA.md) |
+
+<a name="e2opl"></a>
+
+## E2OPL
+
+[E2OPL](https://sourceforge.net/projects/e2opl/) — a historical OPL branch whose defining change was
+read-only EXT2 support for USB storage. Its published README requires the EXT2 partition to be first, uses 4096-byte
+blocks and supports ISO files rather than USBExtreme splitting.
+
+| ID | Feature | What it does | Source |
+| --- | --- | --- | --- |
+| `X1` | **EXT2 USB filesystem support** | Loads PS2 ISO images from a read-only EXT2 USB partition, avoiding FAT32's 4 GiB file limit and fragmentation requirement. RiptOPL supports FAT/exFAT-style BDM filesystems but has no EXT2 filesystem driver, so this remains a distinct storage-format capability even though exFAT solves most of the same practical problem today. | [SourceForge project](https://sourceforge.net/projects/e2opl/) [source README](https://sourceforge.net/p/e2opl/code/HEAD/tree/trunk/README) |
+
+<a name="modular-pademu"></a>
+
+## Open PS2 Loader Modular PADEMU
+
+[belek666/Open-PS2-Loader `modularPademu`](https://github.com/belek666/Open-PS2-Loader/tree/modularPademu)
+— a 2020 experimental branch that split PADEMU into controller-specific modules. DS3/DS4 overlap modern OPL,
+and its Xbox One USB path overlaps [P1](#ps2-launcher); the two controller classes below still have no
+equivalent module in RiptOPL.
+
+| ID | Feature | What it does | Source |
+| --- | --- | --- | --- |
+| `MP1` | **Xbox 360 controllers over USB** Historical | A dedicated wired-Xbox-360 module recognizes Microsoft and several third-party VID/PID pairs, translates reports to DualShock 2 input and drives LEDs/rumble. RiptOPL has no `xbox360usb` PADEMU module. | [xbox360usb.c](https://github.com/belek666/Open-PS2-Loader/blob/modularPademu/modules/pademu/xbox360usb/xbox360usb.c) |
+| `MP2` | **Generic USB HID gamepads** Historical | A generic HID module parses a USB gamepad's HID report descriptor and maps buttons, hats and axes into the emulated DS2 report instead of requiring a controller-specific driver. This is separate from Titan's keyboard/mouse support and BoliviaOS's USB keyboard support. | [hidusb.c](https://github.com/belek666/Open-PS2-Loader/blob/modularPademu/modules/pademu/hidusb/hidusb.c) |
+
+**ℹ Modular PADEMU status**
+
+These are historical source capabilities, not claims of current RiptOPL-era hardware validation. The branch head is
+[`66b93542`](https://github.com/belek666/Open-PS2-Loader/commit/66b935422bc83619fc30187418cbf189c375002a)
+from 2020\. Its Xbox One USB module is not counted separately because modern Xbox One / Series USB support is already P1.
+
+<a name="uopl-historical"></a>
+
+## uOPL (historical)
+
+[slimpuggamer/uOPL `uOPL-1`](https://github.com/slimpuggamer/uOPL/tree/uOPL-1) — the
+historical uOPL line mirrored by [NathanNeurotic/uOPL](https://github.com/NathanNeurotic/uOPL). Most of the
+features that once distinguished it are now directly present in RiptOPL: Favorites, Coverflow, per-game Neutrino,
+Mode 7, legacy `mass:` app paths, the extra theme keys, one-button Disable All in the cheat selector and
+cancellation of pending artwork work during launch.
+
+| ID | Feature | What it does | Source |
+| --- | --- | --- | --- |
+| `K1` | **Write debug logs to a BDM device** Debug build | Debug builds can switch `LOG()` from the normal debug transport to a block-device file and append messages to `mass0:opllog.txt`. RiptOPL still has UDP/PPC/DECI2-style debug output, but no equivalent **BD Debug Log** setting or file-backed BDM logger. | [include/ioman.h](https://github.com/slimpuggamer/uOPL/blob/uOPL-1/include/ioman.h) [src/ioman.c](https://github.com/slimpuggamer/uOPL/blob/uOPL-1/src/ioman.c) |
+
+<a name="rrve"></a>
+
+## RRVE / exaconn OPL wheel work
+
+[exaconn/Open-PS2-Loader](https://github.com/exaconn/Open-PS2-Loader) — the repository previously
+listed here as the wOPL Ridge Racer V Edition. Its current 2026 source has moved beyond that label and contains
+Logitech wheel work on `master`, plus a companion
+[`Driving-Force-2-negCon-Edition`](https://github.com/exaconn/Open-PS2-Loader/tree/Driving-Force-2-negCon-Edition)
+branch. The entry below describes the code that actually exists now rather than inferring features from the old RRVE name.
+
+| ID | Feature | What it does | Source |
+| --- | --- | --- | --- |
+| `RR1` | **USB Driving Force wheel with negCon presentation** Experimental | The DS34 USB path recognizes Logitech wheel devices, parses wheel/pedal reports and applies a spring/auto-centering command. The companion branch presents that wheel through the PS1 `negCon` protocol (`0x23`) instead of only emulating a normal DS2, which is useful to titles designed around negCon-style analog steering. RiptOPL's DS34 USB driver has no Logitech `dfreport` / negCon path. | [Logitech definitions](https://github.com/exaconn/Open-PS2-Loader/commit/3ab34d2028e3da9592b99b4681a7cdb324e3a070) [auto-centering](https://github.com/exaconn/Open-PS2-Loader/commit/e70e6cbddf39a68497c28b302d19695ee2ce753a) [negCon branch](https://github.com/exaconn/Open-PS2-Loader/tree/Driving-Force-2-negCon-Edition) |
+
+<a name="sopl"></a>
+
+## Stable Open PS2 Loader (sOPL)
+
+[mystyq/Stable-Open-PS2-Loader](https://github.com/mystyq/Stable-Open-PS2-Loader) — a
+stability-focused fork. Its artwork TAR caching, large-list work, BDM HDD support, game-size fixes, MMCE work and
+other older changes either exist in RiptOPL or have since been superseded there. One lower-level ATA behavior remains
+materially different.
+
+| ID | Feature | What it does | Source |
+| --- | --- | --- | --- |
+| `S1` | **ATA DRDY waiting for slow-starting SMR / SSD drives** Fix | sOPL's in-game ATAD path adds an `ata_wait_until_ready()` loop that waits for BUSY to clear and DRDY to assert at driver start and around ATA commands. It was introduced specifically for newer SMR/SSD drives that can take longer to become ready. RiptOPL has its own post-ATAD settling and HDD-detection safeguards, but its current `cdvdman/atad.c` does not implement this in-driver DRDY wait strategy. | [commit 3495d55b](https://github.com/mystyq/Stable-Open-PS2-Loader/commit/3495d55b96ce72497b6a922ab540ac76a58ca74a) [current atad.c](https://github.com/mystyq/Stable-Open-PS2-Loader/blob/master/modules/iopcore/cdvdman/atad.c) |
+
+**ℹ sOPL TAR claims vs. audited source**
+
+The May 2026 sOPL release text advertises `ART/art.tar`, `CFG/cfg.tar` and `CHT/cht.tar`.
+The published `release` tag points to an older commit, while current `master` visibly carries the
+ART reader/cache path. This survey does not turn an unlocated release-note claim into a separate gap. More importantly,
+RiptOPL `rebuild/main` now has a unified TAR engine for all three archive kinds, including
+`art_cache.bin`, `cfg_cache.bin` and `cht_cache.bin`, so none of those archive features
+is a current RiptOPL gap regardless.
+
+**ℹ Awaiting Comparison cleared**
+
+All eight variants that were previously reserved for comparison have now been audited. OPL Daily Build, Grimdoomer OPL
+and X2P produced no remaining unique RiptOPL gap and are recorded in [Checked, nothing missing](#checked).
+The five sources above produced six confirmed entries.
 
 <a name="checked"></a>
 
@@ -264,15 +480,23 @@ Surveyed with the rest. Everything these offer is already in RiptOPL or does not
 | [PS2-Widescreen/OPL-Widescreen-Cheats](https://github.com/PS2-Widescreen/OPL-Widescreen-Cheats) | A widescreen cheat collection that works with RiptOPL's [cheat engine](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Cheats) as it is. |
 | [ps2homebrew/Open-PS2-Loader-lang](https://github.com/ps2homebrew/Open-PS2-Loader-lang) | RiptOPL builds its [UI languages](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Languages) from this repository, including Galician and Serbian. |
 | [ps2homebrew/HDLGameInstaller](https://github.com/ps2homebrew/HDLGameInstaller) | A separate app that installs games into APA partitions. RiptOPL does not write APA partitions. |
+| [Open PS2 Loader Daily Build (OPL DB / OPL TA)](https://github.com/Jay-Jay-OPL/OPL-Daily-Builds) | Its historical ELM/PS1 page is superseded by RiptOPL's dedicated [PS1 Games](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games) view and current POPSTARTER/Ember paths. Its theme sound effects, startup audio and related theme assets are also already present or extended in RiptOPL's current sound/theme engine. |
+| [grimdoomer/Open-PS2-Loader](https://github.com/grimdoomer/Open-PS2-Loader) | The exFAT/GPT internal-HDD path that made this fork distinctive is already part of RiptOPL's [internal HDD](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Internal-HDD) support. Its later 64-bit BDM LBA / VMC-range safety work is also present in RiptOPL's current `bdmsupport.c`. |
+| [X2P (Xbox-to-PlayStation)](https://github.com/koraxial/Xbox-2-PlayStation-Emulator-AlFa) | X2P intentionally removes OPL features and presents a themed, USB-focused subset; it is not an Xbox emulator. Its sound/theme stack (SFX, startup audio and streamed OGG BGM) is already present and more extensively integrated in RiptOPL, so the audit found no net-added capability. |
 
 <a name="notes"></a>
 
 ## Notes
 
+- **LUNA parity checked on 2026-09-22:** audited against [`main@23112ec`](https://github.com/dnunezx/LUNA/commit/23112ecce73823b13d11d57fda0abd5968808d7c) and RiptOPL [`rebuild/main@abf14079`](https://github.com/NathanNeurotic/Open-PS2-Loader/commit/abf14079e66ae5a5f3f943011dbe3356e2e1152b). Eight source-backed gaps survived overlap checking. LU8 tracks LUNA's Neutrino in-game return because the implementation is present and RiptOPL's Neutrino core lacks IGR; it remains marked WIP because LUNA's current README has not promoted the feature to stable status.
+- **Previously awaiting variants fully audited on 2026-09-22:** E2OPL's historical SourceForge source; OPL Daily Build [`aa531a85`](https://github.com/Jay-Jay-OPL/OPL-Daily-Builds/commit/aa531a858c583104bfd577c4715339c8ce68d534); Modular PADEMU [`66b93542`](https://github.com/belek666/Open-PS2-Loader/commit/66b935422bc83619fc30187418cbf189c375002a); Grimdoomer's large-capacity branch [`d1f51be4`](https://github.com/grimdoomer/Open-PS2-Loader/commit/d1f51be4452074c2352931e0b9c474da9242e481) plus its later BDM LBA fix branch; historical uOPL [`0daf81fe`](https://github.com/slimpuggamer/uOPL/commit/0daf81fe035f5d29e5ca653cd8e4fe588fe9ea64); X2P [`160c3e18`](https://github.com/koraxial/Xbox-2-PlayStation-Emulator-AlFa/commit/160c3e18c508432323946fca9bb5cb989705f28e); exaconn master [`73a4921d`](https://github.com/exaconn/Open-PS2-Loader/commit/73a4921dee722837c18150d0c0f1a7f3675e8349) and negCon branch [`f9717f76`](https://github.com/exaconn/Open-PS2-Loader/commit/f9717f7676a6d7db588a1c042c3eaff36ec414b0); and Stable OPL [`770d5323`](https://github.com/mystyq/Stable-Open-PS2-Loader/commit/770d5323928ff20990d07d70a5ce266a95e0f6c4). Six new gaps survived code comparison; three projects moved to the no-gap table.
+- **Project Titan Magenta Edition parity checked on 2026-09-22:** audited against upstream [`main@2a69c259`](https://github.com/sobecapaklebs-dev/project-titan-magenta-edition/commit/2a69c259c80e351da118cb416de1e6f0129e2816) / `VERSION` 0.3.93-rc17 and RiptOPL [`rebuild/main@abf14079`](https://github.com/NathanNeurotic/Open-PS2-Loader/commit/abf14079e66ae5a5f3f943011dbe3356e2e1152b). Titan's controller, Smart IGR and Store/Download documentation explicitly retains physical-target validation caveats; those rows describe source capability, not a hardware-compatibility guarantee.
+- **NHDDL parity checked on 2026-09-20:** RiptOPL already has the visual Game ID signal used by PixelFX/RetroGEM hardware, MMCE GameID switching for SD2PSX/MemCard PRO2 on cross-device launches, remembered last-played selection with optional autostart, persistent ISO metadata caching, and global/per-game Neutrino arguments. Those are therefore not N-series gaps.
 - **Already in RiptOPL, so not listed:** the fix from wOPL PR #435 (remember the last played game when it is
   the first list entry), [PS2RD cheat images (`.img`)](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Cheats#ps2rd-image), cover art from
-  `ART/art.tar` ([Interface settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Settings#display-settings)), cheats from
-  [`CHT/cht.tar`](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Cheats#cht-files), the `<name>_show_run` theme key,
+  `ART/art.tar` ([Interface settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Settings#display-settings)), per-game configs from
+  `CFG/cfg.tar`, cheats from [`CHT/cht.tar`](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Cheats#cht-files), persistent TAR
+  index sidecars for all three archive kinds, the `<name>_show_run` theme key,
   RetroAchievements for [physical discs](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/RetroAchievements#physical-discs), per-game OSD language,
   virtual memory card creation, and the older USB driver that upstream PR #1752 proposes pinning.
 - **Shipped since the survey** ([PR #658](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/658)):
@@ -284,10 +508,12 @@ Surveyed with the rest. Everything these offer is already in RiptOPL or does not
 - **Device names:** RiptOPL accepts `usb0:` and `ata0:` style names for its boot path and
   ties each launch to its device by driver name, but reads files through `massN:`. wOPL uses the typed
   names throughout. That is a different approach rather than a missing feature, so it is not counted.
-- **`CFG/cfg.tar`:** wOPL's README lists it, but neither wOPL nor RiptOPL reads per-game configs from
-  an archive, so it is not counted either.
+- **TAR archive status:** the older survey note about `CFG/cfg.tar` is obsolete. RiptOPL
+  `rebuild/main` now has one indexed/persistently cached TAR engine for `ART/art.tar`,
+  `CFG/cfg.tar` and `CHT/cht.tar`. Consequently, sOPL's TAR work is not a current gap, and an
+  archive claim is counted only when its implementation can be located in the audited source.
 
 ---
 
-Source: [fork-gaps.html @ fc2e13154e51](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fc2e13154e51e53d3928a71de7462d25c40feaad/fork-gaps.html).
+Source: [fork-gaps.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/fork-gaps.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/fork-gaps.html).

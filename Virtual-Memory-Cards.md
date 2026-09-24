@@ -173,5 +173,5 @@ Yes. Because the Name field is free-form, you can type the same filename for mul
 
 ---
 
-Source: [vmc.html @ fc2e13154e51](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fc2e13154e51e53d3928a71de7462d25c40feaad/vmc.html).
+Source: [vmc.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/vmc.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/vmc.html).

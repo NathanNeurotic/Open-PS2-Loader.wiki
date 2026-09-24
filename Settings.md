@@ -343,17 +343,18 @@ What happens as a game starts, and the global defaults per-game settings fall ba
 | Default Loader Core | \<OPL\> / Neutrino | Core for games whose per-game *Loader Core* is *Default*. *\<OPL\>* (the default) is the native core; *Neutrino* chains the external `neutrino.elf`. A per-game choice always wins. See [Neutrino Core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino). |
 | OSD Defaults | \[sub-screen\] | The global [OSD Settings](#osd-settings): the console language, screen size and video mode handed to games that do not set their own. |
 | GSM Defaults (All Games) | \[sub-screen\] | The global GSM settings. See [GSM Video Modes](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/GSM). |
-| Neutrino Device | Auto / Memory Card / USB / MX4SIO / MMCE / HDD (exFAT) / HDD (APA) / Game's Device / iLink | Which device *type* to search for `<root>:/neutrino/neutrino.elf`. *Auto* tries the active game device first, then a legacy custom path, then mc0 and mc1. *Game's Device* tries only the game's own device, with no memory-card fallback, so a miss stops the launch with a "not found" message. See [Neutrino Core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino). |
+| Neutrino Path | text (full path) | Where `neutrino.elf` is. *\<not set\>* (the default) looks on the active game's device, then `mc0:`/`mc1:`; a path you set is tried first, on any device, and falls back the same way when it is unavailable. Device aliases such as `usb:/`, `ata:/`, `mmce:/`, `hdd:/` and `smb:/` are accepted. For MMCE \+ GameID switching, keep Neutrino on `mmceN:` (or the MMCE Prefix Path), not the same slot's `mcN:`. Replaces the old *Neutrino Device* picker. See [Neutrino Core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino#neutrino-device). |
 | Neutrino Video | Off / 240p / 480p / 1080i x1 / 1080i x2 / 1080i x3 | Default Neutrino `-gsm` video mode for games whose per-game picker is *Default*. Off by default. |
 | Neutrino GSM Compatibility | Off / Type 1 (GSM/OPL) / Type 2 / Type 3 | Field-flipping fix for games that shake or tear under a forced Neutrino video mode: the `:c` half of `-gsm`. Greyed until a Neutrino Video mode is set. Off by default. |
 | Neutrino Advanced Arguments | \[sub-screen\] | The structured global Neutrino arguments editor. These apply to every Neutrino game; per-game arguments add on top. Prefix a flag with `$` to disable it without deleting it. See [Neutrino Core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino). |
 
-**Setting the Neutrino ELF path longer than 31 characters**
+**Neutrino Path spellings and upgrades**
 
-The *Neutrino Device* picker covers the common locations automatically. If you need a
-fully custom path (e.g. `mass0:NEUTRINO/neutrino.elf`) you can set the
-`neutrino_path` key directly in `settings_riptopl.cfg`. The auto-detect logic in
-`sbResolveNeutrinoPath()` gives this value priority when the file exists.
+The editor takes the whole path and scrolls, so there is no 31-character limit any more. Typed
+aliases (`usb:/`, `ata:/`, `mx4sio:/`, `ilink:/`) search
+every mounted device of that family; `mass0:/` means exactly that slot. An old
+*Memory Card* or *HDD (APA)* picker choice becomes the matching path when you upgrade.
+The full rules are in [Neutrino Core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino#neutrino-device).
 
 
 
@@ -383,8 +384,7 @@ PS1 games: both cores (POPSTARTER and Ember), the PS1 list, and the BDMA driver 
 | Option | Values | Description |
 | --- | --- | --- |
 | PS2/PS1 Game Display | Both (L3) / Mixed / PS2 / PS1 | The same setting as on [Interface](#display-settings). |
-| POPSTARTER.ELF Device | Default / Memory Card / USB / MX4SIO / MMCE / HDD (exFAT) / HDD (APA) / Custom / Game's Device / iLink | Which device holds `POPS/POPSTARTER.ELF`. *Default* tries the boot device, then the VCD's own device. *Game's Device* uses only the VCD's device. *Custom* shows *POPSTARTER.ELF Path*. SMB PS1 VCDs also use an `SB.<name>.ELF` selector. |
-| POPSTARTER.ELF Path | text (path) | Shown only with *Custom*. Falls back to the device's `POPS` folder when blank or missing. The keyboard stops at 31 characters; longer paths go in `settings_riptopl.cfg`. |
+| POPSTARTER.ELF Path | text (full path) | Where `POPSTARTER.ELF` is. *\<not set\>* (the default) looks in the VCD's own `POPS` folder, then `mc0:`/`mc1:`; APA HDD VCDs use `__common/POPS`. A path you set is tried first, on any device, and falls back the same way when it is unavailable. The editor takes the whole path. Replaces the old *POPSTARTER.ELF Device* picker, whose device choice becomes the matching path when you upgrade. SMB PS1 VCDs also use an `SB.<name>.ELF` selector. |
 | RetroGEM Game ID | Off / On | Draws the game-ID barcode read by Pixel FX / RetroGEM / PS2Digital when a PS1 VCD launches. On by default. |
 | Ember Display Mode | Default / 240p / 480p | Output mode Ember uses. 240p or 480p is written to `settings.txt` in the launching device's `EMBER` folder; *Default* removes that setting again, and the file too if it held nothing else. |
 | VCD Games List Settings | \[sub-screen\] | See [below](#vcd-list-settings). |
@@ -499,5 +499,5 @@ of core. See [Per-game Settings](https://github.com/NathanNeurotic/Open-PS2-Load
 
 ---
 
-Source: [settings.html @ fc2e13154e51](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fc2e13154e51e53d3928a71de7462d25c40feaad/settings.html).
+Source: [settings.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/settings.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/settings.html).

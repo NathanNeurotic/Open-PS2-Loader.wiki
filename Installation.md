@@ -50,7 +50,7 @@ The `RIPTOPL-<version>.zip` package contains:
 - `APP_RIPTOPL-OFFICIALROLLING/RIPTOPL.ELF` — #4 moving official `ps2homebrew:main` canary.
 - `POPS/` — the single canonical release folder for POPSTARTER support. It contains `POPSTARTER.ELF`, the SMB externals, `PATCH_5.BIN`, and every loose BDMA `usbd.irx.*` / `usbhdfsd.irx.*` pair, including `.ilink`. No BDMA pair is embedded in `RIPTOPL.ELF`, and there is no duplicate release-root `POPSTARTER/` folder. Only `POPS.ELF` — Sony's PS1 emulator — is not distributed here.
 - `EMBER/` — the bundled external Ember PS1 core, unmodified and ready for the user-supplied BIOS and games.
-- `neutrino/` — the bundled Neutrino external core, shipped extracted as a drag-and-drop folder (`neutrino.elf` \+ `config/` \+ `modules/`) used by the **network-boot (UDPBD/UDPFS)** subsystem (pre-populated with the UDPFS config). Copy it to `mc?:/neutrino/` — that path is exactly what **Neutrino Device** auto-detect looks for, and the same copy serves both per-game Neutrino launching and network boot. No separate download is needed.
+- `neutrino/` — the bundled Neutrino external core, shipped extracted as a drag-and-drop folder (`neutrino.elf` \+ `config/` \+ `modules/`) used by per-game Neutrino launching and **network boot (UDPBD/UDPFS)** (pre-populated with the UDPFS config). Copy the **whole folder** to a resolver location. Ordinary non-MMCE setups may use `mc0:/neutrino/` or `mc1:/neutrino/`; for MMCE games using GameID card switching, use the MMCE game device instead (`mmceN:/neutrino/`, or under its Prefix Path). No separate download is needed.
 - Five `.url` shortcuts — [PS2-Servers](https://github.com/NathanNeurotic/PS2-Servers), [udpfs-server](https://github.com/YouKnow-sys/udpfs-server), [OrbitPS2 Manager](https://github.com/Luden02/OrbitPS2-Manager), [OPL PS1 AIO Converter GUI](https://github.com/shaanhomebrew-cloud/OPL-PS1-AIO-Converter-GUI), and [PS2RD CHT Manager](https://github.com/TheRealNextria/PS2RD-CHT-Manager). These are links to the maintained external tools; the tools themselves are not embedded in the RiptOPL package.
 
 The final GitHub asset set contains archives by purpose (including the separate experimental RA package): the unified package, exact source snapshot, variants, and the language/debug packs when those optional jobs produce them. Bare loader ELFs and build/checksum manifests are not separate public assets; standard loaders are inside the unified package, and DualSense loaders are inside `RIPTOPL-VARIANTS-*.zip`.
@@ -79,7 +79,7 @@ The ELF filename itself does not matter to RiptOPL, only to your launcher's menu
 
 ### 3\. (Optional) Place the Neutrino folder
 
-Copy the bundled `neutrino/` folder (drag-and-drop: `neutrino.elf` \+ `config/` \+ `modules/`, pre-populated with the UDPFS config) to `mc0:/neutrino/` or `mc1:/neutrino/`. That one copy serves both **per-game Neutrino launching** and **network boot (UDPBD/UDPFS)** — the resolver finds `mc?:/neutrino/neutrino.elf` automatically, and the `mc?:NEUTRINO/neutrino.elf` form is accepted too. You can also pick a device type with **Neutrino Device** (**Settings → Game Launching**) after first boot, or set a full custom path with the `neutrino_path` key in `settings_riptopl.cfg`. See [Neutrino Core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino).
+Copy the bundled `neutrino/` folder (drag-and-drop: `neutrino.elf` \+ `config/` \+ `modules/`, pre-populated with the UDPFS config) to a location RiptOPL can keep available through the launch handoff. For ordinary non-MMCE setups, `mc0:/neutrino/` or `mc1:/neutrino/` is supported. **For MMCE games with GameID card switching, put the folder on the MMCE game device**: `mmce0:/neutrino/` / `mmce1:/neutrino/`, or under your configured MMCE Prefix Path. The automatic lookup probes the active game's prefix and device root before the memory cards. If Neutrino resolves from `mcN:` on the MMCE slot, RiptOPL deliberately skips that slot's GameID switch so the loader is not displaced, which means the per-game card switch is not applied for that launch. To use a copy anywhere else, set **Settings → Game Launching → Neutrino Defaults → Neutrino Path** to its full path. See [Neutrino Core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino).
 
 ### 4\. Prepare your storage device
 
@@ -164,6 +164,20 @@ do not assume it is always `mc0:/OPL/`.
 
 If you previously used an older RiptOPL build that saved as `conf_riptopl.cfg`, the new build automatically migrates your settings the next time it saves — you do not need to rename anything manually.
 
+<a name="from-official-opl"></a>
+
+### Coming from official OPL
+
+If the place RiptOPL reads its settings from has no RiptOPL settings but does have official OPL's
+`conf_opl.cfg`, RiptOPL starts from that file. Swapping `RIPTOPL.ELF` in for
+`OPNPS2LD.ELF` (in a PSBBN, OSDMenu or HDD-OSD launcher, or a plain memory card or USB install)
+therefore keeps the devices and options you already set. RiptOPL only **reads** that file and never writes it:
+the first save writes `settings_riptopl.cfg` to RiptOPL's own settings home.
+
+**Auto Loading** (a game started straight from PSBBN, OSDMenu or another launcher) reads the same settings
+home as the menu, so global game settings apply the same way. If such a launch cannot go ahead, because the ISO
+is missing or the device cannot be used, RiptOPL opens its menu instead of stopping on a black screen.
+
 The config file is discovered and written in this priority order (first found wins on read; saves always go back to the same path it was read from):
 
 - The folder `RIPTOPL.ELF` was launched from (its working directory) — this is the config home
@@ -228,5 +242,5 @@ On a slow device a folder of loose images costs one file open per cover. **Cover
 
 ---
 
-Source: [install.html @ fc2e13154e51](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fc2e13154e51e53d3928a71de7462d25c40feaad/install.html).
+Source: [install.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/install.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/install.html).

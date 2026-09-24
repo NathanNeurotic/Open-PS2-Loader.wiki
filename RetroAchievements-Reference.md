@@ -10,14 +10,19 @@ else — talking to the RetroAchievements servers, deciding what unlocked, your 
 PC.
 
 Based on the RetroAchievements implementation by **[hacan359 (yoba)](https://github.com/hacan359/Open-PS2-Loader/pull/1)**.
-Use the upstream **[xeRAbora PC client](https://github.com/hacan359/xerabora)** with RiptOPL's RA build.
+Use the upstream **[xeRAbora PC client](https://github.com/hacan359/xerabora)** with RiptOPL's RA build. Download the required **[v0.1.0-alpha.10 release](https://github.com/hacan359/xerabora/releases/tag/v0.1.0-alpha.10)**.
+
+RiptOPL's real-hardware stabilization was contributed by **[oMrRexD](https://github.com/oMrRexD)** through
+PRs **#702–#705**, covering the ee_core stack squeeze, MMCE DEV9 dependency, cold-launch network
+bring-up / unusable-IP fallback, and the misplaced RA settings rows.
 
 ---
 
 ## Status
 
-**Implemented, not yet validated on PS2 hardware.** Every part below exists in the build; not one of them
-has run on a PlayStation 2. Treat the RA variant as a development build until that changes.
+**Implemented, with the USB/MMCE telemetry path now exercised on real PS2 hardware during oMrRexD's
+stabilization work.** Broader launch paths and edge cases remain development-grade and should still be
+validated individually before being treated as finished.
 
 | Part | State |
 | --- | --- |
@@ -150,17 +155,28 @@ network.** OPL's own network settings supply it: whatever address, netmask and g
 there are handed to the in-game Ethernet driver on every RA launch. If those are wrong or unset, the
 game runs normally but nothing reaches the PC.
 
+A launch with a watch list and telemetry on brings the menu's network up first when it is not up
+already, so it takes a moment longer. That is not optional: the in-game DEV9 driver does not power
+the network adapter on, it expects the menu to have done it, and without it no packet leaves the
+console. It is also how the console learns its address when it uses DHCP. If the network cannot
+come up -- no cable, no adapter, no usable IP address or DHCP lease -- the game launches without
+achievements and the menu shows a notice. With the adapter powered and no link, the in-game
+network driver would otherwise wait for a cable for ever and the game would never start.
+
 The PC client is found automatically: the console broadcasts a query on UDP port 18194 and the client
 answers. Nothing is stored between runs.
 
-The sender follows xeRAbora alpha.8's console changes (`9bacfe59` and `9531fd9c`): it polls
-every 4 ms, sends each new snapshot once, and retries a busy transmitter or torn copy on the
-next poll. An unchanged snapshot is repeated only after about a second without a new one.
-RiptOPL additionally records the sequence of the staged payload, rather than rereading the live
-DMA buffer after sending, and leaves a snapshot pending if any packet fails to send. These
-contracts have host regression tests; snapshot loss and gameplay timing still need PS2 validation.
-Use the current upstream xeRAbora PC client. This sender update does not establish that the
-SMB/HTTP gameplay limitation above is fixed.
+The console integration follows **xeRAbora v0.1.0-alpha.10** (`ebd18ed6`, paired with console commit `0c5f61a3` / `6c7e9a79` and CodeRabbit hardening `136f2620`). This release brings significant stability improvements between OPL and RA:
+
+- **Console pointer-chain resolution:** Achievements that read through pointers previously never unlocked because the console only read a flat list of addresses (one measured set lost 22 of 50 achievements). In alpha.10, xeRAbora compiles pointer chains into nodes (parent, static offset, read size) sent as a tail after the watch addresses. `ee_core` walks the nodes once per frame and appends the dynamic `(address, value)` pair per node.
+- **Null base and broken chain protection:** If a chain's base pointer resolves to 0 (a null pointer or an out-of-range parent), RiptOPL forces the pair out as address 0 rather than adding the offset and reading random memory from the VBlank interrupt handler.
+- **Interrupt memory safety:** Addresses outside `0x00080000..0x02000000` (such as `0x00000000` found in some achievement sets like X-Men Origins) are never dereferenced in the interrupt handler. Reading outside mapped RAM caused TLB misses during VBlank and hung games on loading screens. Unreadable entries are reported as 0 so the snapshot maintains its structure.
+- **PC client stability:** xeRAbora v0.1.0-alpha.10 drops tracked leaderboards when the console disconnects instead of hanging stale on screen.
+- **Snapshot delivery:** Telemetry polls every 4 ms, sends each new snapshot once, retries busy or torn copies, repeats unchanged snapshots after ~1 second without a new one, and commits only the staged sequence once accepted.
+
+> [!IMPORTANT]
+> **Client Version Compatibility:** Always use **[xeRAbora v0.1.0-alpha.10](https://github.com/hacan359/xerabora/releases/tag/v0.1.0-alpha.10)** with this build. Using earlier versions (alpha.8/alpha.9) lacks pointer-chain nodes and out-of-range memory handling, while arbitrary unverified versions risk protocol drift.
+
 
 ---
 
@@ -190,11 +206,14 @@ is now wrong.
 
 The rolling release publishes the flavour as its own archive, **`RIPTOPL-RetroAchievements-*.zip`**, built to the
 same shape as the main package: `POPS/`, `EMBER/`, `neutrino/` and the PC-tool shortcuts, with
-loader folders in place of the standard ones:
+`APPS/APP_RIPTOPL-RA/RIPTOPL-RA.ELF`, matching `ART/RIPTOPL-RA.ELF_*.png` artwork, and
+`APP_RIPTOPL-RA.psu`. The PSU contains only the direct files of `APP_RIPTOPL-RA`; import it with a
+PS2 save manager for a memory-card installation, then copy the other folders separately. The
+archive also keeps these labelled loader folders for comparing builds:
 
 | Folder | Build |
 | --- | --- |
-| `APP_RIPTOPL-RA-PINNED/` | Pinned ps2dev toolchain, `PADEMU=1` (the default). Start here. |
+| `APP_RIPTOPL-RA-PINNED/` | Pinned ps2dev toolchain, `PADEMU=1` (the installable app's first choice). Start here for build comparisons. |
 | `APP_RIPTOPL-RA-ROLLING/` | `ps2dev:latest`, `PADEMU=1` |
 | `APP_RIPTOPL-RA-PINNED-nopademu/` | Pinned ps2dev toolchain, `PADEMU=0` |
 | `APP_RIPTOPL-RA-ROLLING-nopademu/` | `ps2dev:latest`, `PADEMU=0` |
@@ -202,7 +221,7 @@ loader folders in place of the standard ones:
 RA is built with the ps2dev toolchain only, so these folders say `PINNED`/`ROLLING` where the main
 package says `PS2DEVPINNED`/`PS2DEVROLLING`. The names are kept short on purpose: a memory card file
 name stops at 31 characters, and the release workflow fails rather than ship a longer one. The
-archive also carries **`xeRAbora.url`**, because the loader does nothing without the PC client.
+archive also carries **`xeRAbora.url`** (pointing directly to the paired [v0.1.0-alpha.10 release](https://github.com/hacan359/xerabora/releases/tag/v0.1.0-alpha.10)), because the loader does nothing without the PC client.
 
 It is deliberately *not* an entry in `RIPTOPL-VARIANTS-*.zip`: that archive is a ~120 MB bag of every
 build permutation, and the release workflow excludes it from the permanent MEGA archive as a
@@ -308,10 +327,13 @@ Hand testers a **run-pinned nightly.link build**, never a bare artifact link.
 * **hacan359 (yoba)** — the RetroAchievements design, the console implementation this port follows,
   and the PC client. Physical-disc integration follows the
   [upstream disc implementation](https://github.com/hacan359/Open-PS2-Loader/tree/cb713e686acb2fb63de20aa44b3fd4e8c59ca680).
+* **[oMrRexD](https://github.com/oMrRexD)** — the real-hardware RA stabilization work merged through
+  PRs #702–#705: ee_core stack recovery, MMCE DEV9, launch-time network readiness/fallback, and the
+  RA settings-page correction, plus the hardware investigation that exposed those failures.
 * `src/md5.c`, `include/md5.h` — L. Peter Deutsch, zlib licence, vendored unchanged.
 
 **Related guide:** [RetroAchievements](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/RetroAchievements).
 
 ---
 
-Source: [docs/RETROACHIEVEMENTS.md @ 3ce281b0793c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/3ce281b0793c35d77407ef3ce5ed003856c43dec/docs/RETROACHIEVEMENTS.md).
+Source: [docs/RETROACHIEVEMENTS.md @ 97af27d9f35d](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/97af27d9f35d01c507a098093a2495d828a76d2a/docs/RETROACHIEVEMENTS.md).

@@ -104,13 +104,21 @@ RiptOPL equip failure from a POPSTARTER/BDMA runtime failure after handoff.
 
 ### POPSTARTER.ELF path
 
-By default RiptOPL looks for `POPSTARTER.ELF` in each device's `POPS`
-folder. To pin it to one device instead, set
-**Settings → PS Emulation Settings → POPSTARTER.ELF Device** — Default, Memory Card, USB, MX4SIO, MMCE,
-HDD (exFAT), HDD (APA), Custom, Game's Device, or iLink. The free-text **POPSTARTER.ELF Path** field
-below it only appears when the Device is set to **Custom**. The on-screen editor caps at 31
-characters; for a longer path set `popstarter_path` in
-`settings_riptopl.cfg` directly.
+RiptOPL looks for `POPSTARTER.ELF` in a fixed order:
+
+1. **Settings → PS Emulation Settings → POPSTARTER.ELF Path**, when it is set. It is a full
+   path on any device, for example `mmce0:/POPS/POPSTARTER.ELF` or
+   `usb:/POPS/POPSTARTER.ELF`; the device aliases are the ones listed for the
+   [Neutrino Path](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino#neutrino-device). The editor takes the whole path.
+2. The VCD's own device: its `POPS/POPSTARTER.ELF`. For an APA HDD VCD this is
+   `hdd0:__common/POPS/POPSTARTER.ELF`.
+3. `mc0:/POPS/POPSTARTER.ELF`, then `mc1:/POPS/POPSTARTER.ELF`.
+
+A path that is set but unavailable falls through to the next two steps. The path may be on a
+different device from the VCD; RiptOPL keeps both mounted until POPSTARTER has loaded. If you
+relocate `POPSTARTER.ELF`, keep the BDMA driver variants in the same folder: RiptOPL
+looks for them there first. The old **POPSTARTER.ELF Device** picker is gone; its device choice
+becomes the matching path when you upgrade.
 
 <a name="ember"></a>
 
@@ -363,5 +371,5 @@ re-documented here:
 
 ---
 
-Source: [ps1-vcd.html @ fc2e13154e51](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fc2e13154e51e53d3928a71de7462d25c40feaad/ps1-vcd.html).
+Source: [ps1-vcd.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/ps1-vcd.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/ps1-vcd.html).

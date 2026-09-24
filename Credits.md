@@ -127,6 +127,18 @@ as its own `RIPTOPL-RetroAchievements-*.zip` build with a shortcut to xeRAbora i
 *RiptOPL* problems to [us](https://github.com/NathanNeurotic/Open-PS2-Loader/issues)
 first, not to him — the loader side is ours.
 
+### [oMrRexD](https://github.com/oMrRexD) — RetroAchievements stabilization
+
+Contributor of the **real-hardware investigation and stabilization pass** that made RiptOPL's
+RetroAchievements build reliably boot and communicate on the tested USB/MMCE paths. His PRs
+**#702–#705** traced and fixed the ee\_core stack squeeze, restored the MMCE DEV9 dependency,
+made cold telemetry launches bring networking up safely with an unusable-IP fallback, and moved
+the RA controls back to the Network page where they are actually read and saved.
+
+The work was deliberately kept narrow and isolated from normal builds, and the fixes were backed
+by testing on a real PlayStation 2\. That contribution is part of the reason the RA port moved from
+"builds" to something that could actually be exercised on hardware.
+
 ### saildot4k — BDMA-ATA / exFAT HDD
 
 Contributor of **BDMA-ATA** (exFAT internal-HDD block-device support via BDMAssault),
@@ -228,8 +240,9 @@ PS2-Servers are **third-party projects**, independently maintained and not part 
   folder. Shipped as `PS2RD-CHT-Manager.url`.
 - **[Neutrino](https://github.com/rickgaiser/neutrino)** by **[rickgaiser](https://github.com/rickgaiser)** — not a shortcut but a
   *bundle*: ships *inside* the package as a ready-to-use `neutrino/`
-  folder (drag-and-drop to `mc?:/neutrino/`), under AFL-3.0. RiptOPL's second PS2
-  loader core. See above.
+  folder. Ordinary memory-card placement is supported; for MMCE \+ GameID card switching, keep the
+  complete folder on `mmceN:` (or under the MMCE Prefix Path) rather than the switched
+  `mcN:` view. AFL-3.0. RiptOPL's second PS2 loader core. See above.
 - **[Ember](https://github.com/Gageformer/Ember/releases)** by **[Gageformer](https://github.com/Gageformer)** — likewise bundled rather than
   linked: an `EMBER/` folder inside the package, unmodified, under its own licence.
   RiptOPL's second PS1 core. See above.
@@ -301,5 +314,5 @@ is where the community's energy should go for long-term development.
 
 ---
 
-Source: [credits.html @ fc2e13154e51](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fc2e13154e51e53d3928a71de7462d25c40feaad/credits.html).
+Source: [credits.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/credits.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/credits.html).

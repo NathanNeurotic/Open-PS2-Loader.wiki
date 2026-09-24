@@ -182,17 +182,28 @@ meaning POPSTARTER can read BDMA module files from the MMCE card when you use an
 
 ## Neutrino on MMCE
 
-Per-game [Neutrino](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino) is fully supported for games stored on MMCE. When a game's
-Loader Core is set to Neutrino, OPL hands the launch to `neutrino.elf`. Neutrino itself can be stored
-on the MMCE card at `mmce0:/neutrino/neutrino.elf` (or `mmce1:/`) — select
-**MMCE** in the **Neutrino Device** picker on **Settings → Game Launching**. That picker lists device
-*types* (Auto, Memory Card, USB, MX4SIO, MMCE, HDD (exFAT), HDD (APA), Game's Device, iLink), not per-slot entries, so there is
-no separate `mmce0`/`mmce1` choice. **Auto** also works: it probes the active game device
-for a co-located `neutrino/neutrino.elf` before falling back to `mc0:`/`mc1:`, so a
-neutrino.elf on the MMCE card is found automatically when you launch an MMCE game — an explicit device pick is no
-longer required. **Game's Device** is the stricter variant: it probes *only* the active game's own device
-for a co-located `neutrino/neutrino.elf`, with no legacy-path and no `mc0:`/`mc1:`
-fallback — a miss toasts "not found" and aborts the launch instead of quietly using a core you did not pick.
+Per-game [Neutrino](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino) is fully supported for games stored on MMCE. Copy the
+**complete** bundled `neutrino/` folder to the MMCE game device, not just
+`neutrino.elf`. With a blank MMCE Prefix Path, use
+`mmce0:/neutrino/` or `mmce1:/neutrino/`. If you use a prefix such as
+`OPL`, the resolver also probes that game prefix first — for example
+`mmce0:/OPL/neutrino/` — before the bare `mmceN:` root.
+
+**⚠ MMCE \+ GameID: do not rely on an mcN: Neutrino install**
+
+When **Send GameID on Launch** is enabled, the MMCE device switches the emulated memory-card
+view for the selected game. If the Neutrino install is on that same slot's `mcN:` view,
+the switch would replace the filesystem holding `neutrino.elf`, `config/` and
+`modules/` before the handoff finishes. RiptOPL detects this collision and protects the
+launch by **skipping that GameID switch** (and showing a warning), so the per-game card image is
+not applied for that launch. The MMCE mass-storage path `mmceN:` is not affected by the
+card switch; keeping Neutrino there allows both Neutrino and per-game GameID switching to work.
+
+With **Neutrino Path** left at *\<not set\>*, RiptOPL checks the active game's
+prefix and bare device root, then `mc0:`/`mc1:`, so a copy on the MMCE game
+device is found first. To use one specific copy, set Neutrino Path to its full path, for example
+`mmce0:/neutrino/neutrino.elf`; it is tried before the automatic lookup. See
+[Neutrino Core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino#neutrino-device).
 
 **ℹ USBExtreme (.ul) and ZSO on MMCE**
 
@@ -241,5 +252,5 @@ save.
 
 ---
 
-Source: [mmce.html @ fc2e13154e51](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fc2e13154e51e53d3928a71de7462d25c40feaad/mmce.html).
+Source: [mmce.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/mmce.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/mmce.html).

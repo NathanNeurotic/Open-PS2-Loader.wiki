@@ -10,41 +10,49 @@ attribution. Report *launching* problems to us and genuine Neutrino bugs upstrea
 
 **ℹ These features are specific to RiptOPL**
 
-The **Loader Core** selector, the **Neutrino Device** picker, the structured **Launch Args** sub-screen, and the per-game **Neutrino Video** picker are all additions in this fork. They do not exist in stock OPL or wOPL.
+The **Loader Core** selector, the **Neutrino Path** setting, the structured **Launch Args** sub-screen, and the per-game **Neutrino Video** picker are all additions in this fork. They do not exist in stock OPL or wOPL.
 
 <a name="install"></a>
 
 ## 1\. Install Neutrino
 
-The release package includes a complete `neutrino/` folder: copy the whole folder to a
-device OPL searches. A memory card is the zero-config choice, but it is the **last** place OPL looks,
-not the first. The full order is:
+The release package includes a complete `neutrino/` folder: copy the **whole folder**
+to a location RiptOPL can keep available through the handoff. On ordinary non-MMCE setups,
+`mc0:/neutrino/` or `mc1:/neutrino/` is supported. A memory card is the last
+automatic location OPL looks, not the first.
+
+**⚠ MMCE users: place Neutrino on the MMCE game device**
+
+If you use **Send GameID on Launch**, put the complete folder on `mmceN:` rather than
+relying on the same slot's `mcN:` view: use `mmceN:/neutrino/`, or put
+`neutrino/` under the configured MMCE Prefix Path. The GameID command switches the
+emulated memory-card view. An `mcN:`-hosted Neutrino would be displaced by that switch,
+so RiptOPL detects the collision and **skips the GameID switch for that launch** to keep the
+loader readable. An `mmceN:` install is not affected, so the per-game card switch can
+still occur. The automatic lookup deliberately probes the active game device before the memory cards.
+
+The lookup order is fixed:
 
 | Priority | Where OPL looks |
 | --- | --- |
-| 1 | The device type chosen in **Neutrino Device** (**Settings → Game Launching**), when it is not *Auto* |
-| 2 | A custom path in the `neutrino_path` key of `settings_riptopl.cfg` (see below) |
-| 3 | The active game's own device: `<games prefix>/neutrino/`, then `<device root>/neutrino/` |
-| 4 | The internal **APA HDD**'s OPL data partition, while the HDD is started (see below) |
-| 5 | `mc0:` / `mc1:`: `NEUTRINO/neutrino.elf` and its lowercase / `NEUTRINO.ELF` variants |
+| 1 | **Neutrino Path**, when it is set (**Settings → Game Launching → Neutrino Defaults**) — see [§3](#neutrino-device) |
+| 2 | The active game's own device: `<games prefix>/neutrino/`, then `<device root>/neutrino/`. For an APA HDD game this is the OPL data home already mounted on `pfs0:` (`+OPL` or `__common/OPL`) |
+| 3 | `mc0:` / `mc1:`: `NEUTRINO/neutrino.elf` and its lowercase / `NEUTRINO.ELF` variants |
 
-A miss on the device you picked falls through to the automatic tiers. The exception is **Game's Device**,
-which only looks on the game's own device and reports "not found" instead of falling back.
+A Neutrino Path that is set but unavailable does not strand the launch: the lookup carries on to the game device and the memory cards. If none of them holds a complete install when you launch a game set to the Neutrino core, OPL shows a warning and falls back to the `<OPL>` core for that launch only.
 
-The **internal APA HDD** is also searched, through the OPL data partition OPL has already mounted — the same partition NHDDL resolves for its own `hdd0:/<OPL partition>/neutrino/neutrino.elf` rule (read from `hdd0:__common/OPL/conf_hdd.cfg`, with `+OPL` or `__common/OPL` as fallbacks). In practice that means one of these two layouts, with nothing to configure:
+**⚠ Upgrading with Neutrino on the APA HDD**
 
-| Your OPL data home | Put Neutrino at |
-| --- | --- |
-| `+OPL` (preferred when the partition exists) | `hdd0:/+OPL/neutrino/` |
-| `__common` | `hdd0:/__common/OPL/neutrino/` |
+Older builds also searched the APA HDD's OPL data home automatically for games on *other*
+devices. That search is gone. If Neutrino lives in `hdd0:/+OPL/neutrino/` or
+`hdd0:/__common/OPL/neutrino/` and you use it for USB, MMCE or network games, set
+**Neutrino Path** to `hdd:/neutrino/neutrino.elf`. HDD games still find it through the
+game-device tier.
 
-The APA HDD must be **started** for this to resolve — nothing is mounted to read otherwise — but the game itself may live anywhere: a USB or MMCE game can boot from an APA-hosted Neutrino, and OPL keeps that partition mounted across the handoff. An install on a partition that is *not* the OPL data home cannot be reached; move it, or use another device.
-
-If none of those paths exist when you launch a game set to the Neutrino core, OPL shows a warning and falls back to the `<OPL>` core for that launch only.
-
-### Custom Neutrino ELF path
-
-You can override the lookup entirely with the `neutrino_path` key in `settings_riptopl.cfg`; there is no menu row for it. When it is set and the file exists it takes priority over every candidate above. Leave it out to use the auto-detection. To pick a device type instead, use **Neutrino Device** on **Settings → Game Launching**.
+The old **Neutrino Device** picker is gone. If it was set to **Memory Card** or **HDD (APA)**,
+that choice now appears as the matching Neutrino Path, and until you edit it RiptOPL also tries the
+other folder/file spellings the picker accepted, because memory cards and APA partitions are
+case-sensitive. The other old choices load as *\<not set\>*.
 
 ### Network boot exception
 
@@ -106,23 +114,48 @@ PlayStation 1 titles always boot through their own core — **POPSTARTER.ELF** f
 
 <a name="neutrino-device"></a>
 
-## 3\. Neutrino Device picker
+## 3\. Neutrino Path
 
-Under **Settings → Game Launching → Neutrino Defaults → Default Device** you can pin Neutrino to a specific storage device **type**, or leave it on **Auto**. This is a device *type* (not a fixed device-name slot): OPL resolves the chosen type to its live device token(s) at launch — USB / MX4SIO / iLink / HDD (exFAT) resolve to `massN:`, MMCE resolves to `mmceN:`, and HDD (APA) resolves inside the OPL data partition already mounted on `pfs`. It then probes `<root>:/neutrino/neutrino.elf` (plus case variants) on that device type. When set to **Auto**, OPL honours a legacy custom Neutrino ELF path first, then probes the **active game device** for a co-located `neutrino.elf`, then the APA HDD’s OPL data partition, and only then falls back to the `mc0`/`mc1` candidate list. A separate **Game's Device** choice narrows the search to the active game's own device and nothing else — no legacy custom path and no memory-card fallback.
+**Settings → Game Launching → Neutrino Defaults → Neutrino Path** is a full-path
+text field. It shows *\<not set\>* until you enter a path, which keeps the automatic
+lookup. The row is only a preview: selecting it opens the full-size editor, which takes the whole
+path and scrolls to keep the cursor in view. It replaced the old **Neutrino Device** picker.
 
-Available choices:
+The path may be on a **different device from the game**. RiptOPL keeps both the game's device and
+Neutrino's device mounted through the handoff, so it can, for example, load `neutrino.elf`
+from `mmce0:` and launch an APA HDD game. These spellings are accepted:
 
-- **Auto** — a legacy custom path first, then the active game device, then the APA HDD’s OPL data partition, then the `mc0`/`mc1` candidates (default)
-- **Memory Card** — `mc0` / `mc1`
-- **USB** — USB mass storage (resolves to `massN:`)
-- **MX4SIO** — SD-card-over-SIO2 adapter (resolves to `massN:`)
-- **MMCE** — SD2PSX / MemCard PRO2 (resolves to `mmceN:`)
-- **HDD (exFAT)** — internal BDM/exFAT HDD (resolves to `massN:`)
-- **HDD (APA)** — internal APA HDD, resolved through OPL’s own mounted data partition: `hdd0:/+OPL/neutrino/` or `hdd0:/__common/OPL/neutrino/`. Needs the HDD started; a Neutrino install on any other partition is not reachable
-- **Game's Device** — resolves *only* on the active game's own device (a co-located `neutrino/neutrino.elf`); there is no legacy custom path and no `mc0`/`mc1` fallback, so a miss shows a "not found" message and aborts the launch
-- **iLink** — IEEE 1394 / SBP-2 storage on FAT PS2 models (resolves to the matching mounted `massN:` device)
+| Meaning | Accepted examples |
+| --- | --- |
+| USB | `usb:/...`, `usb0:/...` |
+| Internal exFAT HDD | `ata:/...`, `ata0:/...` |
+| MX4SIO | `mx4:/...`, `mx4sio:/...`, `massX:/...` |
+| iLink | `ilink:/...` |
+| A mounted BDM slot | `mass:/...` (every mounted slot), `mass0:/...` (that one slot) |
+| MMCE | `mmce:/...`, `mmce0:/...`, `mmce1:/...` |
+| Memory card | `mc:/...`, `mc?:/...`, `mc0:/...`, `mc1:/...` |
+| SMB share | `smb:/...` |
+| UDPFS files | `udpfs:/...` |
+| UDPFS / UDPBD disk | `udpfsd:/...`, `udpfsbd:/...`, `udpbd:/...` |
+| APA HDD OPL data home | `hdd:/...`, `hdd0:/...` |
+| Mounted PFS partition | `pfs:/...`, `pfs0:/...` |
 
-In all cases the path searched on the chosen device type is `<device>:NEUTRINO/neutrino.elf` and its capitalisation variants; the leading-slash form `<device>:/neutrino/neutrino.elf` is also tried. **HDD (APA)** is the one entry that is not a plain device root — a raw APA partition cannot be opened directly, so OPL searches inside the data partition it already has mounted (see §1).
+- **BDM devices are matched against what is mounted now.** A typed alias (`usb:`,
+  `ata:`, `mx4sio:`, `ilink:`) searches every mounted device of that
+  family, identified by its driver. Only when none is mounted does RiptOPL load that one driver and
+  wait briefly: 2 s, or 5 s for the internal HDD. `mass0:` means exactly that slot and loads
+  nothing; slot numbers follow the order devices mounted in.
+- **APA:** `hdd:/` resolves only inside the OPL data home that is already mounted. It
+  never mounts another partition, and a nonzero `hddN:` is refused.
+- **Network paths** start their network stack when no other network protocol is running. The
+  PS2 has one network adapter, so the other protocols stay unavailable until you reboot.
+- **HTTP URLs cannot be used.** HTTP games are streamed by the in-game driver, and there is no
+  `http:` filesystem to load `neutrino.elf` from.
+
+The game-device probe accepts the normal `NEUTRINO/neutrino.elf` /
+`neutrino/neutrino.elf` case variants. For MMCE this means, for example,
+`mmce0:/OPL/neutrino/neutrino.elf` when `OPL` is the Prefix Path, then
+`mmce0:/neutrino/neutrino.elf` at the bare root.
 
 <a name="launch-args"></a>
 
@@ -277,5 +310,5 @@ Full setup, server instructions, and the UDPBD vs UDPFS protocol comparison are 
 
 ---
 
-Source: [neutrino.html @ fc2e13154e51](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fc2e13154e51e53d3928a71de7462d25c40feaad/neutrino.html).
+Source: [neutrino.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/neutrino.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/neutrino.html).

@@ -227,6 +227,20 @@ The exFAT HDD uses the same folder structure as USB/MMCE/MX4SIO:
 The device prefix at runtime is `massN:/` (where *N* is the BDM slot index assigned at boot).
 In `conf_apps.cfg`, use `mass:` as the device prefix (the same as USB).
 
+<a name="exfat-hybrid"></a>
+
+### APA \+ exFAT hybrid disks (PSBBN Definitive)
+
+Some disks carry both formats. PSBBN Definitive's "APA-Jail" layout keeps its launchers on APA, and the games,
+`ART/`, `CFG/` and official OPL's settings on an exFAT partition. A RiptOPL launched from the
+APA side uses the **exFAT volume as its settings home**, as official OPL does. It turns the exFAT HDD on and,
+if the BDM page was off, starts it on **Auto**, so the exFAT games show up without touching any settings.
+
+- Settings an older RiptOPL build saved in the APA data home (`+OPL` or `__common/OPL/`) are
+  carried over, and the next save writes them to exFAT.
+- A **Custom Settings Path** saved in the APA data home still decides: RiptOPL then keeps its settings on APA.
+- Once RiptOPL has saved its own settings on exFAT, the BDM start mode is whatever you choose.
+
 <a name="exfat-ps1"></a>
 
 ### PS1 games on exFAT (BDMA equip)
@@ -353,5 +367,5 @@ hardware power-cut test yet.
 
 ---
 
-Source: [hdd.html @ fc2e13154e51](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fc2e13154e51e53d3928a71de7462d25c40feaad/hdd.html).
+Source: [hdd.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/hdd.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/hdd.html).

@@ -102,4 +102,4 @@ Emulation itself is on.
 
 ---
 
-Source: [docs/PADEMU.md @ 3ce281b0793c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/3ce281b0793c35d77407ef3ce5ed003856c43dec/docs/PADEMU.md).
+Source: [docs/PADEMU.md @ 97af27d9f35d](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/97af27d9f35d01c507a098093a2495d828a76d2a/docs/PADEMU.md).
