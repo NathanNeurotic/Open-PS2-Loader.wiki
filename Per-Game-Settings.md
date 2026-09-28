@@ -82,7 +82,10 @@ Core is Neutrino. They are greyed under `<OPL>`.
 - **Neutrino Filesystem** — overrides Neutrino's `-bsdfs` block-device filesystem.
   Values *Auto / exfat / hdl / bd* (*Auto* uses the per-device default). Greyed for backends
   that are not block-backed — MMCE, UDPFS, APA HDD and VCD entries. `hdl` and `bd`
-  are expert options. Config key: `$NeutrinoBsdfs`.
+  are expert options: `bd` treats the whole block device as the disc, so it only fits a device (or a
+  UDPBD server) holding a single raw ISO, and it is refused before launch on a drive that never reported its
+  device number (see [Launch arguments](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino#launch-args)). Leave *Auto* for a normal
+  FAT/exFAT device with games in `DVD/`. Config key: `$NeutrinoBsdfs`.
 
 | Picker value | Neutrino flag emitted | Notes |
 | --- | --- | --- |
@@ -111,7 +114,7 @@ Seven toggle switches control low-level loading behavior. OPL stores them as a b
 `$Compatibility`; under the Neutrino core the set that maps to Neutrino's `-gc`
 flag is forwarded automatically.
 
-**ℹ Some games start with a mode already on**
+**Some games start with a mode already on**
 
 A few titles are known to need a mode and default to it until you save your own choice. Today that is
 **Pro Evolution Soccer 2** (`SLES_511.14`), which defaults to **Accurate Reads** so its streamed
@@ -269,7 +272,8 @@ Neutrino, so the Loader Core selector is pinned to `Default` and locked on any P
 entry: the choice is inert and no `$CoreLoader` key is written. For POPSTARTER-specific
 settings (IGR hotkeys, multi-disc, cheats), see the
 [POPStarter docs](https://nathanneurotic.github.io/POPSLoader/); for Ember, see
-[Ember — the second PS1 core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games#ember).
+[Ember — the second PS1 core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games#ember). An Ember row's Triangle menu has its own
+**Ember Game Settings** entry for that game's Ember Controller.
 
 <a name="save-test-remove"></a>
 
@@ -343,5 +347,5 @@ on the same drive.
 
 ---
 
-Source: [per-game-settings.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/per-game-settings.html).
+Source: [per-game-settings.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/per-game-settings.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/per-game-settings.html).

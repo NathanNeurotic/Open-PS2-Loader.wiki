@@ -15,7 +15,7 @@ The two are interleaved and sorted as one library, so a game you keep for both c
 appears twice. Which core runs a title is a property of that row, decided when you launch it —
 there is nothing to configure and no third toggle.
 
-**ℹ POPSTARTER internals are on the sister site**
+**POPSTARTER internals are on the sister site**
 
 This page covers the RiptOPL side: where to put your files, how the PS1 view works, and the BDMA
 exFAT equip. For POPSTARTER itself — the 32-byte per-game config table, cheats, IGR/hotkeys,
@@ -41,7 +41,7 @@ Every supported game page holds a PS2 list and a PS1 list:
 list with filters, or one locked library. They remain views of the same device page — with the same
 covers, favorites, and per-game settings — rather than separate device tabs.
 
-**ℹ UDPFS and UDPBD list Ember only**
+**UDPFS and UDPBD list Ember only**
 
 Their PS1 pages are enabled, but never publish POPSTARTER/VCD rows. Ember inherits the already-live
 `udpfs:` or network block-device mount; POPSTARTER resets the IOP and cannot restore either
@@ -67,7 +67,7 @@ all ELFs in one inert Mixed list or splits Apps / titles containing `[PS1]`
 (case-insensitive) across L3; either side still launches an ordinary ELF. Switching back to an
 L3-enabled device mode restores each device page's retained position.
 
-**ℹ Positions survive a reboot**
+**Positions survive a reboot**
 
 Wherever L3 does something,
 the view you leave a page on is **remembered across sessions** — every device page, the Favorites
@@ -95,7 +95,7 @@ For an iLink VCD, RiptOPL uses the same local block-device handoff as USB and MX
 `mass:/POPS/XX.<game>.ELF`. The normal `XX.` filename rules therefore
 apply unchanged.
 
-**⚠ iLink POPSTARTER is wired, not yet hardware-confirmed**
+**iLink POPSTARTER is wired, not yet hardware-confirmed**
 
 Revision 2692 still returned POPSTARTER to wLaunchELF from iLink on an SCPH-39001 in all four SDK
 flavours, while Ember passed from the same drive. The selector and external equip documented here
@@ -130,7 +130,7 @@ That licence ships in the release package as `EMBER/LICENSE-BETA.txt` and govern
 build it accompanies; please read it. In short: free to use and to bundle non-commercially, no
 selling, and no modifying or repackaging the build.
 
-**ℹ Report Ember problems to us first**
+**Report Ember problems to us first**
 
 The launching is ours and most issues turn out to be on our side. Please raise them on the
 [RiptOPL issue tracker](https://github.com/NathanNeurotic/Open-PS2-Loader/issues) rather
@@ -162,20 +162,29 @@ exactly as it does for a `*.VCD`. Files inside can be named anything;
 per-game memory cards (`MC1.vmc`, `MC2.vmc`) into that same game folder, so it
 has to be on writable media.
 
-### Ember display mode
+### Ember settings
 
-Ember can output 240p or 480p, and there is a setting for it at
-**Settings → PS Emulation Settings → Ember Display Mode**. Ember's `settings.txt` is
-an optional file and RiptOPL keeps it that way:
+Ember reads an optional `settings.txt`. RiptOPL can write it for you from four rows on
+**Settings → PS Emulation Settings**, and a fifth per game:
 
-| Value | What RiptOPL does |
-| --- | --- |
-| **Default** | Never creates the file. If one exists, the display key is removed from it — and the file itself is removed when that key was all it held. |
-| **240p** / **480p** | Writes the key to `<device>:/EMBER/settings.txt` when you launch an Ember title, on that device only — creating the file if it is not there, updating it in place if it is. |
+| Row | Values | Written to |
+| --- | --- | --- |
+| **Ember Display Mode** | Default / 240p / 480i / 480p | `<device>:/EMBER/settings.txt` (`display`). **480p** needs component or HDMI — composite shows no picture — so choosing it asks first. |
+| **Ember Dithering** | Default / On / Off | `EMBER/settings.txt` (`dither`) |
+| **Ember Shading** | Default / 15-bit / 24-bit (experimental) | `EMBER/settings.txt` (`shading`). 24-bit can cause issues. |
+| **Ember Controller** | Default / Auto / Analog / D2A | `EMBER/settings.txt` (`controller`) |
+| **Triangle → Ember Game Settings** (per game) | Default / Auto / Analog / D2A | `EMBER/games/<Folder Name>/settings.txt` (`controller`), overriding the global row for that game. Saved in the game's `CFG/<Folder Name>.cfg`; on a Favourites entry it edits the same setting as on the device page. |
 
-Any other lines in that file — comments, or keys a future Ember adds — are preserved throughout.
-Ember's own default is 480p, so leaving this on **Default** and having no file mean the same
-thing.
+**RiptOPL only touches a setting you have changed in RiptOPL.** A row left on **Default**
+leaves that key alone in every file, so a `settings.txt` written by hand keeps working
+exactly as written. A row you change is written when you launch an Ember title, on that device
+only — creating the file if it is not there, updating it in place if it is. Changing a row back to
+**Default** removes the key again (and the file, if that key was all it held), so Ember's own
+default — or, for a game, the global row — applies. Every other line in the file is kept.
+
+Controller is the only per-game setting, on Ember's author's advice: per-game settings are meant
+for the controller, and 24-bit shading can cause issues. Earlier builds labelled Ember's
+`480` as "480p"; it has always been 480i, and the 480i / 480p rows now say so.
 
 ### Device support
 
@@ -194,7 +203,7 @@ Ember rows, and every ordinary device's POPSTARTER library lists exactly as befo
 | Internal HDD (APA/PFS) | The dedicated APA partitions `__.POPS`, `__.POPS0` … `__.POPS9`. Each partition holds its `*.VCD` files at the partition root. |
 | Internal HDD (exFAT / BDM) | `massN:/POPS/` — the same layout as USB, accessed through the BDM mass-device namespace. Requires the [BDMA exFAT equip](#bdma). |
 
-**ℹ Cover art and per-game config by disc ID**
+**Cover art and per-game config by disc ID**
 
 If a VCD's filename follows the PS1 disc-ID pattern `SXXX_NNN.NN.Title.VCD`, RiptOPL
 keys cover art and per-game config off that PS1 ID — so covers load from your `ART/`
@@ -213,7 +222,7 @@ ships **On**, so by default the matching pair is equipped automatically immediat
 launch and the manual **BDMA Source** / **BDMA Mode** pickers stay hidden; turn it **Off** to
 equip by hand instead.
 
-**ℹ You supply the BDMA module files**
+**You supply the BDMA module files**
 
 RiptOPL embeds none of the BDMA modules (no ELF bloat). The module files must be present in a
 `POPS/` folder RiptOPL can read: with **VCD BDMA Apply on Launch** **On** (the
@@ -226,7 +235,7 @@ For iLink the loose source pair is `usbd.irx.ilink` \+
 `usbhdfsd.irx.ilink`. RiptOPL removes only the `.ilink` suffix when it
 copies them to the card as `usbd.irx` \+ `usbhdfsd.irx`.
 
-**ℹ Verify an iLink equip after a failed launch**
+**Verify an iLink equip after a failed launch**
 
 The card should contain `mc?:/POPSTARTER/bdma_config.txt` with exactly `ilink`,
 `usbd.irx` at 48,500 bytes (SHA-256
@@ -337,7 +346,10 @@ For the full HDD setup guide, including the APA/exFAT layout and how to enable B
 - POPSTARTER, every loose BDMA pair (including `.ilink`), and the POPS patch file
   ship as separate files in the release `POPS/` folder — RiptOPL does not embed any of them.
 - The per-game Loader Core, GSM, Cheats, PADEMU, and OSD options do not apply to PS1 games;
-  POPSTARTER ignores them and the UI reflects this.
+  POPSTARTER ignores them and the UI reflects this. **Triangle** on a PS1 title offers
+  **Global PS Emulation Settings** instead, which opens the global PS emulation settings page, plus
+  **Rename**. An Ember title also offers **Ember Game Settings** (its Ember Controller; see
+  [Ember](#ember)).
 - SMB PS1 requires POPSTARTER's own network modules on the memory card in addition to the
   network config files.
 
@@ -349,27 +361,27 @@ The following topics are fully documented on the
 [POPStarter docs](https://nathanneurotic.github.io/POPSLoader/) site and are not
 re-documented here:
 
-- [⚙️ Config table The 32-byte per-game POPSTARTER config](https://nathanneurotic.github.io/POPSLoader/config.html)
+- [Config table The 32-byte per-game POPSTARTER config](https://nathanneurotic.github.io/POPSLoader/config.html)
 
 
 
-- [🎮 Cheats PS1 cheat code syntax and application](https://nathanneurotic.github.io/POPSLoader/cheats.html)
+- [Cheats PS1 cheat code syntax and application](https://nathanneurotic.github.io/POPSLoader/cheats.html)
 
 
 
-- [🔁 IGR \& hotkeys In-game reset and controller shortcuts](https://nathanneurotic.github.io/POPSLoader/igr.html)
+- [IGR \& hotkeys In-game reset and controller shortcuts](https://nathanneurotic.github.io/POPSLoader/igr.html)
 
 
 
-- [💿 Multi-disc Swapping discs mid-game](https://nathanneurotic.github.io/POPSLoader/multidisc.html)
+- [Multi-disc Swapping discs mid-game](https://nathanneurotic.github.io/POPSLoader/multidisc.html)
 
 
 
-- [💾 Storage Memory card layout for POPS saves and modules](https://nathanneurotic.github.io/POPSLoader/storage.html)
+- [Storage Memory card layout for POPS saves and modules](https://nathanneurotic.github.io/POPSLoader/storage.html)
 
 **Detailed reference:** [PS1/VCD reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Reference).
 
 ---
 
-Source: [ps1-vcd.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/ps1-vcd.html).
+Source: [ps1-vcd.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/ps1-vcd.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/ps1-vcd.html).

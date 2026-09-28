@@ -3,7 +3,7 @@
 RiptOPL runs on a PS3 — but only the specific hardware revisions that contain real PS2 silicon.
 This page explains which models qualify, which storage modes work, and how to get an entry point to launch PS2 titles.
 
-**ℹ Only hardware BC models are supported**
+**Only hardware BC models are supported**
 
 Not all PS3s can run PS2 software. Only the first-generation units that ship with actual PS2 hardware on board
 (the **COK-001** and **COK-002 / COK-002W** mainboard families) are supported. All later PS3 models removed the on-board PS2 hardware and cannot run OPL or any other PS2 homebrew loader.
@@ -44,7 +44,7 @@ On a qualifying PS3, RiptOPL supports the same three storage backends it does on
 - **SMB** — Games streamed over a network share. Works with any entry point. See [SMB (network share)](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/SMB).
 - **HDD** — Internal PS3 hard drive (APA partition scheme, same format as a real PS2 HDD). **CFW with Cobra is required** — ODE and optical-disc entry points do not expose the HDD to the PS2 environment. See [Internal HDD](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Internal-HDD).
 
-**ℹ MMCE, MX4SIO, iLink, UDPBD, UDPFS on PS3**
+**MMCE, MX4SIO, iLink, UDPBD, UDPFS on PS3**
 
 MMCE (SD2PSX / MemCard PRO2), MX4SIO, iLink, and the network-boot protocols (UDPBD / UDPFS) are not tested or
 confirmed to work on PS3 BC hardware. Stick to USB, SMB, or HDD (CFW only) for a reliable experience.
@@ -71,7 +71,7 @@ HDD mode is still unavailable without CFW.
 CFW with Cobra is the preferred entry point. It gives you the cleanest PS2 launch path, unlocks **HDD mode**,
 and requires no disc swapping. Install a current CFW that includes Cobra and make sure the Cobra plugin is active. RiptOPL is then launchable as a PS2 ELF through the CFW/Cobra entry point, with no disc swapping required.
 
-**ℹ CFW is the only path to HDD mode**
+**CFW is the only path to HDD mode**
 
 **Only CFW supports HDD mode.** If you want to run games off the PS3's internal hard drive through OPL's APA/PFS
 partition scheme, you must be on custom firmware with Cobra. No OFW or disc-swap method exposes the HDD to the PS2
@@ -97,5 +97,5 @@ from the PlayStation Store, or RPCS3 on a PC).
 
 ---
 
-Source: [ps3-bc.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/ps3-bc.html).
+Source: [ps3-bc.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/ps3-bc.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/ps3-bc.html).

@@ -5,7 +5,7 @@ into a device (SD2PSX or MemCard PRO2) sitting in the PS2's memory-card slot. Th
 **bbsan2k**; OPL's MMCE driver builds directly on that work. The device mounts as `mmce0:` or
 `mmce1:` and uses the same folder layout as USB.
 
-**ℹ MMCE vs MX4SIO**
+**MMCE vs MX4SIO**
 
 Both SD2PSX and MemCard PRO2 appear in OPL as MMCE devices (the bbsan2k protocol). **MX4SIO** is a different
 SD-in-memory-card-slot adapter that uses a separate OPL driver and mounts into the BDM `massN:`
@@ -32,7 +32,7 @@ RiptOPL. OPL will detect the MMCE device automatically when MMCE Start Mode is s
 
 ### Enable MMCE in Game Sources
 
-Open **Game Sources** from the RiptOPL Settings Index. Find the **MMCE Start Mode** option and set it to
+Open **Game Sources** from RiptOPL's Settings screen. Find the **MMCE Start Mode** option and set it to
 **Auto** (detects and mounts on boot) or **Manual** (shows the MMCE tab but only mounts when you navigate
 to it). Save settings. The **MMCE Games** tab appears in the game list once the device is detected.
 
@@ -130,7 +130,7 @@ The **IGR Bootcard Slot(s)** setting controls which slot receives the IGR comman
 | **1** | Send the switch-to-bootcard command to slot 1 (memory-card slot 2\) on reset. |
 | **BOTH** | Send the command to both slots on reset. Default (3 internally). |
 
-**ℹ IGR only works when MMCE mode is enabled**
+**IGR only works when MMCE mode is enabled**
 
 The MMCE IGR module (`mmceigr.irx`) is loaded alongside the MMCE driver on reset whenever IGR Bootcard
 Slot(s) is set to anything other than **NONE**. If MMCE Start Mode is Off but you still want IGR, set the
@@ -189,7 +189,7 @@ Per-game [Neutrino](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutr
 `OPL`, the resolver also probes that game prefix first — for example
 `mmce0:/OPL/neutrino/` — before the bare `mmceN:` root.
 
-**⚠ MMCE \+ GameID: do not rely on an mcN: Neutrino install**
+**MMCE \+ GameID: do not rely on an mcN: Neutrino install**
 
 When **Send GameID on Launch** is enabled, the MMCE device switches the emulated memory-card
 view for the selected game. If the Neutrino install is on that same slot's `mcN:` view,
@@ -205,7 +205,7 @@ device is found first. To use one specific copy, set Neutrino Path to its full p
 `mmce0:/neutrino/neutrino.elf`; it is tried before the automatic lookup. See
 [Neutrino Core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino#neutrino-device).
 
-**ℹ USBExtreme (.ul) and ZSO on MMCE**
+**USBExtreme (.ul) and ZSO on MMCE**
 
 USBExtreme multi-chunk format (`ul.*`) and ZSO compressed images are both supported on MMCE, subject
 to the same rules as USB. ZSO is only compatible with OPL's built-in core — Neutrino cannot launch ZSO files.
@@ -252,5 +252,5 @@ save.
 
 ---
 
-Source: [mmce.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/mmce.html).
+Source: [mmce.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/mmce.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/mmce.html).

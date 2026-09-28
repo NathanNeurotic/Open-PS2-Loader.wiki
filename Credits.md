@@ -4,7 +4,7 @@ RiptOPL is a downstream fork of **Open PS2 Loader** — a labor of love, not a r
 Every feature in this fork began as someone else's code and someone else's ideas.
 This page names the people and projects it stands on.
 
-**ℹ Downstream, not canonical**
+**Downstream, not canonical**
 
 The canonical, actively-maintained project lives at
 [**ps2homebrew/Open-PS2-Loader**](https://github.com/ps2homebrew/Open-PS2-Loader).
@@ -39,8 +39,8 @@ contributed code, ideas, or directly-ported features:
 | **rickgaiser's OPL** | rickgaiser | Various enhancements and modernisations used as a base | [GitHub](https://github.com/rickgaiser/Open-PS2-Loader) |
 | **Neutrino** | rickgaiser | **Launched, not derived from** — see [Special Thanks](#special-thanks). The external EE/IOP game-loader core RiptOPL hands games to per game, and the core behind the UDPBD block-device transport and the UDPFS network transports (a loose-ISO filesystem device plus a UDPFSBD block device), with its own IRX chain. Bundled in the release package. | [GitHub](https://github.com/rickgaiser/neutrino) |
 | **sOPL** (Stable OPL) | mystyq | Stability fixes and polish fed into the shared lineage | [GitHub](https://github.com/mystyq/Stable-Open-PS2-Loader) |
-| **uOPL** | Wolf3s | An independent fork carrying unique features and unmerged upstream work; contributions across the wider OPL scene | [GitHub](https://github.com/Wolf3s) |
-| **wOPL** | KrahJohlito | Continuation of KrahJohlito's earlier uOPL (Unofficial Open PS2 Loader). Coverflow cover-art carousel; Favorites tab and `favourites.bin` format; per-game Neutrino args; PS2RD cheat-image loader | [GitHub](https://github.com/KrahJohlito/wOPL) |
+| **uOPL** / **wOPL** | KrahJohlito | The single biggest influence on this fork: KrahJohlito's uOPL (Unofficial Open PS2 Loader) and its continuation wOPL, where the modern OPL experience was invented. The Neutrino external-core launcher and per-game Neutrino args; the Coverflow cover-art carousel; the Favorites tab and `favourites.bin` format; the PS2RD cheat-image loader | [GitHub](https://github.com/KrahJohlito/wOPL) |
+| **uOPL fork** | Wolf3s | An independent uOPL fork that kept unique features and unmerged upstream work alive; contributions across the wOPL effort and the wider OPL scene | [GitHub](https://github.com/Wolf3s) |
 | **OPL Daily Builds (OPL DB)** | Jay-Jay-OPL / community | Build-pipeline patterns and 10th-Anniversary extras | [GitHub](https://github.com/Jay-Jay-OPL/OPL-Daily-Builds) |
 | **POPSLoader** | NathanNeurotic \& contributors | PS1/POPSTARTER launch chain; VCD listing; cover-art and GameID metadata integration | [GitHub](https://github.com/NathanNeurotic/POPSLoader) |
 | **OPL RetroGEM ID** | CosmicScale | Visual GameID barcode display | [GitHub](https://github.com/CosmicScale/Open-PS2-Loader-Retro-GEM) |
@@ -67,8 +67,8 @@ above all, a tribute to it.
 
 ### Wolf3s — the wider OPL scene
 
-For contributions across the wOPL effort and the OPL community, and for maintaining an independent
-**uOPL** fork that keeps unique features and unmerged upstream work alive and visible.
+For contributions across the wOPL effort and the wider OPL scene, and for past work on an independent
+**uOPL** fork that kept unique features and unmerged work alive.
 
 ### bbsan2k — MMCE Protocol
 
@@ -91,7 +91,9 @@ rickgaiser's is altered or removed.
 
 Neutrino is deliberately **UI-agnostic** — it has no interface of its own, and that design
 choice is precisely what makes front-ends like this one possible. RiptOPL is one of several:
-**NHDDL**, **XEB\+ Plugin**, **RETROLauncher**, **OSD-XMB** and **PSBBN/BBNL** drive the
+**[LUNA](https://github.com/dnunezx/LUNA)** by [darkladark](https://github.com/dnunezx)
+(our **#1 recommended alternative**, for lightweight, customized Neutrino gameplay), **NHDDL**,
+**XEB\+ Plugin**, **RETROLauncher**, **OSD-XMB** and **PSBBN/BBNL** drive the
 same core, and are worth a look if you want a different shape of launcher over it. Please report
 *launching* problems to
 [us](https://github.com/NathanNeurotic/Open-PS2-Loader/issues) — building the arguments
@@ -138,6 +140,19 @@ the RA controls back to the Network page where they are actually read and saved.
 The work was deliberately kept narrow and isolated from normal builds, and the fixes were backed
 by testing on a real PlayStation 2\. That contribution is part of the reason the RA port moved from
 "builds" to something that could actually be exercised on hardware.
+
+<a name="darkladark"></a>
+
+### [darkladark](https://github.com/dnunezx) — LUNA
+
+Creator of **[LUNA](https://github.com/dnunezx/LUNA)** (*Lightweight Unified Neutrino
+Access*), his own visual loader built on NHDDL and Neutrino, with a PS2-inspired glass interface
+and four switchable library views. LUNA is **our #1 recommended alternative to RiptOPL** for
+lightweight, customized Neutrino gameplay: if RiptOPL is more loader than you need, start there.
+
+He also contributes to RiptOPL directly: his
+[#733](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/733) brings LUNA's Collection
+cover-art screen to RiptOPL's renderer. Thank you for sharing your work with us.
 
 ### saildot4k — BDMA-ATA / exFAT HDD
 
@@ -275,7 +290,7 @@ file in the canonical OPL repository.
 RiptOPL plays PS1 titles through **two independent cores**, and they work in completely
 different ways.
 
-**ℹ POPSTARTER uses POPS, Sony's own emulator**
+**POPSTARTER uses POPS, Sony's own emulator**
 
 The `*.VCD` path in RiptOPL (and in all OPL forks) runs through **POPS** — Sony's own
 PS1 emulator built into PS2 firmware — combined with the open-source **POPSTARTER**
@@ -284,7 +299,7 @@ For the deep reference on PS1 / POPSTARTER internals — the 32-byte config tabl
 multi-disc, and storage — see the sister site:
 [**POPStarter docs**](https://nathanneurotic.github.io/POPSLoader/).
 
-**ℹ Ember is a real emulator, not a Sony component**
+**Ember is a real emulator, not a Sony component**
 
 The `*.cue` path runs through **Ember**, Gageformer's independent PS1 emulator for the
 PS2. It does not use POPS and does not depend on your console's firmware — but it does need
@@ -298,7 +313,7 @@ core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games#ember).
 
 Open PS2 Loader, and this fork, are licensed under the
 **Academic Free License version 3.0**. Review the
-[LICENSE](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/master/LICENSE)
+[LICENSE](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/be15098835faa5c8fe58bad5fcdd9e6f9f8194c8/LICENSE)
 file in the repository for the full terms.
 
 **Why a fork at all, rather than contributing upstream?**
@@ -314,5 +329,5 @@ is where the community's energy should go for long-term development.
 
 ---
 
-Source: [credits.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/credits.html).
+Source: [credits.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/credits.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/credits.html).

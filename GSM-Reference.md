@@ -117,8 +117,8 @@ so fixing the global default will not repair a title you broke individually — 
 some games are affected.
 
 If the **menu itself** has no picture, that is not GSM — that is the global video mode setting. Hold
-**Triangle + Cross while RiptOPL boots** to force the menu to 480p progressive. See
-[CONTROLS.md](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Controls-Reference).
+**Triangle + Cross while RiptOPL boots** to force the menu to 480p progressive, or **Triangle +
+Circle** to force Auto (interlaced) on a TV that can't take 480p. See [CONTROLS.md](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Controls-Reference).
 
 ### The game runs but looks wrong
 
@@ -182,4 +182,4 @@ Building with `GSM1080P=0` drops it and shortens the list.
 
 ---
 
-Source: [docs/GSM.md @ 97af27d9f35d](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/97af27d9f35d01c507a098093a2495d828a76d2a/docs/GSM.md).
+Source: [docs/GSM.md @ be15098835fa](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/be15098835faa5c8fe58bad5fcdd9e6f9f8194c8/docs/GSM.md).

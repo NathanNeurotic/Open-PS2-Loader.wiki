@@ -2,7 +2,7 @@
 
 RiptOPL can turn the PS2 into an [NBD (Network Block Device)](https://en.wikipedia.org/wiki/Network_block_device) server, exposing the internal HDD to any PC on your LAN. The implementation is based on [lwNBD](https://github.com/bignaux/lwNBD) — a formally-documented, open-standard NBD protocol stack. Once connected, the drive appears to the host OS the same way it would if physically attached, so any tool that works directly on the drive (including `hdl_dump` and `pfs-shell`) works identically over NBD.
 
-**ℹ NBD replaces the old HDL server**
+**NBD replaces the old HDL server**
 
 OPL used to ship an HDL server for remote HDD access. NBD supersedes it. The protocol is an open standard ([NBD protocol spec](https://github.com/NetworkBlockDevice/nbd/blob/master/doc/proto.md)); any compliant NBD client will work.
 
@@ -15,7 +15,7 @@ OPL used to ship an HDL server for remote HDD access. NBD supersedes it. The pro
 - RiptOPL configured with an IP address: either a static IP or DHCP, set under **Settings → Network**. The PS2's IP address is what you will connect to.
 - An NBD client installed on the host PC (see the per-OS sections below).
 
-**ℹ Read-only vs read-write**
+**Read-only vs read-write**
 
 The NBD server exports the drive as **read-only** when the **Write Operations** option is off in RiptOPL's settings, and as **read-write** when it is on. Write Operations is the same toggle that controls rename/delete in the game lists. Be careful with write access: direct block-level writes bypass all filesystem safety checks.
 
@@ -39,7 +39,7 @@ Use one of the client options below (Linux `nbd-client`, Linux/WSL2 `nbdfuse`, o
 
 Disconnect the client first, then dismiss the "NBD Server running…" message box on the PS2. RiptOPL will display *"NBD Server unloading…"* and then return to the normal menu.
 
-**ℹ Audio is suspended while the server runs**
+**Audio is suspended while the server runs**
 
 RiptOPL mutes the audio library while the NBD server is active and restores it when the server is dismissed. This is expected behaviour.
 
@@ -160,7 +160,7 @@ Replace `ps2/nbd` with the actual block device or mount path for your setup.
 
 Disconnect the NBD client, then dismiss the server on the PS2.
 
-**ℹ Other tools**
+**Other tools**
 
 `pfs-shell` (from the ps2sdk tool set) and even a hex editor work the same way — any tool that operates on a raw block device or disk image will work once the drive is mounted via NBD.
 
@@ -184,21 +184,21 @@ The lwNBD source is vendored from [github.com/bignaux/lwNBD](https://github.com/
 
 ## Related pages
 
-- [💽 Internal HDD APA/PFS \& exFAT (BDMA) setup](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Internal-HDD)
+- [Internal HDD APA/PFS \& exFAT (BDMA) setup](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Internal-HDD)
 
 
 
-- [📡 Network Boot Stream games over LAN via UDPBD/UDPFS](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot)
+- [Network Boot Stream games over LAN via UDPBD/UDPFS](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot)
 
 
 
-- [🌐 SMB Share a PC folder as a game source](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/SMB)
+- [SMB Share a PC folder as a game source](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/SMB)
 
 
 
-- [🔧 Settings Reference All settings including Write Operations](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Settings)
+- [Settings Reference All settings including Write Operations](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Settings)
 
 ---
 
-Source: [nbd.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/nbd.html).
+Source: [nbd.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/nbd.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/nbd.html).

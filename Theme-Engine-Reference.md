@@ -225,7 +225,7 @@ Set with `type=`. Elements marked **item** redraw when you move the selection.
 | `MenuIcon` | The current device/menu icon. |
 | `MenuText` | The current menu name with left/right arrows. |
 | `ItemsList` *(item)* | The scrolling list of games/apps. (Auto-added if omitted.) |
-| `ItemIcon` *(item)* | Per-row decorator icons (uses the list's `decorator=` pattern). |
+| `ItemIcon` *(item)* | The selected item's icon: a `GameImage` bound to the `ICO` cache (64×64 by default). Per-row list icons come from the `ItemsList`'s own `decorator=` instead. |
 | `ItemCover` *(item)* | The selected item's cover, with optional `overlay`. |
 | `ItemText` *(item)* | The selected item's startup filename. |
 | `HintText` | Button hints for the list screen. |
@@ -233,6 +233,16 @@ Set with `type=`. Elements marked **item** redraw when you move the selection.
 | `LoadingIcon` | The animated loading spinner. |
 | `BdmIndex` | The block-device mode indicator. |
 | `Coverflow` *(item)* | **This fork:** a cover-art carousel (see §8). |
+
+Elements are drawn in the order the theme declares them, with one exception: every `ItemText` is
+moved to the end of its screen's list, so the selected item's startup filename is never painted over by
+art declared after it.
+
+Images keyed on the **`ICO`** suffix — an `ItemIcon`, a `GameImage` with `pattern=ICO`, or an
+`ItemsList` with `decorator=ICO` — are the theme's disc art. The user can hide them with **Disc Artwork**
+(*Settings → Interface → Artwork Settings*, on by default), and that removes the element's `default=`
+image as well, so plan a layout that still reads without them. Art keyed on any other suffix, such
+as `COV` covers and `BG` backgrounds, is unaffected; a `Background` with `pattern=ICO` is hidden too.
 
 ### Text element extras
 
@@ -557,4 +567,4 @@ For a complete, working reference, open the bundled `<OPL>` and `<Coverflow>` th
 
 ---
 
-Source: [docs/THEME_ENGINE.md @ 97af27d9f35d](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/97af27d9f35d01c507a098093a2495d828a76d2a/docs/THEME_ENGINE.md).
+Source: [docs/THEME_ENGINE.md @ be15098835fa](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/be15098835faa5c8fe58bad5fcdd9e6f9f8194c8/docs/THEME_ENGINE.md).

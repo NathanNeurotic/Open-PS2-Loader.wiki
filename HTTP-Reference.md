@@ -184,4 +184,4 @@ then reports a disc error. It will not sit there reconnecting forever.
 
 ---
 
-Source: [docs/HTTP.md @ 97af27d9f35d](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/97af27d9f35d01c507a098093a2495d828a76d2a/docs/HTTP.md).
+Source: [docs/HTTP.md @ be15098835fa](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/be15098835faa5c8fe58bad5fcdd9e6f9f8194c8/docs/HTTP.md).

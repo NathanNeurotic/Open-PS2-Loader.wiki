@@ -5,7 +5,7 @@ GSM makes a game output a video mode it was never written to output. Most PS2 ga
 can come out as 480p, 720p, 1080i, or one of a range of VGA modes — useful on modern displays and upscalers
 that handle interlaced signals badly or not at all.
 
-**ℹ GSM does not add detail**
+**GSM does not add detail**
 
 It does not re-render anything. The game still draws the same picture at the same internal resolution; GSM
 changes how that picture is scanned out. Expect a cleaner, more stable signal, not a sharper one.
@@ -84,7 +84,7 @@ Mode 29, **HDTV 1080p @60Hz (EXPERIMENTAL)**, is compiled into every shipped bui
 GSM-synthetic progressive raster — not a mode the PS2 hardware natively produces — and while it has passed
 real-hardware testing, it is non-standard enough that some displays will not sync it at all.
 
-**⚠ Cancelling the confirmation falls back to NTSC**
+**Cancelling the confirmation falls back to NTSC**
 
 Selecting 1080p **with GSM enabled** triggers a **three-step confirmation** before it is written to
 disk, because a display that cannot sync leaves you with a black screen and no way to undo the choice from the
@@ -115,15 +115,16 @@ lose the picture at once. That is the wider blast radius the 1080p confirmation 
 2. *Settings → Game Launching → **GSM Defaults (All Games)***.
 3. Turn **GSM Selector** off there, or pick a conservative mode, and save.
 
-**ℹ Fixing the global default will not repair a game you broke individually**
+**Fixing the global default will not repair a game you broke individually**
 
 A game whose Settings Mode is **Per Game** keeps its own settings and ignores the global one. If only some
 games are affected, check both.
 
-**ℹ If the *menu* has no picture, that is not GSM**
+**If the *menu* has no picture, that is not GSM**
 
 That is the global Video Mode setting. Hold **Triangle \+ Cross while RiptOPL boots** to force the menu to
-480p progressive. See [Controls](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Controls#at-boot).
+480p progressive, or **Triangle \+ Circle** to force Auto (interlaced) on a TV that can't take 480p. See
+[Controls](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Controls#at-boot).
 
 <a name="looks-wrong"></a>
 
@@ -183,5 +184,5 @@ In-game screenshots (IGS) require GSM to be enabled — see [In-Game Reset](http
 
 ---
 
-Source: [gsm.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/gsm.html).
+Source: [gsm.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/gsm.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/gsm.html).

@@ -1,12 +1,11 @@
 # In-Game Reset (IGR)
 
-In-Game Reset lets you leave a running game and come straight back to RiptOPL — or power the
-console off — without touching the console's own Reset button. It is a controller shortcut that works from
-inside the game.
+In-Game Reset lets you leave a running game — or power the console off — without touching the
+console's own Reset button. It is a controller shortcut that works from inside the game.
 
 RiptOPL installs a small hook into the running game that watches the controller for a reserved button
-combination. When it sees one, it tears the game down and either returns you to the browser or shuts the
-console down.
+combination. When it sees one, it tears the game down and either leaves for the PS2 browser (or the ELF set in
+**IGR Path**) or shuts the console down.
 
 <a name="combinations"></a>
 
@@ -17,7 +16,7 @@ then, while still holding them, press the second half.
 
 | Hold | Then press | Result |
 | --- | --- | --- |
-| L1 \+ L2 \+ R1 \+ R2 | **Start \+ Select** | **Reset** — quit the game and return to RiptOPL |
+| L1 \+ L2 \+ R1 \+ R2 | **Start \+ Select** | **Reset** — quit the game; see [Where a reset takes you](#where-reset-goes) |
 | L1 \+ L2 \+ R1 \+ R2 | **L3 \+ R3** | **Power off** the console |
 | L1 \+ L2 \+ R1 \+ R2 | **Up** | **In-game screenshot** — see [Screenshots](#igs) |
 
@@ -33,12 +32,12 @@ The power button on the front of the console is hooked too, and does not need a 
 | Power button | Result |
 | --- | --- |
 | Press **once** | Power off |
-| Press **twice** | Reset — return to RiptOPL |
+| Press **twice** | Reset — the same as Start \+ Select |
 
 The second press has to land within **about a second** — RiptOPL waits \~50 vertical blanks after the
 first press to see whether another arrives, then acts on the count.
 
-**ℹ Worth remembering**
+**Worth remembering**
 
 This is the fallback when a game has stopped responding to the pad entirely — it does not depend on the
 pad hook having attached.
@@ -47,14 +46,24 @@ pad hook having attached.
 
 ## Where a reset takes you
 
-By default a reset returns you to the RiptOPL browser, started fresh. It does not restore what you had
-selected: **Remember Last Played Game** (*Settings → General \& System*) is a separate setting, off by default,
-and it is what re-selects the last game you ran.
+With the **IGR Path** setting (*Settings → General \& System*) left blank, a reset exits to the
+**PS2 browser**, the same place the menu's own **Exit** goes. It does not come back to RiptOPL by itself.
 
-You can send it somewhere else with the **IGR Path** setting (*Settings → General \& System*). Point it at
-an ELF and that ELF is booted on reset rather than the browser — a common use is to drop straight back into a
-different launcher or a homebrew menu. The file must live **on a memory card** (`mc0:` or
-`mc1:`); leave the setting blank to return to RiptOPL normally.
+Point IGR Path at an ELF and that ELF is booted on reset instead: another launcher, a homebrew menu, or
+RiptOPL itself. To come straight back to RiptOPL, give it RiptOPL's own ELF —
+`mc0:/APP_RIPTOPL/RIPTOPL.ELF` if you imported `APP_RIPTOPL.psu` to the first memory card.
+RiptOPL then starts fresh. It does not restore what you had selected: **Remember Last Played Game**
+(*Settings → General \& System*) is a separate setting, off by default, and it is what re-selects the last
+game you ran.
+
+The ELF must live **on a memory card** (`mc0:` or `mc1:`) or on a **FAT32 USB drive**
+(`mass:/…`). After a reset the console can only reach USB through `USBD.IRX` and
+`USBHDFSD.IRX` in the memory card's `SYS-CONF` folder, the files FMCB installs; without them the
+reset drops to the PS2 browser instead. If they are missing, RiptOPL offers to copy its own there the first time you
+launch a game on the OPL core with a USB IGR Path (Neutrino has no IGR, so its launches never ask). It never replaces
+files that are already there. Games started by **Auto Loading** skip the offer, because nobody is at the menu to
+answer it: launch a game on the OPL core from the menu once, or copy the two files yourself, before relying on a USB
+IGR Path there.
 
 If you use MMCE cards, **IGR Bootcard Slot(s)** (*Settings → Game Sources → MMCE Settings*) additionally sends a
 "switch to bootcard" command to slot 0, slot 1, both, or neither as the reset happens, so the card is already
@@ -82,7 +91,7 @@ RiptOPL, this is the mode to try — at the cost of losing IGR for that game. Se
 
 ### Under the Neutrino core
 
-**⚠ Neutrino has no IGR**
+**Neutrino has no IGR**
 
 This is a property of that loader, not a RiptOPL limitation, and it is why **Mode 6 is greyed out**
 whenever the Loader Core is set to Neutrino — there is no hook there to disable. To leave a Neutrino-launched
@@ -109,14 +118,14 @@ Two conditions gate it, and both catch people out:
    `0` and `IGS` follows it, and the **main release loader is built with that
    default** — so the loader most people run has no IGS and the Up combination is simply inert.
 
-**ℹ You do not have to build it yourself**
+**You do not have to build it yourself**
 
 The rolling release also publishes an IGS-enabled loader. Inside `RIPTOPL-VARIANTS-*.zip`, the
 variants named `-extra1` are built with `EXTRA_FEATURES=1`, which turns IGS on; they
 come in `pademu0`/`pademu1` and optional `-ds5` flavours. Building from
 source with `make IGS=1` works too. See [Releases](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Releases).
 
-**⚠ RetroAchievements and IGS are mutually exclusive**
+**RetroAchievements and IGS are mutually exclusive**
 
 The RA loader (`RIPTOPL-RetroAchievements-*.zip`) is deliberately built without `EXTRA_FEATURES`:
 GSM 1080p plus IGS and RA will not both fit in the console's `ram84` region. You can have
@@ -135,7 +144,9 @@ Try the console power button as a cross-check: if that resets and the pad combin
 fine and the problem is in the pad half.
 
 **Reset takes me somewhere unexpected.** Check **IGR Path** in *Settings → General \& System*. A stale
-path left over from an earlier setup will boot that ELF instead of returning to the browser.
+path left over from an earlier setup will boot that ELF instead of exiting to the PS2 browser. A USB path that lands
+in the PS2 browser anyway is missing its memory-card drivers — see [Where a reset takes
+you](#where-reset-goes).
 
 **The game resets on its own during play.** A game that uses all four shoulders plus Start or Select in
 normal play can trigger IGR by accident. Set **Mode 6 — Disable IGR** for that title.
@@ -154,5 +165,5 @@ normal play can trigger IGR by accident. Set **Mode 6 — Disable IGR** for that
 
 ---
 
-Source: [igr.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/igr.html).
+Source: [igr.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/igr.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/igr.html).

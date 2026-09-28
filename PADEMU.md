@@ -6,7 +6,7 @@ and multitap emulation.
 
 PADEMU is the work of **belek666** — see [Credits \& Sources](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Credits).
 
-**⚠ PADEMU is an OPL-core feature**
+**PADEMU is an OPL-core feature**
 
 It is not available under Neutrino. Opening the PADEMU screen for a title whose Loader Core is Neutrino shows
 *"This setting is not used with the Neutrino core."* If you need PADEMU for a game, that game has to
@@ -64,7 +64,7 @@ DS5 over USB is supported in the code and has been hardware-validated, but it is
 build**. The entire DS5 path is compiled out, so a default build behaves identically to the build that is
 already hardware-proven.
 
-**ℹ You do not have to build it yourself**
+**You do not have to build it yourself**
 
 CI produces a ready-made DualSense loader as a separate named asset for each SDK flavour — look for the
 `-ds5.ELF` downloads on the release. They are built best-effort: if that build fails for a given
@@ -97,5 +97,5 @@ Emulation itself is on.
 
 ---
 
-Source: [pademu.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/pademu.html).
+Source: [pademu.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/pademu.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/pademu.html).

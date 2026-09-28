@@ -42,7 +42,7 @@ LNG/
 
 ## File naming
 
-**⚠ The filename is the language name**
+**The filename is the language name**
 
 A language file must be named `lang_<Name>.lng`. RiptOPL takes the text between
 `lang_` and `.lng` and shows exactly that in the language picker — so
@@ -62,7 +62,7 @@ fonts. Serbian's is the Croatian font, because the built-in font has no `č`, `�
 *Settings → Interface → Language.* The list contains English plus every `.lng` file
 RiptOPL found. Save settings to keep the choice.
 
-**ℹ Languages are discovered per device, as devices come up**
+**Languages are discovered per device, as devices come up**
 
 A language on a device that was not ready when RiptOPL started will not be in the list yet. If a language is
 missing, make sure that device is enabled and its page has populated, then reopen Settings.
@@ -93,7 +93,7 @@ pack zip contains the fonts alongside the language files.
 **Some strings are still English.** Expected. Untranslated strings fall back to English rather than
 appearing blank, and a language pack from an older build will not have RiptOPL's newest strings.
 
-**⚠ Match the language pack to the build**
+**Match the language pack to the build**
 
 `.lng` files are read **by line position**, so a pack from a different build can show the
 *wrong* text rather than falling back to English. If translated strings look mismatched or nonsensical,
@@ -103,5 +103,5 @@ download the language pack that goes with your build.
 
 ---
 
-Source: [languages.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/languages.html).
+Source: [languages.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/languages.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/languages.html).

@@ -49,7 +49,7 @@ models do not have an iLink port.
 
 Enable toggle in Game Sources: **iLink → On/Off**.
 
-**⚠ Revision 2692 iLink launch status**
+**Revision 2692 iLink launch status**
 
 On an SCPH-39001, the same IEEE 1394 disk listed and launched Ember in all four SDK flavours, but
 native OPL, Neutrino, and POPSTARTER failed at their reset/handoff boundaries. The post-2692 build
@@ -160,7 +160,7 @@ all games regardless of size. If your drive is FAT32, use USBExtreme for any gam
 
 ## Enabling devices in Game Sources
 
-Open **Game Sources** from the Settings Index for the start mode and the per-transport toggles. The
+Open **Game Sources** from the Settings screen for the start mode and the per-transport toggles. The
 cache and prefix rows are *not* on that screen: they are on **General \& System**, so Game
 Sources is strictly device selection:
 
@@ -251,5 +251,5 @@ is SBP-2 compliant.
 
 ---
 
-Source: [usb.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/usb.html).
+Source: [usb.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/usb.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/usb.html).

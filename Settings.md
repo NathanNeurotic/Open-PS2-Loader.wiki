@@ -23,9 +23,9 @@ page was disabled or removed.
 
 <a name="settings-index"></a>
 
-## The Settings Index
+## The Settings screen
 
-**Settings** on the Start menu opens the **Settings Index**: eight pages, then
+**Settings** on the Start menu opens a screen titled **Settings** that lists eight pages, then
 **Save Changes**.
 
 | Page | What is on it |
@@ -63,7 +63,7 @@ sizes are on [General \& System](#general-settings).
 
 | Option | Values | Description |
 | --- | --- | --- |
-| Default Menu | BDM Games / ETH Games / HDD Games / Apps / MMCE / Favorites | Which tab is shown first on boot. Default *Apps*. |
+| Default Menu | BDM Games / ETH Games / HDD Games / Apps / MMCE / Favorites | Which tab is shown first on boot. Default *Apps*. *ETH Games* means the network: it opens whichever page the chosen *Protocol* puts its games on (the UDPFS or HTTP page, or for UDPBD / UDPFS IMG the network drive's page if it has attached by the time the menu appears). |
 | HDD (APA) Start Mode | Off / Manual / Auto | OPL's native APA/PFS HDD mode. Coexists with *Internal HDD (exFAT)*: one shared `ata_bd` stack serves both, and each drive is matched by its partition layout at mount time (APA is refused on an MBR/GPT/exFAT disk). See [Internal HDD](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Internal-HDD). |
 | MMCE Start Mode | Off / Manual / Auto | Startup mode for MMCE (SD2PSX / MemCard PRO2) game loading. See [MMCE](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/MMCE). |
 | MMCE Settings | \[sub-screen\] | Slot, IGR bootcard, GameID and timing options for MMCE. See [MMCE Settings](#mmce-settings) below. |
@@ -72,7 +72,8 @@ sizes are on [General \& System](#general-settings).
 | USB | Off / On | The USB mass-storage driver. See [USB / MX4SIO / iLink](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/USB-MX4SIO-and-iLink). |
 | MX4SIO | Off / On | The MX4SIO SD-card adapter driver. |
 | iLink | Off / On | The iLink (IEEE 1394\) mass-storage driver. |
-| Network Connectivity | Off / Manual / Auto | Whether and when the network stack starts. *Off* (the default) leaves the network adapter alone; *Manual* waits until you open the tab; *Auto* starts immediately. What it connects to is set on the [Network](#network-settings) page. |
+| Network Connectivity | Off / Manual / Auto | Whether and when the network stack starts. *Off* (the default) leaves the network adapter alone; *Manual* waits until you open the tab; *Auto* starts immediately. What it connects to is the *Protocol* row below it. |
+| Protocol | SMB / UDPFS / UDPBD / HTTP | Indented under Network Connectivity. The same setting as [Network → Protocol](#network-settings): changing it on either page changes both. Greyed while Connectivity is *Off*; the protocol you chose is kept and comes back when you turn Connectivity on again. *Access* (Files / IMG) stays on the Network page. |
 | Applications Page Start Mode | Off / Manual / Auto | Startup mode for the Apps tab. See [Apps](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Apps). |
 | Favorites Page Start Mode | Off / Manual / Auto | Startup mode for the Favorites tab. *Off* hides the tab. See [Favorites](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Favorites). |
 
@@ -105,7 +106,7 @@ cache sizes.
 | Auto Start | 0–9 (seconds) | Launches the last played game after this many seconds. Shown only when *Remember Last Played Game* is on; 0 disables the countdown. |
 | Browse Folders in Game List | Off / On | Shows subfolders of `CD/` and `DVD/` as browsable entries. Off by default, and **not supported on every device**; see [Folder browsing](#folder-browsing). |
 | Language | *installed languages* | UI language. The same setting as on [Interface](#display-settings). |
-| IGR Path | text (path) | An ELF to boot after an in-game reset, instead of returning to RiptOPL. Keep it on the memory card (`mc0:`/`mc1:`): the post-reset loader cannot reach MMCE, so for MMCE chain through a memory-card loader such as PS2BBL. See [In-Game Reset](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/In-Game-Reset). |
+| IGR Path | text (path) | An ELF to boot after an in-game reset, instead of exiting to the PS2 browser; give it RiptOPL's own ELF to come back to RiptOPL. Keep it on the memory card (`mc0:`/`mc1:`) or a FAT32 USB drive (`mass:/…`): the post-reset loader cannot reach MMCE, so for MMCE chain through a memory-card loader such as PS2BBL. A USB path needs `USBD.IRX` and `USBHDFSD.IRX` in the card's `SYS-CONF` folder; if they are missing, RiptOPL offers to copy them the first time you launch a game on the OPL core from the menu (Auto Loading launches can't ask), and without them the reset drops to the PS2 browser. See [In-Game Reset](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/In-Game-Reset#where-reset-goes). |
 | Custom Settings Path | text (path) | Saves settings to a folder you choose, for example `mass0:/OPL`. Blank uses the folder RiptOPL booted from. The device is loaded on demand, so it need not be mounted when you type the path. |
 | GSM Defaults (All Games) | \[sub-screen\] | The global GSM video settings every game inherits unless it sets its own. Also on Interface and Game Launching. See [GSM Video Modes](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/GSM). |
 | Write Operations | Off / On | Allows RiptOPL to rename and delete titles and create VMC images. On by default. It never allows edits to an APA partition table; see [Disk safety](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Internal-HDD#disk-safety). |
@@ -139,7 +140,7 @@ the list as browsable entries instead of the loader flattening everything into o
   depends on your Select button setting — see [Controls](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Controls).)
 - A folder row has no info page and no per-game settings, so Square and Triangle do nothing on one.
 
-**⚠ Supported devices only**
+**Supported devices only**
 
 Folder browsing works on **BDM devices** (USB, MX4SIO, iLink, exFAT HDD), **MMCE**, and
 **UDPFS in Files mode**. It does **not** apply to the APA/PFS HDD or the PS1/VCD list, which do not scan
@@ -165,7 +166,7 @@ still start any game on the list. What is behind the password:
 - **Rename** and **Delete** on a game entry
 - **Network compatibility update** and **Start NBD Server**
 
-**⚠ It is not a content filter**
+**It is not a content filter**
 
 If your aim is to stop a particular game being played, the parental lock will not do it — it stops the
 library being *changed*, not played.
@@ -180,7 +181,7 @@ save — RiptOPL confirms with *"Parental lock disabled."*
 **Entering the correct password** unlocks for the rest of the session: RiptOPL stops asking until the
 next restart, so you are not re-prompted between one settings screen and the next.
 
-**ℹ The master override *disables* the lock, it does not just unlock it**
+**The master override *disables* the lock, it does not just unlock it**
 
 Entering the master override at the prompt does not grant one-time access — it deletes the stored password
 and writes the config immediately, showing *"Parental lock disabled."* After that there is no lock at
@@ -201,12 +202,12 @@ hidden.
 
 | Option | Values | Description |
 | --- | --- | --- |
-| Protocol | SMB / UDPFS / UDPBD / HTTP | Only one protocol can own the network adapter in a session. First activation can start live; changing an already loaded protocol needs a restart. UDPFS and UDPBD need a static PS2 IP. See [Network Boot](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot) and [HTTP](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/HTTP). |
+| Protocol | SMB / UDPFS / UDPBD / HTTP | Also shown, indented under Network Connectivity, on [Game Sources](#game-sources); it is one setting. Only one protocol can own the network adapter in a session. First activation can start live; changing an already loaded protocol needs a restart. UDPFS and UDPBD need a static PS2 IP. See [Network Boot](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot) and [HTTP](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/HTTP). |
 | Access | Files / IMG | *Files* serves loose ISOs from a folder (`-bsd=udpfs`); *IMG* serves a disk image as a block device (`-bsd=udpfsbd`). Only UDPFS lets you choose: SMB and HTTP lock it to *Files*, UDPBD to *IMG*. |
 | SMB Version | SMBv1 / SMB2 | Which SMB dialect to speak. *SMBv1* is the default. Greyed unless *Protocol* is SMB, but the value is kept. Applies to browsing and in-game reading, from the next boot. See [SMB](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/SMB). |
 | Advanced Options | Off / On | Makes *Ethernet Link Mode* and the SMB *Port* editable. On by default in RiptOPL. |
 | Ethernet Link Mode | Auto / 100Mbit Full-duplex / 100Mbit Half-duplex / 10Mbit Full-duplex / 10Mbit Half-duplex | Forces a link speed and duplex. *Auto* negotiates. |
-| IP Address Type | Static / DHCP | How the PS2 gets its address. **UDPBD and UDPFS require Static**: they do not use the SMB stack, so DHCP is never resolved for them. |
+| IP Address Type | Static / DHCP | How the PS2 gets its address. **UDPBD and UDPFS require Static**: they do not use the SMB stack, so DHCP is never resolved for them. While either is the Protocol, this row is locked to Static with the address fields enabled; your DHCP choice is kept as the SMB/HTTP preference and comes back when you switch protocol. |
 | IP Address | four octets | The PS2's static IP address. |
 | Mask | four octets | Subnet mask. |
 | Gateway | four octets | Default gateway. |
@@ -268,7 +269,7 @@ How the menu looks: game display, theme, artwork, colours, language, and screen 
 | --- | --- | --- |
 | PS2/PS1 Game Display | Both (L3) / Mixed / PS2 / PS1 | *Both (L3)* keeps separate PS2 and PS1 pages toggled with L3. *Mixed* combines them and L3 cycles Mixed / PS2 / PS1. *PS2* or *PS1* shows only that type and fully disables L3. APPS and Favorites use their own rules. The same setting as on PS Emulation Settings. See [PS1 Games](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games). |
 | Applications Display | Mixed / Apps / PS1ELF (L3) | *Mixed* shows every ELF in one APPS list with L3 disabled. *Apps / PS1ELF (L3)* moves titles containing `[PS1]` to a second L3 page; launch behaviour is unchanged. |
-| Video Mode | Auto / PAL / NTSC / … | Output mode for the **menu**. *Auto* follows the console. The two *FLICKER-FREE* entries at the end of the list send the same 480i/576i signal but read both fields from the same lines, so thin lines and font edges stop strobing on a CRT — at the cost of half the vertical detail. Games use GSM instead; see [GSM Video Modes](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/GSM). |
+| Video Mode | Auto / PAL / NTSC / … | Output mode for the **menu**. *Auto* follows the console. The two *FLICKER-FREE* entries at the end of the list send the same 480i/576i signal but read both fields from the same lines, so thin lines and font edges stop strobing on a CRT — at the cost of half the vertical detail. After a change, **hold** Accept to keep the new mode; a tap does nothing, and Back or 10 seconds restores the old one (see [Keeping a new video mode](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Controls#keep-video-mode)). Games use GSM instead; see [GSM Video Modes](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/GSM). |
 | Theme | *installed themes* | Active theme. The default is *Coverflow*. Themes are read from `THM/` on each device. See [Theme Engine](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes). |
 | Coverflow Settings | \[sub-screen\] | See [Coverflow Settings](#coverflow-settings). |
 | Artwork Settings | \[sub-screen\] | See [Artwork Settings](#artwork-settings). |
@@ -288,7 +289,9 @@ How the menu looks: game display, theme, artwork, colours, language, and screen 
 **i Remembered L3 views**
 
 Wherever L3 does something, the view you leave a page on is remembered across reboots: every device page,
-the Favorites shelf and the APPS split side keep their own position. Pressing L3 never writes to storage:
+the Favorites shelf and the APPS split side keep their own position. BDM pages save one position per device
+type (USB, iLink, MX4SIO, exFAT HDD, UDPBD), so a device keeps its view when the `mass` slot numbers
+swap between boots. Pressing L3 never writes to storage:
 a position rides along with a write that already happens — launching a game, or saving settings — so
 toggling and then powering off without doing either is the one case that is not kept. A remembered view
 the display pickers above no longer allow is discarded, not forced.
@@ -313,6 +316,7 @@ Tunable live while the Coverflow theme is active. See [Coverflow](https://github
 | Option | Values | Description |
 | --- | --- | --- |
 | Cover Art | Off / On | Loads cover art. When off, no art images are loaded even if present. On by default. |
+| Disc Artwork | Off / On | Shows the theme's disc art: every image keyed on the `ICO` suffix (`<ID>_ICO` in `ART/`), including the theme's own placeholder for it. Turn it off to hide the disc while keeping covers and backgrounds. On by default. |
 | Background Art | Off / On | Shows a game's background image (`<ID>_BG` in `ART/`) when the theme uses one. On by default. |
 | Cover Art .tar Archive | Off / On | Also reads art from an `ART/art.tar` archive alongside the loose image files. Off by default. |
 | Art Delay | 0 (Instant) / 2 (Fast) / 5 (Medium) / 8 (Standard) | How many frames the cursor must rest on a title before its art starts loading. *0*, the default, loads straight away; a higher value skips art for titles you scroll past. |
@@ -386,7 +390,10 @@ PS1 games: both cores (POPSTARTER and Ember), the PS1 list, and the BDMA driver 
 | PS2/PS1 Game Display | Both (L3) / Mixed / PS2 / PS1 | The same setting as on [Interface](#display-settings). |
 | POPSTARTER.ELF Path | text (full path) | Where `POPSTARTER.ELF` is. *\<not set\>* (the default) looks in the VCD's own `POPS` folder, then `mc0:`/`mc1:`; APA HDD VCDs use `__common/POPS`. A path you set is tried first, on any device, and falls back the same way when it is unavailable. The editor takes the whole path. Replaces the old *POPSTARTER.ELF Device* picker, whose device choice becomes the matching path when you upgrade. SMB PS1 VCDs also use an `SB.<name>.ELF` selector. |
 | RetroGEM Game ID | Off / On | Draws the game-ID barcode read by Pixel FX / RetroGEM / PS2Digital when a PS1 VCD launches. On by default. |
-| Ember Display Mode | Default / 240p / 480p | Output mode Ember uses. 240p or 480p is written to `settings.txt` in the launching device's `EMBER` folder; *Default* removes that setting again, and the file too if it held nothing else. |
+| Ember Display Mode | Default / 240p / 480i / 480p | Output mode Ember uses, written to `settings.txt` in the launching device's `EMBER` folder. *480p* needs component or HDMI (composite shows no picture), so choosing it asks first. RiptOPL used to label 480i as "480p"; it has always written 480i. |
+| Ember Dithering | Default / On / Off | Ember's dithering, written to the same `settings.txt`. |
+| Ember Shading | Default / 15-bit / 24-bit (experimental) | Ember's colour depth, written to the same `settings.txt`. 24-bit is experimental and can cause issues in some games. |
+| Ember Controller | Default / Auto / Analog / D2A | Ember's controller mode, written to the same `settings.txt`. Usually best set per game with **Triangle → Ember Game Settings**, which overrides this row. For all four Ember rows, *Default* leaves a hand-written value alone, and changing a row back to *Default* removes it. See [Ember](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games#ember). |
 | VCD Games List Settings | \[sub-screen\] | See [below](#vcd-list-settings). |
 | POPSTARTER Network Settings | \[sub-screen\] | POPSTARTER's own network files, needed for PS1 over SMB. See [POPSTARTER Network Settings](#pops-network-settings). |
 | VCD BDMA Apply on Launch | Off / On | On by default. Launching a PS1 VCD then equips its matching exFAT driver on the memory card first, and *BDMA Source* and *BDMA Mode* are hidden. Turn it off to manage those yourself. |
@@ -449,6 +456,11 @@ memory, so a long track costs no extra RAM. It looks in this order and takes the
 That order is why a disk theme with its own `sound/bgm.ogg` ignores your Default Theme Music
 setting: the theme wins. To use your own track everywhere, pick a theme that ships no music of its own.
 
+The track plays through the console's `audsrv`, which only has converters for some sample rates:
+44.1, 48, 32, 22.05 and 11.025 kHz in mono or stereo, and 24 or 12 kHz in stereo only. A file at any
+other rate, such as 16 kHz, plays no music at all; the menu carries on silently. Re-encode it at
+44.1 kHz if in doubt.
+
 **Sound effects are PS2 ADPCM** (`.adp`, 44.1 kHz), supplied by the theme in its
 `sound/` folder. There are eight:
 
@@ -481,6 +493,7 @@ Press **Triangle** on a game to open its menu. Each screen is documented in full
 - **Controller Emulation** and **Controller Macros** — per-game pad emulation and macros. See [PADEMU](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PADEMU).
 - **OSD Settings** — OSD language, screen size and video mode. See [OSD Settings](#osd-settings) above.
 - **Save Changes**, **Test Changes** and **Remove Settings** — save this game's settings, launch with them unsaved, or delete them.
+- On a PS1 title the menu is shorter: **Global PS Emulation Settings**, **Ember Game Settings** (Ember titles only: this game's Ember Controller) and **Rename**. See [Ember](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games#ember).
 - **Rename** and **Delete** — only with *Write Operations* on, and never for PS2 games on the internal HDD. See [Disk safety](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Internal-HDD#disk-safety).
 
 **Which settings are greyed out under the Neutrino core?**
@@ -499,5 +512,5 @@ of core. See [Per-game Settings](https://github.com/NathanNeurotic/Open-PS2-Load
 
 ---
 
-Source: [settings.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/settings.html).
+Source: [settings.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/settings.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/settings.html).

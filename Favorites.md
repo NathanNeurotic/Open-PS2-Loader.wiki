@@ -3,7 +3,7 @@
 Press **R3** on any game or app to star it. A virtual **Favorites** page gathers every starred
 title from every connected device into one list — no matter which drive it lives on.
 
-**ℹ Favorites Page Start Mode ships Off**
+**Favorites Page Start Mode ships Off**
 
 The Favorites tab ships **Off** under **Settings → Game Sources → Favorites Page Start Mode** — set it to
 **Manual** or **Auto** before the tab appears and R3 does anything. Use **Manual** to show the tab and
@@ -61,7 +61,7 @@ Starred games are stored in `favourites.bin`, written into the same shared OPL c
 your artwork, themes, and VMCs — typically `mc0:/OPL/` or the root of whichever device holds your OPL
 config.
 
-**ℹ Shared with uOPL and wOPL**
+**Shared with uOPL and wOPL**
 
 `favourites.bin` sits in the **shared OPL folder**, not in the RiptOPL-private settings area. If you
 have an existing `favourites.bin` written by **uOPL** or **wOPL**, RiptOPL will read it
@@ -97,7 +97,7 @@ Favorites has one enable/startup option in **Settings → Game Sources**:
 | --- | --- | --- |
 | **Favorites Page Start Mode** | Off / Manual / Auto | **Off** (default) hides the tab and disables R3 entirely. **Manual** shows the tab but does not auto-start into it. **Auto** behaves like Auto mode on a regular device tab. |
 
-**ℹ R3 only works when Favorites Page Start Mode is on**
+**R3 only works when Favorites Page Start Mode is on**
 
 When Favorites Page Start Mode is set to **Off**, pressing R3 does nothing — no star is set and nothing is written
 to disk. Enable the tab first.
@@ -118,7 +118,7 @@ The mixed view keeps each row's real behavior: PS1 rows open PS1 options and lau
 own core; ELF rows use the app path; PS2 rows retain normal game options. All four stops remain
 available regardless of how ordinary device game pages are displayed.
 
-**ℹ Where you leave it is where you come back**
+**Where you leave it is where you come back**
 
 The shelf you
 were last on is **remembered across reboots**, so Favorites only opens on PS2 until you move it.
@@ -129,7 +129,7 @@ without doing either is the one case that is not kept. If a remembered view stop
 **PS2/PS1 Game Display** from Mixed to Both, say — it is discarded and the page opens on its
 default rather than on a view with no rows.
 
-**ℹ Covers in All in One keep their own shape**
+**Covers in All in One keep their own shape**
 
 A PS2 case is
 portrait; a PS1 jewel case and an app box are square. On the mixed shelf every row's cover is drawn
@@ -182,5 +182,5 @@ because the launch path proxies to the source device entry with all its settings
 
 ---
 
-Source: [favourites.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/favourites.html).
+Source: [favourites.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/favourites.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/favourites.html).

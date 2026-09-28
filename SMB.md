@@ -2,7 +2,7 @@
 
 Load PS2 (and PS1) games directly from a shared folder on a Windows PC, Linux Samba server, or NAS over your local network. RiptOPL speaks **SMBv1** by default and can be switched to **SMB2** with the **SMB Version** row in Game Sources. No USB drive required — the PS2 mounts the share and reads ISOs straight off it.
 
-**ℹ SMB and Network Boot share the same adapter**
+**SMB and Network Boot share the same adapter**
 
 The PS2 has one Ethernet port and one network driver. **SMB (ETH) and Network Boot (UDPBD/UDPFS) are mutually exclusive** — selecting one in **Game Sources** excludes the others. If you switch, you must save and restart for the change to take effect. See [Network Boot](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot) for the UDPBD/UDPFS alternative.
 
@@ -15,7 +15,7 @@ The PS2 has one Ethernet port and one network driver. **SMB (ETH) and Network Bo
 - Both devices on the same local network (wired is strongly recommended — Wi-Fi via a media bridge is possible but adds latency).
 - A static IP address for the PS2, *or* DHCP with a known/stable lease. A static IP is far simpler and avoids reconnection surprises.
 
-**ℹ Recommended on Windows: PS2 Servers**
+**Recommended on Windows: PS2 Servers**
 
 RiptOPL no longer embeds a PC SMB server. Open `PS2-Servers.url` from the release package or
 visit [PS2 Servers](https://github.com/NathanNeurotic/PS2-Servers), choose its SMBv1 server,
@@ -107,7 +107,7 @@ In RiptOPL, go to **Settings → Network**. The page has two sections: the PS2's
 | **User** | The username to log on with. A fresh install defaults to `guest`. For a guest/public share leave this as-is. For a password-protected share enter the correct account name. |
 | **Password** | Leave empty for no-password shares. For password-protected shares OPL first asks the loaded SMB driver to pre-hash the password. The SMBv1 driver does that and sends the hash; the SMB2 driver declines, because its own NTLMSSP exchange wants the password verbatim — so OPL hands it over as-is and the driver still turns it into an NTLM response rather than putting it on the wire in the clear. |
 
-**ℹ Subfolder prefix (ETH Prefix)**
+**Subfolder prefix (ETH Prefix)**
 
 If your share contains more than one OPL layout — for example you have multiple consoles sharing one NAS share — you can point OPL at a subfolder inside the share. Set **ETH Prefix Path** on **Settings → General \& System** (config key `eth_prefix`) to the subfolder name. OPL will prepend that path to every read/write inside the share. Leave it empty to use the share root directly.
 
@@ -121,16 +121,16 @@ After filling in the fields, press **OK** to save. The dialog also has a **Recon
 
 ## 3\. Enable SMB in Game Sources
 
-The **Network** page stores the *how*: protocol, address and credentials. **Game Sources** stores the *whether*. For SMB, set **Network Connectivity** on Game Sources to Manual or Auto, then on the Network page set **Protocol** to SMB and **SMB Version** to the dialect your server speaks:
+The **Network** page stores the *how*: protocol, address and credentials. **Game Sources** stores the *whether*. For SMB, set **Network Connectivity** on Game Sources to Manual or Auto and the **Protocol** under it to SMB, then on the Network page set **SMB Version** to the dialect your server speaks:
 
 | Row | Values | What it does |
 | --- | --- | --- |
 | **Network Connectivity** (Game Sources) | Off / Manual / Auto | The network *start mode*, using the same three options as every other device. **Off** loads no network transport at all. **Manual** registers the **ETH Games** tab and connects when you navigate into it — boot stays fast and you only pay the connection cost on entry. **Auto** brings the stack up during startup instead. |
-| **Protocol** (Network) | SMB / UDPFS / UDPBD / HTTP | Which transport owns the single Ethernet adapter. **SMB** is the network-share client documented on this page; UDPFS and UDPBD select Network Boot instead — see [Network Boot](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot). |
+| **Protocol** (Game Sources, under Network Connectivity, and Network) | SMB / UDPFS / UDPBD / HTTP | Which transport owns the single Ethernet adapter. One setting shown on both pages. **SMB** is the network-share client documented on this page; UDPFS and UDPBD select Network Boot instead — see [Network Boot](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot). |
 | **SMB Version** (Network) | SMBv1 / SMB2 | Which SMB dialect to speak. **SMBv1** is the default. Live only while **Protocol** is SMB, and greyed out otherwise — but the value is kept, so detouring through UDPFS and back does not silently reset you to SMBv1. See [SMB Version](#smb-version) below. |
 | **Access** (Network) | Files / IMG | Only meaningful for UDPFS. Under **SMB** it is locked to **Files** and greyed out; under UDPBD it is locked to **IMG**. You never need to touch it for an SMB setup. |
 
-**ℹ SMB is interlocked with Network Boot**
+**SMB is interlocked with Network Boot**
 
 Because **Protocol** is one exclusive picker, SMB and Network Boot (UDPBD/UDPFS) are mutually exclusive by construction: selecting **SMB** rules out UDPBD/UDPFS, and selecting either UDP transport rules out SMB. Both require the PS2's single Ethernet adapter; only one can be active at a time. The interlock is enforced both in the UI and at runtime in `ethsupport.c`, which refuses to bring up the SMB stack while UDPBD holds the adapter.
 
@@ -147,20 +147,20 @@ The **SMB Version** row picks the dialect for the whole SMB session. It is not a
 
 Both drivers register the same `smb0:` device name, so every path elsewhere in OPL — the folder layout, the ETH prefix, the config keys — is identical whichever one is loaded. Only one is ever resident at a time.
 
-**⚠ An SMBv1-only server lists no games under SMB2**
+**An SMBv1-only server lists no games under SMB2**
 
 The whole session is one dialect; there is no negotiation down. If you set **SMB Version** to **SMB2** and your server only speaks SMBv1 — which includes the bundled
 [PS2 Servers](https://github.com/NathanNeurotic/PS2-Servers) SMBv1 server — the **ETH Games** tab comes up completely empty. That looks like a broken build but it is a configuration mismatch: put the row back on **SMBv1**, or run a server that speaks SMB2. OPL pops a message box saying as much each time you change the row to SMB2.
 
-**⚠ Changing the dialect needs a restart if the network stack is already up**
+**Changing the dialect needs a restart if the network stack is already up**
 
 Each network transport loads its IOP module chain once per boot, and the in-game reader latches its dialect when `cdvdman` starts. If a network stack has already been brought up this session, switching between SMBv1 and SMB2 (or changing **Protocol**) does nothing until you restart OPL — OPL shows the same restart notice it uses for a protocol change. From a cold boot the new dialect applies straight away.
 
-**ℹ SMB3 is deliberately not offered**
+**SMB3 is deliberately not offered**
 
 **SMB3** exists as a reserved value in the code but is not selectable: it mandates packet signing, which this tree does not implement. Offering it would be a picker that silently did something else. The row lists exactly two choices, and an unrecognised saved value is clamped back to SMBv1.
 
-**ℹ Share browsing behaves differently on SMB2**
+**Share browsing behaves differently on SMB2**
 
 If you leave the **Share** field empty, OPL asks the driver to enumerate the server's shares and lists those on the ETH tab so you can pick one instead of games. The SMB2 driver does not implement share enumeration yet and reports zero shares, so under SMB2 that list comes up empty. On SMB2, fill in the **Share** name exactly as the server publishes it.
 
@@ -202,7 +202,7 @@ Open **POPSTARTER Network Settings**, from **Settings → Network** or **Setting
 
 The screen shows what those files already contain, or says none were found. **Import from SMB POPS Directory** copies both from the connected share's `POPS` folder. On OK, only the values you changed are written, to the card the existing files came from, and replacing an existing configuration asks first. On a first setup, with neither file on the card, saving the SMB values writes `IPCONFIG.DAT` too, as DHCP unless a complete static IP is entered. If writing fails, OPL shows an error message.
 
-**⚠ The PS1 leg is SMBv1 regardless of the SMB Version row**
+**The PS1 leg is SMBv1 regardless of the SMB Version row**
 
 The **SMB Version** setting governs OPL's own browsing and its in-game reader. It does not reach POPSTARTER: the module set OPL checks for on the memory card is the SMBv1 one (`smbman.irx`), and POPSTARTER reads its own `SMBCONFIG.DAT`, not OPL's dialect choice. So a PS1 VCD launched over SMB still needs a server that answers **SMBv1**, even if you have set OPL to SMB2 for PS2 games. If your server is SMB2-only, PS2 games over SMB will work and PS1 VCDs over SMB will not.
 
@@ -283,21 +283,21 @@ The `eth_prefix` key (set via **Settings → General \& System → ETH Prefix Pa
 
 ## See also
 
-- [📡 Network Boot UDPBD \& UDPFS — block-level streaming via Neutrino](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot)
+- [Network Boot UDPBD \& UDPFS — block-level streaming via Neutrino](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot)
 
 
 
-- [💿 PS1 Games (VCD) PS1 view, POPSTARTER config, BDMA equip](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games)
+- [PS1 Games (VCD) PS1 view, POPSTARTER config, BDMA equip](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games)
 
 
 
-- [⚛️ Neutrino Core External loader core — per-game device \& args](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino)
+- [Neutrino Core External loader core — per-game device \& args](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino)
 
 
 
-- [🖧 NBD Server Expose the internal HDD to a PC over the network](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/NBD-Server)
+- [NBD Server Expose the internal HDD to a PC over the network](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/NBD-Server)
 
 ---
 
-Source: [smb.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/smb.html).
+Source: [smb.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/smb.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/smb.html).

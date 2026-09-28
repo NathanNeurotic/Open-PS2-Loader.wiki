@@ -1,24 +1,8 @@
-<a name="external-tools"></a>
-
-**External Tools \& Services**
-
-**[PS2-Servers](https://github.com/NathanNeurotic/PS2-Servers)** by **[Ripto](https://github.com/NathanNeurotic)** — all-in-one PC server launcher for **SMB, UDPFS, UDPBD and HTTP**.\
-**[udpfs-server](https://github.com/YouKnow-sys/udpfs-server)** by **[YouKnow-sys](https://github.com/YouKnow-sys)** — the same idea from a phone: an **Android** app that shares folders and disk images to the PS2 over **UDPFS**, found by broadcast so there is no server address to type in on the console. Built on [udpfsd](https://github.com/pcm720/udpfsd) by pcm720; MIT licensed.\
-**[OrbitPS2 Manager](https://github.com/Luden02/OrbitPS2-Manager)** by **[Luden](https://github.com/Luden02)** — cross-platform PC library manager for importing discs, artwork/screenshots, ZSO compression, per-game settings and VMC management.\
-**[OPL PS1 AIO Converter GUI](https://github.com/shaanhomebrew-cloud/OPL-PS1-AIO-Converter-GUI)** by **[shaan](https://github.com/shaanhomebrew-cloud)** — Windows all-in-one PS1/POPStarter preparation tool for BIN/CUE → VCD conversion and installation to USB, MX4SIO, MMCE, iLink, exFAT HDD, SMB and APA internal HDD.\
-**[xeRAbora](https://github.com/hacan359/xerabora)** by **[hacan359](https://github.com/hacan359)** — the PC client for **RetroAchievements** on real PS2 hardware. Required client: **[v0.1.0-alpha.10](https://github.com/hacan359/xerabora/releases/tag/v0.1.0-alpha.10)**. RiptOPL's RA build is paired with and requires **xeRAbora v0.1.0-alpha.10**. xeRAbora runs rcheevos, talks to the RetroAchievements servers, unlocks achievements and builds the per-game watch list. Shipped as a shortcut inside `RIPTOPL-RetroAchievements-*.zip`; MIT licensed. RiptOPL’s RA stabilization on real hardware was driven by **[oMrRexD](https://github.com/oMrRexD)**, whose PRs #702–#705 fixed the ee\_core stack squeeze, MMCE DEV9 path, cold-launch networking and settings placement.\
-**[OPL HTTP PC server](https://github.com/Docmine17/Open-PS2-Loader-HTTP)** by **[Docmine17](https://github.com/Docmine17)** — the PC side of RiptOPL’s **HTTP** protocol: a small static HTTP server with byte-range support that serves your `games.csv` catalog and streams the ISOs. RiptOPL works with it **unmodified** — no new API, no catalog conversion, no changed layout — with host conformance checks against the upstream server; PS2 hardware validation is still pending.\
-**[PS2RD CHT Manager](https://github.com/TheRealNextria/PS2RD-CHT-Manager)** by **[TheRealNextria](https://github.com/TheRealNextria)** — PC manager for the PS2RD `.cht` cheat files RiptOPL reads from your device's `CHT` folder.\
-**[Ember](https://github.com/Gageformer/Ember)** by **[Gageformer](https://github.com/Gageformer)** — a PS1 emulator running natively on the PS2, used as RiptOPL's second PS1 core alongside POPSTARTER. Ships as an `EMBER/` folder inside the release package, bundled unmodified under the Ember Public Beta Testing Licence (`EMBER/LICENSE-BETA.txt`); [releases](https://github.com/Gageformer/Ember/releases).\
-**[POPStarter](https://www.psx-place.com/resources/popstarter.683/)** by **krHACKen** — a PS1 launcher built around Sony's native **POPS** emulator for the PS2, used as RiptOPL's primary PS1 core alongside Ember. POPStarter provides the compatibility and launch layer for running PS1 VCDs from USB, MX4SIO, MMCE, iLink, internal HDD, and SMB; RiptOPL's iLink handoff is wired but still awaiting a passing hardware retest. The official POPStarter r13 package contains no Sony emulator binaries, libraries, or BIOS files; those components must be supplied separately by the user. Official download, documentation, compatibility information, and releases are maintained on [PSX-Place](https://www.psx-place.com/resources/popstarter.683/).\
-**[Neutrino](https://github.com/rickgaiser/neutrino)** by **[rickgaiser](https://github.com/rickgaiser)** — a small, fast, modular PS2 device emulator, and RiptOPL's second PS2 loader core alongside OPL's own. Ships as a ready-to-use `neutrino/` folder inside each installable ZIP (drag-and-drop to `mc?:/neutrino/`), under the **AFL-3.0** licence; [releases](https://github.com/rickgaiser/neutrino/releases).\
-**[PSUManager](https://git.techwritescode.dev/techwritescode/PSUManager)** by **techwritescode** — the CC0 PS2 save-container implementation used by RiptOPL release tooling to independently validate `APP_RIPTOPL.psu` and `APP_RIPTOPL-RA.psu`. The exact upstream core and license used by CI are preserved in `third_party/PSUManager/`.
-
 # Releases
 
 Choose [Rolling](https://github.com/NathanNeurotic/Open-PS2-Loader/releases/tag/rolling) for current development or [Current Fan Favorite Build](https://github.com/NathanNeurotic/Open-PS2-Loader/releases/tag/current-fan-favorite) for a preserved development snapshot. The publishing branch is `rebuild/main`; neither choice guarantees compatibility with every setup.
 
-**ℹ One full-feature build**
+**One full-feature build**
 
 RiptOPL ships a single standard ELF that includes **GSM** video-mode handling,
 **DS3/DS4 pad emulation (PADEMU)**, **VMC** (Virtual Memory Cards),
@@ -30,7 +14,8 @@ standard ELF, but you do not have to build it yourself — the rolling release p
 `make DUALSENSE=1` is only needed if you compile your own. Forced-progressive
 **1080p** GSM support is hardware-confirmed and built into every standard loader. Selecting it is
 guarded by a three-step in-GUI confirmation, and holding **Triangle \+ Cross** during console boot
-forces 480p for the OPL menu only; the display and connection must accept it.
+forces 480p for the OPL menu only; the display and connection must accept it. On an interlaced-only TV,
+**Triangle \+ Circle** forces the interlaced Auto mode instead.
 
 <a name="channels"></a>
 
@@ -54,11 +39,13 @@ Successful publishing runs on `rebuild/main` replace the rolling assets. Archive
 
 | Asset | What it is |
 | --- | --- |
-| `RIPTOPL-<version>.zip` | **The installable package.** Normally contains four explicitly labelled SDK loader folders (a best-effort flavour can be absent when its build fails, and the release notes identify it): `APP_RIPTOPL-PS2DEVPINNED/` (#1, recommended pinned ps2dev), `APP_RIPTOPL-OFFICIALPINNED/` (#2, recommended official pin), `APP_RIPTOPL-PS2DEVROLLING/` (#3, moving ps2dev canary), and `APP_RIPTOPL-OFFICIALROLLING/` (#4, moving official canary), one canonical `POPS/` folder for POPSTARTER support (every BDMA pair stays loose there, including `usbd.irx.ilink` \+ `usbhdfsd.irx.ilink`; none is embedded), the bundled `EMBER/` and `neutrino/` folders, and five companion-tool shortcuts. Start with `APP_RIPTOPL-PS2DEVPINNED/RIPTOPL.ELF` when that best-effort flavour is present. The presence of the loose iLink pair documents package contents, not a hardware pass: revision 2692's POPSTARTER iLink launch still returned to wLaunchELF in every flavour. |
-| `RIPTOPL.ELF` | **The loader on its own, for updating an install you already have.** Download it and overwrite your existing `RIPTOPL.ELF` — no archive to unpack, nothing else to copy. Alone among the release assets its name never changes, so [the download link](https://github.com/NathanNeurotic/Open-PS2-Loader/releases/download/rolling/RIPTOPL.ELF) is permanent. It is the `-OFFICIALROLLING` flavour, and there is only one of these on purpose: four would put the "which do I pick?" question back in front of the people this asset exists for. **Not a first install** — the bare loader does not bring `POPS/`, `EMBER/`, `neutrino/` or the language files, so PS1 and Neutrino launches still need the package above. For a reproducible build to quote in a bug report, take a pinned folder from the package instead. Best-effort, like the flavour it is copied from: if that build fails the release ships without it. |
+| `RIPTOPL-<version>.zip` | **The installable package.** A ready-to-install app, `APPS/APP_RIPTOPL/` (`RIPTOPL.ELF` with its icons, `title.cfg` and music: the `-OFFICIALROLLING` build when available, otherwise the first available of the pinned and ps2dev builds), the same app as one memory-card save, `APP_RIPTOPL.psu`, and its artwork in `ART/`. Beside it, `APPS/` normally holds four explicitly labelled SDK loader folders (a best-effort flavour can be absent when its build fails, and the release notes identify it): `APP_RIPTOPL-PS2DEVPINNED/` (#1, recommended pinned ps2dev), `APP_RIPTOPL-OFFICIALPINNED/` (#2, recommended official pin), `APP_RIPTOPL-PS2DEVROLLING/` (#3, moving ps2dev canary), and `APP_RIPTOPL-OFFICIALROLLING/` (#4, moving official canary). The package also has one canonical `POPS/` folder for POPSTARTER support (every BDMA pair stays loose there, including `usbd.irx.ilink` \+ `usbhdfsd.irx.ilink`; none is embedded), the bundled `EMBER/` and `neutrino/` folders, and five companion-tool shortcuts. Install the ready app, or start with `APPS/APP_RIPTOPL-PS2DEVPINNED/RIPTOPL.ELF` for a pinned build when that best-effort flavour is present. The presence of the loose iLink pair documents package contents, not a hardware pass: revision 2692's POPSTARTER iLink launch still returned to wLaunchELF in every flavour. |
+| `RIPTOPL.ELF` | **The loader on its own, for updating an install you already have.** Download it and overwrite your existing `RIPTOPL.ELF` — no archive to unpack, nothing else to copy. Its name never changes (the same goes for `RIPTOPL-RA.ELF` below), so [the download link](https://github.com/NathanNeurotic/Open-PS2-Loader/releases/download/rolling/RIPTOPL.ELF) is permanent. It is the `-OFFICIALROLLING` flavour, and there is only one of these on purpose: four would put the "which do I pick?" question back in front of the people this asset exists for. **Not a first install** — the bare loader does not bring `POPS/`, `EMBER/`, `neutrino/` or the language files, so PS1 and Neutrino launches still need the package above. For a reproducible build to quote in a bug report, take a pinned folder from the package instead. Best-effort, like the flavour it is copied from: if that build fails the release ships without it. |
+| `RIPTOPL-RA.ELF` | **The RetroAchievements loader on its own**, for updating an RA install: replace `APPS/APP_RIPTOPL-RA/RIPTOPL-RA.ELF` with it. [Its link](https://github.com/NathanNeurotic/Open-PS2-Loader/releases/download/rolling/RIPTOPL-RA.ELF) never changes either. It is the `-OFFICIALROLLING` `PADEMU=1` RA build, the same one the RA package's ready app uses. Best-effort: if that build fails, the release ships without it. |
+| `APP_RIPTOPL.psu`, `APP_RIPTOPL-RA.psu` | The two packages' ready apps as standalone memory-card saves, for installing the app straight onto a card with a PS2 save manager. Each holds only its app folder's own files, not `POPS/`, `EMBER/` or `neutrino/`. `APP_RIPTOPL-RA.psu` is published whenever the RA package is. |
 | `RIPTOPL-<version>-src.zip` | Source snapshot of the exact built commit — you can rebuild this precise revision later. |
 | `RIPTOPL-LANGS-*.zip` | Extra UI language files (`.lng` files and non-Latin fonts not embedded in the ELF). Copy into your OPL folder alongside the ELF. |
-| `RIPTOPL-RetroAchievements-*.zip` | **RetroAchievements** build, as a complete package: the same `POPS/`, `EMBER/`, `neutrino/` and PC-tool shortcuts as the main archive, with `APP_RIPTOPL-RA-PINNED/` and `APP_RIPTOPL-RA-ROLLING/` loader folders (and a `-nopademu` build of each) in place of the standard ones, plus `xeRAbora.url` for the PC client the feature talks to. Take this one *instead of* the main archive if you want achievements. **A development build**: it is written end to end but has not been tested on real hardware yet. See [docs/RETROACHIEVEMENTS.md](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/RetroAchievements-Reference). |
+| `RIPTOPL-RetroAchievements-*.zip` | **RetroAchievements** build, as a complete package: the same `POPS/`, `EMBER/`, `neutrino/` and PC-tool shortcuts as the main archive, with a ready RA app, `APPS/APP_RIPTOPL-RA/RIPTOPL-RA.ELF` (the `-OFFICIALROLLING` `PADEMU=1` build when available), its artwork and `APP_RIPTOPL-RA.psu` in place of the standard app, labelled `APPS/APP_RIPTOPL-RA-PINNED/` and `APPS/APP_RIPTOPL-RA-ROLLING/` ps2dev loader folders (and a `-nopademu` build of each) for comparisons, plus `xeRAbora.url` for the PC client the feature talks to. Take this one *instead of* the main archive if you want achievements. **A development build**: telemetry has run on one real console, launched from MMCE and USB, but most launch paths are still untested on hardware. See [docs/RETROACHIEVEMENTS.md](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/RetroAchievements-Reference). |
 | `RIPTOPL-VARIANTS-*.zip` | The full `EXTRA_FEATURES` × `PADEMU` × `DUALSENSE` matrix for the two ps2dev flavours, plus one ready-made DualSense (`DUALSENSE=1`) loader for each available official flavour. |
 | `RIPTOPL-DEBUG-*.zip` | Debug builds for the two ps2dev flavours (`iopcore`, `ingame`, `eesio`, `iopcore_ppctty`, `ingame_ppctty`, and `DTL_T10000`). For diagnostics only. |
 
@@ -68,12 +55,14 @@ Successful publishing runs on `rebuild/main` replace the rolling assets. Archive
 (for example `v1.2.0-Beta-2915-da28622`), is in the release notes header and on the
 loader's About screen.
 
-**ℹ One loose ELF, everything else in archives**
+**At most two loose ELFs, everything else in archives**
 
-The normalizer keeps exactly one floating loader, the stable-named `RIPTOPL.ELF` update
-download, and deliberately removes every other floating ELF, checksum list, detailed changelog, and
-SDK/IRX manifest from the GitHub asset list. The other standard loaders are inside the unified
-package; DualSense loaders are inside `RIPTOPL-VARIANTS-*.zip`.
+The normalizer keeps at most two floating loaders, the stable-named `RIPTOPL.ELF` and
+`RIPTOPL-RA.ELF` update downloads (each only when its `-OFFICIALROLLING` build
+succeeded), beside the standalone `.psu` saves, and
+deliberately removes every other floating ELF, checksum list, detailed changelog, and SDK/IRX
+manifest from the GitHub asset list. The other standard loaders are inside the unified package;
+DualSense loaders are inside `RIPTOPL-VARIANTS-*.zip`.
 
 <a name="two-toolchains"></a>
 
@@ -106,7 +95,7 @@ zip-in-zip, so you just drag-and-drop it. RiptOPL adds only one file —
 `config/bsd-udpfsbd.toml` — so UDPFS works out of the box without a manual copy step.
 Everything else is the official Neutrino build, unchanged.
 
-**ℹ Copying it over**
+**Copying it over**
 
 There is nothing to extract: copy the whole `neutrino/` folder, including
 `neutrino.elf`, `config/` and `modules/`. For ordinary non-MMCE
@@ -133,7 +122,7 @@ gh release download rolling --repo NathanNeurotic/Open-PS2-Loader --clobber
 Or download directly from the release page:\
 [github.com/NathanNeurotic/Open-PS2-Loader/releases/tag/rolling](https://github.com/NathanNeurotic/Open-PS2-Loader/releases/tag/rolling)
 
-**ℹ No stale accumulation**
+**No stale accumulation**
 
 Every prior run's assets are deleted before the new set is uploaded, so old builds do not
 pile up on the release page. GitHub's automatic "Source code" archives (added separately by
@@ -163,7 +152,7 @@ release always reflects the freshest commit. A publishing-branch push and a simu
 
 The moving ps2dev and official toolchain tags can advance independently and occasionally introduce
 regressions. Each lineage therefore has a digest-pinned control beside its moving canary. Start with
-`APP_RIPTOPL-PS2DEVPINNED/RIPTOPL.ELF`; if hardware behavior differs, test the other
+`APPS/APP_RIPTOPL-PS2DEVPINNED/RIPTOPL.ELF`; if hardware behavior differs, test the other
 labelled folders and report the exact in-app flavour suffix so application and SDK regressions can be
 separated.
 
@@ -192,26 +181,34 @@ Unzip `RIPTOPL-<version>.zip`. The contents are ready to
 copy to your memory card or USB drive root:
 
 ```
-APP_RIPTOPL-PS2DEVPINNED/
-  RIPTOPL.ELF          ← #1 recommended pinned control
-APP_RIPTOPL-OFFICIALPINNED/
-  RIPTOPL.ELF          ← #2 official pinned control
-APP_RIPTOPL-PS2DEVROLLING/
-  RIPTOPL.ELF          ← #3 moving ps2dev canary
-APP_RIPTOPL-OFFICIALROLLING/
-  RIPTOPL.ELF          ← #4 moving official canary
+APPS/
+  APP_RIPTOPL/
+    RIPTOPL.ELF        ← ready-to-install app (-OFFICIALROLLING when available)
+  APP_RIPTOPL-PS2DEVPINNED/
+    RIPTOPL.ELF        ← #1 recommended pinned control
+  APP_RIPTOPL-OFFICIALPINNED/
+    RIPTOPL.ELF        ← #2 official pinned control
+  APP_RIPTOPL-PS2DEVROLLING/
+    RIPTOPL.ELF        ← #3 moving ps2dev canary
+  APP_RIPTOPL-OFFICIALROLLING/
+    RIPTOPL.ELF        ← #4 moving official canary
+ART/                   ← the app's artwork (RIPTOPL.ELF_*.png)
+APP_RIPTOPL.psu        ← APPS/APP_RIPTOPL/ as one memory-card save
 POPS/                  ← POPSTARTER.ELF and every loose BDMA variant (including .ilink)
 EMBER/                 ← official Ember core; add your own BIOS and games
 neutrino/              ← official Neutrino core (already extracted, drag-and-drop)
 PS2-Servers.url        ← link to the UDPFS / SMBv1 / UDPBD all-in-one PC launcher
+                         (plus four more companion-tool shortcuts)
 ```
 
 ### Install the ELF via your launch method
 
-Copy `APP_RIPTOPL-PS2DEVPINNED/RIPTOPL.ELF` to wherever your launch method (FMCB,
+Copy `APPS/APP_RIPTOPL-PS2DEVPINNED/RIPTOPL.ELF` to wherever your launch method (FMCB,
 FHDB, or equivalent) expects it. If that best-effort folder is absent in a run, use the next available
-flavour in the order above. The labelled folders can sit side by side; the `APP_` prefix is
-the OPL convention for homebrew apps stored on your device.
+flavour in the order above. Or install the ready app instead: copy `APPS/APP_RIPTOPL/` into
+the device's `APPS/`, or import `APP_RIPTOPL.psu` onto a memory card with a PS2
+save manager. The labelled folders can sit side by side; the `APP_` prefix is the OPL
+convention for homebrew apps stored on your device.
 
 ### Set up Neutrino (optional)
 
@@ -274,7 +271,7 @@ docker run --rm -v "${PWD}:/src" -w /src   ps2dev/ps2dev@sha256:8fba50ecc2229acd
 Repository scripts live in `tools/` and are run from the repository root. Existing Makefile
 targets keep their names and output locations.
 
-**⚠ Use a clean build directory when changing SDK image**
+**Use a clean build directory when changing SDK image**
 
 Object files from one SDK are not safe to mix with another. Also worth saying plainly: **a successful build
 does not establish console compatibility** — it only means the code compiled.
@@ -283,9 +280,29 @@ See the `Makefile` for the option flags, including `DUALSENSE=1` (a
 [DualSense](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PADEMU#dualsense) loader) and `EXTRA_FEATURES=1` (which turns on
 [in-game screenshots](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/In-Game-Reset#igs) and right-to-left language support).
 
+<a name="ecosystem"></a>
+
+## Companion Ecosystem \& Tools
+
+<a name="external-tools"></a>
+
+**External Tools \& Services**
+
+**[PS2-Servers](https://github.com/NathanNeurotic/PS2-Servers)** by **[Ripto](https://github.com/NathanNeurotic)** — all-in-one PC server launcher for **SMB, UDPFS, UDPBD and HTTP**.\
+**[udpfs-server](https://github.com/YouKnow-sys/udpfs-server)** by **[YouKnow-sys](https://github.com/YouKnow-sys)** — the same idea from a phone: an **Android** app that shares folders and disk images to the PS2 over **UDPFS**, found by broadcast so there is no server address to type in on the console. Built on [udpfsd](https://github.com/pcm720/udpfsd) by pcm720; MIT licensed.\
+**[OrbitPS2 Manager](https://github.com/Luden02/OrbitPS2-Manager)** by **[Luden](https://github.com/Luden02)** — cross-platform PC library manager for importing discs, artwork/screenshots, ZSO compression, per-game settings and VMC management.\
+**[OPL PS1 AIO Converter GUI](https://github.com/shaanhomebrew-cloud/OPL-PS1-AIO-Converter-GUI)** by **[shaan](https://github.com/shaanhomebrew-cloud)** — Windows all-in-one PS1/POPStarter preparation tool for BIN/CUE → VCD conversion and installation to USB, MX4SIO, MMCE, iLink, exFAT HDD, SMB and APA internal HDD.\
+**[xeRAbora](https://github.com/hacan359/xerabora)** by **[hacan359](https://github.com/hacan359)** — the PC client for **RetroAchievements** on real PS2 hardware. Required client: **[v0.1.0-alpha.10](https://github.com/hacan359/xerabora/releases/tag/v0.1.0-alpha.10)**. RiptOPL's RA build is paired with and requires **xeRAbora v0.1.0-alpha.10**. xeRAbora runs rcheevos, talks to the RetroAchievements servers, unlocks achievements and builds the per-game watch list. Shipped as a shortcut inside `RIPTOPL-RetroAchievements-*.zip`; MIT licensed. RiptOPL’s RA stabilization on real hardware was driven by **[oMrRexD](https://github.com/oMrRexD)**, whose PRs #702–#705 fixed the ee\_core stack squeeze, MMCE DEV9 path, cold-launch networking and settings placement.\
+**[OPL HTTP PC server](https://github.com/Docmine17/Open-PS2-Loader-HTTP)** by **[Docmine17](https://github.com/Docmine17)** — the PC side of RiptOPL’s **HTTP** protocol: a small static HTTP server with byte-range support that serves your `games.csv` catalog and streams the ISOs. RiptOPL works with it **unmodified** — no new API, no catalog conversion, no changed layout — with host conformance checks against the upstream server; PS2 hardware validation is still pending.\
+**[PS2RD CHT Manager](https://github.com/TheRealNextria/PS2RD-CHT-Manager)** by **[TheRealNextria](https://github.com/TheRealNextria)** — PC manager for the PS2RD `.cht` cheat files RiptOPL reads from your device's `CHT` folder.\
+**[Ember](https://github.com/Gageformer/Ember)** by **[Gageformer](https://github.com/Gageformer)** — a PS1 emulator running natively on the PS2, used as RiptOPL's second PS1 core alongside POPSTARTER. Ships as an `EMBER/` folder inside the release package, bundled unmodified under the Ember Public Beta Testing Licence (`EMBER/LICENSE-BETA.txt`); [releases](https://github.com/Gageformer/Ember/releases).\
+**[POPStarter](https://www.psx-place.com/resources/popstarter.683/)** by **krHACKen** — a PS1 launcher built around Sony's native **POPS** emulator for the PS2, used as RiptOPL's primary PS1 core alongside Ember. POPStarter provides the compatibility and launch layer for running PS1 VCDs from USB, MX4SIO, MMCE, iLink, internal HDD, and SMB; RiptOPL's iLink handoff is wired but still awaiting a passing hardware retest. The official POPStarter r13 package contains no Sony emulator binaries, libraries, or BIOS files; those components must be supplied separately by the user. Official download, documentation, compatibility information, and releases are maintained on [PSX-Place](https://www.psx-place.com/resources/popstarter.683/).\
+**[Neutrino](https://github.com/rickgaiser/neutrino)** by **[rickgaiser](https://github.com/rickgaiser)** — a small, fast, modular PS2 device emulator, and RiptOPL's second PS2 loader core alongside OPL's own. Ships as a ready-to-use `neutrino/` folder inside each installable ZIP (drag-and-drop to `mc?:/neutrino/`), under the **AFL-3.0** licence; [releases](https://github.com/rickgaiser/neutrino/releases).\
+**[PSUManager](https://git.techwritescode.dev/techwritescode/PSUManager)** by **techwritescode** — the CC0 PS2 save-container implementation used by RiptOPL release tooling to independently validate `APP_RIPTOPL.psu` and `APP_RIPTOPL-RA.psu`. The exact upstream core and license used by CI are preserved in `third_party/PSUManager/`.
+
 **Detailed reference:** [Rolling release reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Release-Reference).
 
 ---
 
-Source: [releases.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/releases.html).
+Source: [releases.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/releases.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/releases.html).

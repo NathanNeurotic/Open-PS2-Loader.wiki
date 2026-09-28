@@ -4,7 +4,7 @@ ZSO is a compressed variant of the standard ISO disc image. OPL decompresses eac
 on the fly using LZ4, so the PS2 sees a normal disc — but your storage device holds a smaller file.
 Support was added in OPL 1.2.0 and works across all storage backends that use OPL's built-in core.
 
-**ℹ Neutrino does not support ZSO**
+**Neutrino does not support ZSO**
 
 If a game is configured to launch via the [Neutrino core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino) but its image is a
 `.zso` file, OPL shows an on-screen warning. For most backends (USB, MX4SIO, iLink, MMCE,
@@ -74,7 +74,7 @@ Place the `.zso` file in the same folder as your ISOs — OPL scans for both
 configuration is required; OPL detects the ZSO magic header at launch time and initialises the
 LZ4 decompressor automatically.
 
-**ℹ File naming**
+**File naming**
 
 ZSO files follow the same naming conventions as ISO files. A game named
 `SLES_123.45.GameTitle.zso` (OPL legacy GameID format) or a free-form name ending in
@@ -145,5 +145,5 @@ entry.
 
 ---
 
-Source: [zso.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/zso.html).
+Source: [zso.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/zso.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/zso.html).

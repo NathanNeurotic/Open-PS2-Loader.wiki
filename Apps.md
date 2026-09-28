@@ -8,7 +8,7 @@ page. There are two supported ways to register an app; both work, and you can us
 | **`title.cfg`** (folder-based) | You want each app self-contained inside its own folder under `APPS/`. This is the method to prefer for new setups. |
 | **`conf_apps.cfg`** (legacy) | You want one central list, or your ELFs live somewhere other than `APPS/`. |
 
-**⚠ RiptOPL is case-sensitive**
+**RiptOPL is case-sensitive**
 
 Both methods match file names exactly, including letter case. `MYAPP.ELF` and
 `myapp.elf` are different files as far as the loader is concerned. This is the single most common
@@ -55,8 +55,9 @@ boot=RIPTOPL.ELF
 | `title` | Yes | The name shown in the app list. |
 | `boot` | Yes | The ELF filename to launch, relative to the app's own folder. |
 | `argv1` | No | A single argument passed to the ELF on launch, as its first argument. Useful for homebrew that takes a path or a mode on its command line. |
+| `REBOOTIOP` | No | Answers the **REBOOT IOP?** launch prompt for this app once and for all: `YES` or `NO`. Has no effect when `conf_apps.cfg` also lists the ELF. See [Launching an app](#reboot-iop). |
 
-**ℹ `argv1` and the per-app settings screen**
+**`argv1` and the per-app settings screen**
 
 `argv1` shares storage with the per-app **Custom ELF** field (`$AltStartup`), so an argument set in
 `title.cfg` shows up there and can be edited from the console. When a folder-based entry and a
@@ -98,7 +99,7 @@ The search order is:
 1. `mc?:OPL/conf_apps.cfg` — either memory card.
 2. `conf_apps.cfg` under **each enabled source's configured prefix**.
 
-**⚠ The first file found wins — lists are not merged**
+**The first file found wins — lists are not merged**
 
 If you have a `conf_apps.cfg` on the memory card and another on USB, only the memory card one is
 read. This trips people up when adding a second list and wondering why nothing changed.
@@ -106,6 +107,32 @@ read. This trips people up when adding a second list and wondering why nothing c
 With a default mass-device prefix, the file goes at `mass0:/conf_apps.cfg`.
 `mass0:/OPL/conf_apps.cfg` is only found when `OPL/` is that source's *configured
 prefix* — it is not searched as an extra location.
+
+<a name="reboot-iop"></a>
+
+## Launching an app: the REBOOT IOP? prompt
+
+Launching an ordinary app ELF, from Apps or from an app in [Favorites](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Favorites), first
+asks **REBOOT IOP?**:
+
+| Button | Result |
+| --- | --- |
+| **Cross** (YES) | Reset the IOP before the app starts, so it begins with a freshly reset I/O processor. |
+| **Circle** (NO) | Start the app on the IOP as RiptOPL left it, with its drivers still loaded. |
+| **Triangle** | Cancel and stay in the list. |
+
+To answer it once for good, add `REBOOTIOP=YES` or `REBOOTIOP=NO` to the app's
+`title.cfg`. `REBOOT_IOP` also works as the key, and `1`/`0`,
+`TRUE`/`FALSE` or `ON`/`OFF` as the value; any other value brings the
+prompt back. A `conf_apps.cfg` entry reads the same line from its per-app file,
+`CFG/<ELF name>.cfg` on an enabled source (for `mass:APPS/MYAPP.ELF`, that is
+`CFG/MYAPP.ELF.cfg`). That also applies when `conf_apps.cfg` and a `title.cfg` list
+the same ELF: RiptOPL keeps the `conf_apps.cfg` entry, so a `REBOOTIOP` line in
+`title.cfg` has no effect there.
+
+POPSTARTER launches never ask: `POPSTARTER.ELF` and the `XX.`, `SB.`,
+`EL.` and `SM.` launcher ELFs keep their own PS1 launch path. An app on the APA HDD always
+gets the HDD cleanup before it starts, whichever answer you give.
 
 <a name="art"></a>
 
@@ -137,7 +164,7 @@ drops the scanned `title.cfg` entry and keeps the legacy `conf_apps.cfg` one —
 legacy record has to keep its position, because per-app settings and Favorites are bound to it. The dropped
 entry still hands over its `argv1` if the survivor has none.
 
-**ℹ Two `conf_apps.cfg` lines for one ELF are kept on purpose**
+**Two `conf_apps.cfg` lines for one ELF are kept on purpose**
 
 Only `title.cfg` duplicates are removed. If your `conf_apps.cfg` lists the same ELF
 twice, both entries stay — that is your own hand-edited data, and dropping one would shift the config
@@ -145,5 +172,5 @@ positions the other entries rely on. Remove the extra line yourself if you do no
 
 ---
 
-Source: [apps.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/apps.html).
+Source: [apps.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/apps.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/apps.html).

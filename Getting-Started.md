@@ -2,7 +2,7 @@
 
 From nothing to your first game running — pick a storage device, place your files, enable the device, and launch. The whole process takes about ten minutes.
 
-**ℹ Already installed RiptOPL?**
+**Already installed RiptOPL?**
 
 If `RIPTOPL.ELF` is already on your PS2 and booting, skip ahead to
 [Pick a device](#pick-a-device). If you still need to get the ELF onto your console, start with
@@ -41,7 +41,7 @@ RiptOPL supports eight storage backends. Choose whichever matches your hardware:
 | **Internal HDD (exFAT)** | Internal ATA HDD formatted exFAT — BDM path, same folder layout as USB | [Internal HDD](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Internal-HDD) |
 | **Network boot (UDPBD / UDPFS)** | PS2 network adapter \+ a PC running the server; requires Neutrino | [Network Boot](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot) |
 
-**ℹ Simplest first-time choice**
+**Simplest first-time choice**
 
 A USB drive is the fastest path to a first working game. Format it FAT32 (or exFAT for drives over 32 GB), plug it in, and follow the steps below.
 
@@ -64,7 +64,7 @@ IMG/         PS2RD prebuilt cheat image files (game-id.img)
 APPS/       Homebrew ELF applications
 ```
 
-**ℹ APA/PFS HDD is different**
+**APA/PFS HDD is different**
 
 An APA-formatted internal HDD stores games as HDLoader partitions, **not** as files in `DVD/` or `CD/`. The `CFG/`, `ART/`, `VMC/`, `THM/`, `CHT/`, `LNG/`, and `APPS/` folders still apply, but they live in the OPL data partition: at the root of `+OPL`, or in `OPL/` on `__common`. See [Internal HDD](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Internal-HDD#apa-opl-partition) for how the partition is chosen.
 
@@ -103,7 +103,7 @@ On a fresh install, enable your storage options under **Game Sources**:
 
 1. Press **Start**, choose **Settings**, then open **Game Sources**.
 2. Turn **USB** on, and set **BDM Devices Start Mode** to **Auto** (or **Manual**).
-3. Press **OK** to return to the Settings Index, then choose **Save Changes** (on Japanese consoles, Circle confirms — the confirm button follows the console's regional convention).
+3. Press **OK** to return to the Settings screen, then choose **Save Changes** (on Japanese consoles, Circle confirms — the confirm button follows the console's regional convention).
 
 The game list refreshes and your title should now appear in the Coverflow carousel.
 
@@ -117,7 +117,7 @@ If the game freezes or does not boot, open **Game Settings** for that title (hig
 
 After a successful launch, go back to the main menu (press **Start**) and choose **Save Changes**. This writes `settings_riptopl.cfg` to your storage device so RiptOPL remembers your configuration on every subsequent boot.
 
-**ℹ Where the config file lives**
+**Where the config file lives**
 
 RiptOPL's master settings use `settings_riptopl.cfg` (with migration from
 `conf_riptopl.cfg`). That filename is separate from stock OPL's master config, but
@@ -133,35 +133,35 @@ do not assume it is always `mc0:/OPL/`.
 
 You have a working game. Here are the most common things to set up next:
 
-- [🔌 USB / MX4SIO / iLink Filesystem tips, fragmentation, large drives](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/USB-MX4SIO-and-iLink)
+- [USB / MX4SIO / iLink Filesystem tips, fragmentation, large drives](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/USB-MX4SIO-and-iLink)
 
 
 
-- [🧩 MMCE SD2PSX and MemCard PRO2 setup](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/MMCE)
+- [MMCE SD2PSX and MemCard PRO2 setup](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/MMCE)
 
 
 
-- [🌐 SMB Stream games from a PC share](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/SMB)
+- [SMB Stream games from a PC share](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/SMB)
 
 
 
-- [💽 Internal HDD APA/PFS and exFAT HDD setup](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Internal-HDD)
+- [Internal HDD APA/PFS and exFAT HDD setup](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Internal-HDD)
 
 
 
-- [📡 Network Boot UDPBD and UDPFS over LAN](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot)
+- [Network Boot UDPBD and UDPFS over LAN](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot)
 
 
 
-- [🎴 Coverflow Tune the default cover-art theme](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow)
+- [Coverflow Tune the default cover-art theme](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow)
 
 
 
-- [🎚️ Per-game Settings Compat modes, Neutrino, VMC, cheats](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Per-Game-Settings)
+- [Per-game Settings Compat modes, Neutrino, VMC, cheats](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Per-Game-Settings)
 
 
 
-- [💿 PS1 Games POPSTARTER VCD setup](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games)
+- [PS1 Games POPSTARTER VCD setup](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games)
 
 **Can I use RiptOPL alongside stock OPL or wOPL on the same memory card?**
 
@@ -187,5 +187,5 @@ First confirm the game files are in the correct folder on the device: `DVD/` for
 
 ---
 
-Source: [getting-started.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/getting-started.html).
+Source: [getting-started.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/getting-started.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/getting-started.html).

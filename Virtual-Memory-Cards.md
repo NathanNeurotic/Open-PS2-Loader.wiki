@@ -2,7 +2,7 @@
 
 OPL can emulate a PS2 Memory Card using an image file stored on your game drive. This lets games save without a physical card — or lets you keep one save-file set per game rather than sharing a single real card.
 
-**ℹ What is a VMC?**
+**What is a VMC?**
 
 A Virtual Memory Card (VMC) is a `.bin` file that the IOP mcemu driver presents to the game as if it were a real Memory Card in slot 1 or slot 2\. The PS2's kernel, and every game that reads from the card, sees an ordinary Memory Card — no special game support is required.
 
@@ -20,7 +20,7 @@ VMC images are stored in a `VMC/` subfolder on the *same device* as the game bei
 
 The folder must exist before OPL can create a VMC image inside it. On most devices OPL creates it for you the first time it initialises that device *after you have enabled the device in Game Sources* — not on first boot, so a device you have never turned on will not have one yet. If the **Configure VMC** screen reports an error locating the file, check that the `VMC/` folder is present on the drive.
 
-**ℹ File naming**
+**File naming**
 
 Each VMC image is a plain file named `<name>.bin` — for example `MySaves_0.bin`. The name you type in the Configure VMC dialog is the base name without extension. OPL appends `.bin` automatically when reading or creating the file.
 
@@ -37,7 +37,7 @@ OPL supports four VMC sizes, matching the storage capacities of real PS2 Memory 
 | `32 Mb` | 32 MB |
 | `64 Mb` | 64 MB — maximum supported |
 
-**ℹ Size labels use "Mb" notation**
+**Size labels use "Mb" notation**
 
 The UI displays sizes as **8 Mb**, **16 Mb**, **32 Mb**, **64 Mb** — this is the notation OPL inherited from upstream. These correspond to megabyte image file sizes (8 MB file, 16 MB file, etc.). Use 8 Mb unless a specific game is known to need more space.
 
@@ -82,7 +82,7 @@ This dialog manages a single VMC image file. It contains the following fields:
 | **Create / Modify / Abort / OK** | The primary action button. Its label changes based on state: **Create** (no file yet), **Modify** (a valid VMC file already exists — reformats only if you change the size before pressing it), **Abort** (creation in progress — cancels it), or **OK** (creation complete — dismisses the dialog). |
 | **Delete** | Permanently deletes the VMC image file from the drive after a confirmation prompt. Only visible when a file exists. |
 
-**ℹ Reformat warning**
+**Reformat warning**
 
 If you change the **Size** of an already-existing VMC image and press **Modify**, OPL will reformat the file. The UI shows the warning *"Changing the size will reformat the VMC."* This wipes all saves stored in that image. Back up any saves you need before resizing.
 
@@ -106,7 +106,7 @@ VMC %s file is fragmented. Continue with Memory Card in slot %d?
 
 Answering **Yes** allows the game to launch using the physical Memory Card in that slot instead. To resolve fragmentation permanently, delete the VMC image and recreate it on a freshly formatted or less-full drive, or copy the image off the drive and back again after the drive has been defragmented.
 
-**ℹ HDD VMC fragmentation**
+**HDD VMC fragmentation**
 
 VMC images on an internal APA/PFS HDD are stored inside the PFS filesystem and are not subject to FAT-style fragmentation — the fragmentation warning will not appear for HDD-based VMCs.
 
@@ -143,7 +143,7 @@ emulated — `-mc1` is accepted but the second port stays inactive — and the a
 card geometry is hardcoded (≈ the first 4 MB of the image is addressed). Prefer slot 1 and
 8 MB cards for predictable results.
 
-**ℹ VMC names with spaces**
+**VMC names with spaces**
 
 Earlier OPL builds had a bug where VMC filenames containing spaces were truncated at launch because the args string was split on whitespace. RiptOPL delivers each `-mcN=` argument as a discrete argv entry, so spaces in VMC names are safe.
 
@@ -173,5 +173,5 @@ Yes. Because the Name field is free-form, you can type the same filename for mul
 
 ---
 
-Source: [vmc.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/vmc.html).
+Source: [vmc.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/vmc.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/vmc.html).

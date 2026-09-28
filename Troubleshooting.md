@@ -63,8 +63,14 @@ A successful retry after several changes does not establish which change fixed i
 ## No display on boot (blank or black screen)
 
 Hold `Triangle` \+ `Cross` while RiptOPL initializes to force **480p for the menu**.
-The display and connection must accept that signal. Once visible, select a suitable mode under
-**Interface**, save, and retry. Holding `START` skips saved configuration and uses defaults.
+The display and connection must accept that signal. On a TV that only takes interlaced signals (a CRT,
+for example), hold `Triangle` \+ `Circle` instead: it forces **Auto**, the region's
+interlaced mode. Once visible, select a suitable mode under **Interface**, save, and retry. Holding
+`START` skips saved configuration and uses defaults.
+
+Changing the video mode can't strand you this way: keeping a new mode takes a **hold** of Accept
+(about 2 seconds, until the bar fills), and Back or 10 seconds without an answer restores the previous
+mode. See [Keeping a new video mode](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Controls#keep-video-mode).
 
 <a name="game-video"></a>
 
@@ -122,6 +128,43 @@ Basenames longer than **160 characters** and the reserved name **POPSTARTER.VCD*
 ### Fails only after selecting a game?
 
 Then scanning is fine and the handoff is the suspect: is `POPSTARTER.ELF` present in `/POPS` (or `__common/POPS` on APA)? On exFAT the BDMA equip below is best-effort — a failed equip toasts but the launch still proceeds and may land on the OSD.
+
+<a name="ps2-folders-unreadable"></a>
+
+## PS2 list empty — "Could not open the CD or DVD folder"
+
+**Symptom:** A USB, MX4SIO, iLink, UDPBD or internal exFAT page shows no PS2 games (its PS1 view may be fine),
+and RiptOPL says *Could not open the CD or DVD folder in mass0: (error 5), so that device lists no PS2 games.
+Press SELECT on its page to try again.*
+
+RiptOPL tried to open both the `CD` and the `DVD` folder at the path it names, neither
+would open, and there is no `ul.cfg` either. The path is the device plus your **BDM Prefix Path**,
+if you set one (`mass0:OPL/`, for example). An empty or missing folder on a healthy device does
+*not* cause this: RiptOPL creates `CD` and `DVD` the first time it sees a device, and
+an empty folder is simply an empty list.
+
+### Read the error number
+
+**5** — input/output error: the device refused the read. Usually a failing card or stick, a damaged
+filesystem, or a device dropping off the bus. **2** — the folder is not there and could not be created
+(a full or read-only device, or a Prefix Path pointing somewhere that cannot be created). **13** — access
+denied. **0** — the driver failed without saying why. Any other number: include it in your report.
+
+### Check the path it names
+
+If it includes a BDM Prefix Path, make sure that folder exists on that device and holds your
+`CD`/`DVD` folders. PS1 games are read from the device root, which is why that view can
+still work.
+
+### Check the device on a PC
+
+For error 5, run a filesystem check (or reformat and re-copy) before anything else.
+
+### Press Select to try again
+
+RiptOPL does not keep retrying on its own. It used to rescan such a page every couple of seconds for as long
+as it was up, rebuilding Apps and Favorites each time, which made L3 and everything else wait on every page.
+Now it scans once, tells you, and waits for you.
 
 <a name="ilink-handoff-status"></a>
 
@@ -221,47 +264,48 @@ Boot combos only. For every button RiptOPL responds to — the game list, menus,
 | --- | --- | --- |
 | Freeze on logo / grey screen (bad config) | `START` | Skips config load; boots with defaults |
 | Blank / black screen (unsupported video mode) | `Triangle + Cross` | Forces 480p for the menu only; requires a compatible display/connection |
+| Blank / black screen on an interlaced-only TV (CRT) | `Triangle + Circle` | Forces Auto, the region's interlaced mode, for the menu only |
 | Menu works; game video fails | No boot combo clears game overrides | Disable/change GSM or Neutrino video settings and check global defaults |
 
 <a name="more-help"></a>
 
 ## More help
 
-- [💿 PS1 Games (VCD) Full setup guide for POPSTARTER and BDMA](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games)
+- [PS1 Games (VCD) Full setup guide for POPSTARTER and BDMA](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games)
 
 
 
-- [⚛️ Neutrino Core Troubleshoot Neutrino launch failures](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino)
+- [Neutrino Core Troubleshoot Neutrino launch failures](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino)
 
 
 
-- [📡 Network Boot UDPBD / UDPFS setup and common errors](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot)
+- [Network Boot UDPBD / UDPFS setup and common errors](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot)
 
 
 
-- [📺 GSM Video Modes Game launches but the screen goes black?](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/GSM)
+- [GSM Video Modes Game launches but the screen goes black?](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/GSM)
 
 
 
-- [🔄 In-Game Reset Cannot quit a game from the pad?](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/In-Game-Reset)
+- [In-Game Reset Cannot quit a game from the pad?](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/In-Game-Reset)
 
 
 
-- [🕹️ Controls Every button, plus the 480p boot recovery combo](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Controls)
+- [Controls Every button, plus the 480p boot recovery combo](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Controls)
 
 
 
-- [🔧 Settings Reference Every option explained](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Settings)
+- [Settings Reference Every option explained](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Settings)
 
 
 
-- [📚 POPStarter docs PS1 config, IGR, cheats, multi-disc](https://nathanneurotic.github.io/POPSLoader/)
+- [POPStarter docs PS1 config, IGR, cheats, multi-disc](https://nathanneurotic.github.io/POPSLoader/)
 
 
 
-- [🐛 Bug report thread Report game-specific compatibility issues](https://www.psx-place.com/threads/open-ps2-loader-game-bug-reports.19401/)
+- [Bug report thread Report game-specific compatibility issues](https://www.psx-place.com/threads/open-ps2-loader-game-bug-reports.19401/)
 
 ---
 
-Source: [troubleshooting.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/troubleshooting.html).
+Source: [troubleshooting.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/troubleshooting.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/troubleshooting.html).

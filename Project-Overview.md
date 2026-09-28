@@ -1,31 +1,19 @@
-<a name="external-tools"></a>
-
-**External Tools \& Services**
-
-**[PS2-Servers](https://github.com/NathanNeurotic/PS2-Servers)** by **[Ripto](https://github.com/NathanNeurotic)** — all-in-one PC server launcher for **SMB, UDPFS, UDPBD and HTTP**.\
-**[udpfs-server](https://github.com/YouKnow-sys/udpfs-server)** by **[YouKnow-sys](https://github.com/YouKnow-sys)** — the same idea from a phone: an **Android** app that shares folders and disk images to the PS2 over **UDPFS**, found by broadcast so there is no server address to type in on the console. Built on [udpfsd](https://github.com/pcm720/udpfsd) by pcm720; MIT licensed.\
-**[OrbitPS2 Manager](https://github.com/Luden02/OrbitPS2-Manager)** by **[Luden](https://github.com/Luden02)** — cross-platform PC library manager for importing discs, artwork/screenshots, ZSO compression, per-game settings and VMC management.\
-**[OPL PS1 AIO Converter GUI](https://github.com/shaanhomebrew-cloud/OPL-PS1-AIO-Converter-GUI)** by **[shaan](https://github.com/shaanhomebrew-cloud)** — Windows all-in-one PS1/POPStarter preparation tool for BIN/CUE → VCD conversion and installation to USB, MX4SIO, MMCE, iLink, exFAT HDD, SMB and APA internal HDD.\
-**[xeRAbora](https://github.com/hacan359/xerabora)** by **[hacan359](https://github.com/hacan359)** — the PC client for **RetroAchievements** on real PS2 hardware. Required client: **[v0.1.0-alpha.10](https://github.com/hacan359/xerabora/releases/tag/v0.1.0-alpha.10)**. RiptOPL's RA build is paired with and requires **xeRAbora v0.1.0-alpha.10**. xeRAbora runs rcheevos, talks to the RetroAchievements servers, unlocks achievements and builds the per-game watch list. Shipped as a shortcut inside `RIPTOPL-RetroAchievements-*.zip`; MIT licensed. RiptOPL’s RA stabilization on real hardware was driven by **[oMrRexD](https://github.com/oMrRexD)**, whose PRs #702–#705 fixed the ee\_core stack squeeze, MMCE DEV9 path, cold-launch networking and settings placement.\
-**[OPL HTTP PC server](https://github.com/Docmine17/Open-PS2-Loader-HTTP)** by **[Docmine17](https://github.com/Docmine17)** — the PC side of RiptOPL’s **HTTP** protocol: a small static HTTP server with byte-range support that serves your `games.csv` catalog and streams the ISOs. RiptOPL works with it **unmodified** — no new API, no catalog conversion, no changed layout — with host conformance checks against the upstream server; PS2 hardware validation is still pending.\
-**[PS2RD CHT Manager](https://github.com/TheRealNextria/PS2RD-CHT-Manager)** by **[TheRealNextria](https://github.com/TheRealNextria)** — PC manager for the PS2RD `.cht` cheat files RiptOPL reads from your device's `CHT` folder.\
-**[Ember](https://github.com/Gageformer/Ember)** by **[Gageformer](https://github.com/Gageformer)** — a PS1 emulator running natively on the PS2, used as RiptOPL's second PS1 core alongside POPSTARTER. Ships as an `EMBER/` folder inside the release package, bundled unmodified under the Ember Public Beta Testing Licence (`EMBER/LICENSE-BETA.txt`); [releases](https://github.com/Gageformer/Ember/releases).\
-**[POPStarter](https://www.psx-place.com/resources/popstarter.683/)** by **krHACKen** — a PS1 launcher built around Sony's native **POPS** emulator for the PS2, used as RiptOPL's primary PS1 core alongside Ember. POPStarter provides the compatibility and launch layer for running PS1 VCDs from USB, MX4SIO, MMCE, iLink, internal HDD, and SMB; RiptOPL's iLink handoff is wired but still awaiting a passing hardware retest. The official POPStarter r13 package contains no Sony emulator binaries, libraries, or BIOS files; those components must be supplied separately by the user. Official download, documentation, compatibility information, and releases are maintained on [PSX-Place](https://www.psx-place.com/resources/popstarter.683/).\
-**[Neutrino](https://github.com/rickgaiser/neutrino)** by **[rickgaiser](https://github.com/rickgaiser)** — a small, fast, modular PS2 device emulator, and RiptOPL's second PS2 loader core alongside OPL's own. Ships as a ready-to-use `neutrino/` folder inside each installable ZIP (drag-and-drop to `mc?:/neutrino/`), under the **AFL-3.0** licence; [releases](https://github.com/rickgaiser/neutrino/releases).\
-**[PSUManager](https://git.techwritescode.dev/techwritescode/PSUManager)** by **techwritescode** — the CC0 PS2 save-container implementation used by RiptOPL release tooling to independently validate `APP_RIPTOPL.psu` and `APP_RIPTOPL-RA.psu`. The exact upstream core and license used by CI are preserved in `third_party/PSUManager/`.
-
 ![RiptOPL](https://nathanneurotic.github.io/Open-PS2-Loader/assets/riptopl.png)
 
 # RiptOPL Documentation
 
-An opinionated fork of **Open PS2 Loader** aiming to be the "definitive build" — a cover-art
-**Coverflow** menu by default, a **Favorites** tab, per-game **Neutrino** external-core launching, a
-reorganized **Game Sources** category settings layout, PS1 support via POPSTARTER, and multiple local and network storage backends.
+COVERFLOW 3D
+NEUTRINO CORE
+FAVORITES
+PS1 POPSTARTER \+ EMBER
 
-[🚀 New here? Launch your first game](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Getting-Started)
+UDPBD \& UDPFS
+APA \& EXFAT
+
+[Launch your first game](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Getting-Started)
 [Browse the full reference](#sections)
 
-**ℹ New to OPL? Read this first**
+**New to OPL? Read this first**
 
 Open PS2 Loader (OPL) is a 100% open-source
 game/app loader for the PS2 and backward-compatible PS3. **RiptOPL** is a downstream fork with opinionated
@@ -38,6 +26,17 @@ you use them too. The settings home follows boot-directory discovery or **Custom
 do not assume it is always `mc0:/OPL/`. The [**Getting Started**](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Getting-Started) guide walks you through your first game;
 the sections below are the deep reference. For the canonical project, see
 [ps2homebrew/Open-PS2-Loader](https://github.com/ps2homebrew/Open-PS2-Loader).
+
+<a name="luna"></a>
+
+**Featured Alternative: LUNA**
+
+[![LUNA logo](https://nathanneurotic.github.io/Open-PS2-Loader/assets/luna-logo.png)](https://github.com/dnunezx/LUNA "Visit LUNA on GitHub (Lightweight Unified Neutrino Access)")
+
+**[LUNA](https://github.com/dnunezx/LUNA)** (*Lightweight Unified Neutrino Access*) by
+**[darkladark](https://github.com/dnunezx)** is a visual loader built on NHDDL and Neutrino for
+**lightweight, customized Neutrino gameplay**. If RiptOPL is more loader than you need, start there.
+darkladark also contributes to RiptOPL itself; see [Credits](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Credits#darkladark).
 
 <a name="additions"></a>
 
@@ -63,87 +62,107 @@ the sections below are the deep reference. For the canonical project, see
 
 Jump straight in, or use the search box up top to find any device, setting, or theme key instantly.
 
-- [🚀 Getting Started First game, end-to-end](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Getting-Started)
+- [Getting Started First game, end-to-end](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Getting-Started)
 
 
 
-- [🔌 USB / MX4SIO / iLink FAT32 \& exFAT mass devices](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/USB-MX4SIO-and-iLink)
+- [USB / MX4SIO / iLink FAT32 \& exFAT mass devices](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/USB-MX4SIO-and-iLink)
 
 
 
-- [🧩 MMCE SD2PSX / MemCard PRO2](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/MMCE)
+- [MMCE SD2PSX / MemCard PRO2](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/MMCE)
 
 
 
-- [🌐 SMB Network share](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/SMB)
+- [SMB Network share](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/SMB)
 
 
 
-- [💽 Internal HDD APA/PFS \& exFAT (BDMA)](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Internal-HDD)
+- [Internal HDD APA/PFS \& exFAT (BDMA)](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Internal-HDD)
 
 
 
-- [📡 Network Boot UDPBD \& UDPFS](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot)
+- [Network Boot UDPBD \& UDPFS](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot)
 
 
 
-- [💿 PS1 Games POPSTARTER \+ Ember](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games)
+- [PS1 Games POPSTARTER \+ Ember](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games)
 
 
 
-- [⚛️ Neutrino Core Device \+ Args pickers](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino)
+- [Neutrino Core Device \+ Args pickers](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino)
 
 
 
-- [🎴 Coverflow The default theme](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow)
+- [Coverflow The default theme](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow)
 
 
 
-- [🌐 HTTP ISO catalog and range streaming; development feature](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/HTTP)
+- [HTTP ISO catalog and range streaming; development feature](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/HTTP)
 
 
 
-- [🏆 RetroAchievements RA build and xeRAbora; hardware validation pending](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/RetroAchievements)
+- [RetroAchievements RA build and xeRAbora; hardware validation pending](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/RetroAchievements)
 
 
 
-- [⭐ Favorites R3 to star · four L3 views](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Favorites)
+- [Favorites R3 to star · four L3 views](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Favorites)
 
 
 
-- [🎨 Theme Engine Author your own themes](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes)
+- [Theme Engine Author your own themes](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes)
 
 
 
-- [🌐 Languages Install and pick a UI language](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Languages)
+- [Languages Install and pick a UI language](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Languages)
 
 
 
-- [🎮 PADEMU DualShock 3/4 emulation](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PADEMU)
+- [PADEMU DualShock 3/4 emulation](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PADEMU)
 
 
 
-- [🧰 Apps Launch your homebrew ELFs](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Apps)
+- [Apps Launch your homebrew ELFs](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Apps)
 
 
 
-- [📺 GSM Video Modes Force 480p/720p/1080i](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/GSM)
+- [GSM Video Modes Force 480p/720p/1080i](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/GSM)
 
 
 
-- [🔄 In-Game Reset Quit a game from the pad](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/In-Game-Reset)
+- [In-Game Reset Quit a game from the pad](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/In-Game-Reset)
 
 
 
-- [🕹️ Controls Every button, in one place](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Controls)
+- [Controls Every button, in one place](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Controls)
 
 
 
-- [🔧 Settings Reference Every menu \& option](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Settings)
+- [Settings Reference Every menu \& option](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Settings)
 
 
 
-- [🧭 Fork Feature Gaps What other PS2 projects have that RiptOPL doesn't yet](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Fork-Feature-Gaps)
+- [Fork Feature Gaps What other PS2 projects have that RiptOPL doesn't yet](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Fork-Feature-Gaps)
+
+<a name="ecosystem"></a>
+
+## Companion Ecosystem \& Tools
+
+<a name="external-tools"></a>
+
+**External Tools \& Services**
+
+**[PS2-Servers](https://github.com/NathanNeurotic/PS2-Servers)** by **[Ripto](https://github.com/NathanNeurotic)** — all-in-one PC server launcher for **SMB, UDPFS, UDPBD and HTTP**.\
+**[udpfs-server](https://github.com/YouKnow-sys/udpfs-server)** by **[YouKnow-sys](https://github.com/YouKnow-sys)** — the same idea from a phone: an **Android** app that shares folders and disk images to the PS2 over **UDPFS**, found by broadcast so there is no server address to type in on the console. Built on [udpfsd](https://github.com/pcm720/udpfsd) by pcm720; MIT licensed.\
+**[OrbitPS2 Manager](https://github.com/Luden02/OrbitPS2-Manager)** by **[Luden](https://github.com/Luden02)** — cross-platform PC library manager for importing discs, artwork/screenshots, ZSO compression, per-game settings and VMC management.\
+**[OPL PS1 AIO Converter GUI](https://github.com/shaanhomebrew-cloud/OPL-PS1-AIO-Converter-GUI)** by **[shaan](https://github.com/shaanhomebrew-cloud)** — Windows all-in-one PS1/POPStarter preparation tool for BIN/CUE → VCD conversion and installation to USB, MX4SIO, MMCE, iLink, exFAT HDD, SMB and APA internal HDD.\
+**[xeRAbora](https://github.com/hacan359/xerabora)** by **[hacan359](https://github.com/hacan359)** — the PC client for **RetroAchievements** on real PS2 hardware. Required client: **[v0.1.0-alpha.10](https://github.com/hacan359/xerabora/releases/tag/v0.1.0-alpha.10)**. RiptOPL's RA build is paired with and requires **xeRAbora v0.1.0-alpha.10**. xeRAbora runs rcheevos, talks to the RetroAchievements servers, unlocks achievements and builds the per-game watch list. Shipped as a shortcut inside `RIPTOPL-RetroAchievements-*.zip`; MIT licensed. RiptOPL’s RA stabilization on real hardware was driven by **[oMrRexD](https://github.com/oMrRexD)**, whose PRs #702–#705 fixed the ee\_core stack squeeze, MMCE DEV9 path, cold-launch networking and settings placement.\
+**[OPL HTTP PC server](https://github.com/Docmine17/Open-PS2-Loader-HTTP)** by **[Docmine17](https://github.com/Docmine17)** — the PC side of RiptOPL’s **HTTP** protocol: a small static HTTP server with byte-range support that serves your `games.csv` catalog and streams the ISOs. RiptOPL works with it **unmodified** — no new API, no catalog conversion, no changed layout — with host conformance checks against the upstream server; PS2 hardware validation is still pending.\
+**[PS2RD CHT Manager](https://github.com/TheRealNextria/PS2RD-CHT-Manager)** by **[TheRealNextria](https://github.com/TheRealNextria)** — PC manager for the PS2RD `.cht` cheat files RiptOPL reads from your device's `CHT` folder.\
+**[Ember](https://github.com/Gageformer/Ember)** by **[Gageformer](https://github.com/Gageformer)** — a PS1 emulator running natively on the PS2, used as RiptOPL's second PS1 core alongside POPSTARTER. Ships as an `EMBER/` folder inside the release package, bundled unmodified under the Ember Public Beta Testing Licence (`EMBER/LICENSE-BETA.txt`); [releases](https://github.com/Gageformer/Ember/releases).\
+**[POPStarter](https://www.psx-place.com/resources/popstarter.683/)** by **krHACKen** — a PS1 launcher built around Sony's native **POPS** emulator for the PS2, used as RiptOPL's primary PS1 core alongside Ember. POPStarter provides the compatibility and launch layer for running PS1 VCDs from USB, MX4SIO, MMCE, iLink, internal HDD, and SMB; RiptOPL's iLink handoff is wired but still awaiting a passing hardware retest. The official POPStarter r13 package contains no Sony emulator binaries, libraries, or BIOS files; those components must be supplied separately by the user. Official download, documentation, compatibility information, and releases are maintained on [PSX-Place](https://www.psx-place.com/resources/popstarter.683/).\
+**[Neutrino](https://github.com/rickgaiser/neutrino)** by **[rickgaiser](https://github.com/rickgaiser)** — a small, fast, modular PS2 device emulator, and RiptOPL's second PS2 loader core alongside OPL's own. Ships as a ready-to-use `neutrino/` folder inside each installable ZIP (drag-and-drop to `mc?:/neutrino/`), under the **AFL-3.0** licence; [releases](https://github.com/rickgaiser/neutrino/releases).\
+**[PSUManager](https://git.techwritescode.dev/techwritescode/PSUManager)** by **techwritescode** — the CC0 PS2 save-container implementation used by RiptOPL release tooling to independently validate `APP_RIPTOPL.psu` and `APP_RIPTOPL-RA.psu`. The exact upstream core and license used by CI are preserved in `third_party/PSUManager/`.
 
 **What's the difference between OPL, RiptOPL, and wOPL?**
 
@@ -159,5 +178,5 @@ canonical project.
 
 ---
 
-Source: [index.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/index.html).
+Source: [index.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/index.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/index.html).

@@ -3,7 +3,7 @@
 Every button RiptOPL responds to, in one place — the game list, the menus, inside a running
 game, and at boot.
 
-**ℹ Two settings change what you read below**
+**Two settings change what you read below**
 
 **Select Button** (*Settings → Controller Settings*) swaps which face button confirms. The tables use
 **Cross \= confirm, Circle \= back**, which is the default everywhere except **Japanese consoles**, where
@@ -25,7 +25,7 @@ are given below.
 | **Circle** | Go up one folder level *(or launch, if Circle is your select button)* |
 | **Triangle** | Per-game settings for the selected title |
 | **Square** | Game info page — cover, screenshots, size, disc type |
-| **L1 / R1** | Previous / next page of the list |
+| **L1 / R1** | Previous / next page of the list; both wrap around at the ends |
 | **L2** | Jump to the first page |
 | **R2** | Jump to the last page |
 | **L3** | Cycle this page's library view (PS2 / PS1 / Both / …) |
@@ -52,8 +52,10 @@ Every other button is unchanged. See [Coverflow](https://github.com/NathanNeurot
 ### Notes on individual buttons
 
 **Triangle** adapts to what is selected. On a PS2 title it opens
-[per-game settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Per-Game-Settings); on a PS1 title it opens the VCD menu; on an entry in
-Apps it opens the app menu. Folder rows have no settings screen, so Triangle does nothing on them.
+[per-game settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Per-Game-Settings); on a PS1 title it opens the VCD menu, which offers
+**Global PS Emulation Settings** (straight to the global PS emulation settings page, because the PS2
+per-game options do not apply to PS1 games) and **Rename**; on an entry in Apps it opens the app menu.
+Folder rows have no settings screen, so Triangle does nothing on them.
 
 **Square** opens the info page. Folder rows have no info page. On PS1 titles and direct HDD entries the
 size field is intentionally left blank rather than computed.
@@ -62,7 +64,11 @@ size field is intentionally left blank rather than computed.
 [Favorites](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Favorites) page itself, R3 removes the selected entry.
 
 **Select / Refresh** is also the retry for a device page that failed to populate — a network share that
-was not up when RiptOPL started, for example.
+was not up when RiptOPL started, for example. A USB, MX4SIO, iLink, UDPBD or BDM HDD page whose `CD`
+and `DVD` folders both fail to open says so once, naming where it looked and the error number (for
+example `mass0:` and `5`). It is not retried in the background, so nothing else waits
+behind it; press Select on that page to scan it again. See
+[Troubleshooting](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Troubleshooting#ps2-folders-unreadable) for what the number means.
 
 <a name="menus"></a>
 
@@ -88,7 +94,7 @@ Menus have two states, and the same buttons do different things in each.
 | **Triangle** | Open the on-screen keyboard on a text field |
 | **Cross** | Accept and stop editing |
 
-**ℹ Why Up/Down does two different things**
+**Why Up/Down does two different things**
 
 It moves the cursor when nothing is being edited, and changes a setting once a control is active. That is
 one control state, not two different bindings.
@@ -97,7 +103,7 @@ one control state, not two different bindings.
 
 ### Settings screens
 
-**ℹ Settings pins Cross and Circle**
+**Settings pins Cross and Circle**
 
 In the settings screens **Cross is always OK and Circle is always Cancel**, whichever way the global Select
 button setting is configured. This is deliberate — it keeps the settings UI stable no matter how the browser
@@ -128,7 +134,7 @@ Opened with Triangle from any text field.
 | **Start** | Accept and close |
 | **Cancel button** | Discard and close |
 
-**ℹ Numeric fields use a different pad**
+**Numeric fields use a different pad**
 
 Number entry uses a separate number pad rather than this keyboard. It works the same way, except that
 **Triangle clears the field** there instead of inserting a space.
@@ -141,7 +147,7 @@ These work inside a running game. Hold all four shoulder buttons, then press the
 
 | Hold | Then press | Result |
 | --- | --- | --- |
-| L1 \+ L2 \+ R1 \+ R2 | **Start \+ Select** | Reset — return to RiptOPL |
+| L1 \+ L2 \+ R1 \+ R2 | **Start \+ Select** | Reset — quit to the PS2 browser, or to the **IGR Path** ELF |
 | L1 \+ L2 \+ R1 \+ R2 | **L3 \+ R3** | Power off the console |
 | L1 \+ L2 \+ R1 \+ R2 | **Up** | In-game screenshot *(needs GSM on and an IGS-enabled build)* |
 
@@ -158,6 +164,7 @@ turned off per game with compatibility Mode 6\. Full detail, including the limit
 | --- | --- |
 | **Start** | Skip loading the config — boot with defaults |
 | **Triangle \+ Cross** | Force the menu to 480p progressive (recovery) |
+| **Triangle \+ Circle** | Force the menu to Auto, the region's interlaced mode (recovery) |
 
 <a name="boot-start"></a>
 
@@ -167,7 +174,7 @@ Hold **Start** while RiptOPL boots and it does not read your settings file at al
 built-in defaults instead. This is the recovery path for a configuration that hangs or crashes the loader on
 startup. See [Troubleshooting](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Troubleshooting).
 
-**⚠ Your settings are ignored, not erased — but do not save**
+**Your settings are ignored, not erased — but do not save**
 
 The settings file is left alone for this boot. If you then change anything and save, you save the
 *defaults* over your old configuration. To keep your settings, fix the offending option and save; to
@@ -181,13 +188,38 @@ Hold both while RiptOPL starts and it ignores the saved video mode, forcing **48
 (640×448p60) and writing that back to the config. This is the recovery path for a blank screen after setting a
 video mode the display cannot sync.
 
-**⚠ Two things to know about the recovery combo**
+**Two things to know about the recovery combo**
 
 It forces **480p specifically, not Auto** — Auto resolves to the region-default interlaced mode, which is
 exactly what some upscalers fail to sync, so it would leave you no better off. And it affects **the RiptOPL
 menu only**, not games; a game that loses the picture needs its GSM override changed instead. Your display
 and cable must be able to do 480p progressive (component, VGA, or a capable HDMI adapter) for this to help.
 See [Troubleshooting](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Troubleshooting).
+
+<a name="boot-interlaced"></a>
+
+### Triangle \+ Circle — force Auto (interlaced)
+
+The recovery for the displays 480p cannot help: a TV that only takes interlaced signals, such as a CRT on
+composite or S-Video. Hold both while RiptOPL starts and it forces the video mode to **Auto**, the
+region's standard interlaced mode (NTSC 640×448i or PAL 640×512i), and writes that back to the config. Like
+Triangle \+ Cross, it affects the RiptOPL menu only.
+
+<a name="keep-video-mode"></a>
+
+### Keeping a new video mode
+
+After you change **Video Mode** in the settings, RiptOPL asks whether to keep it. To keep it,
+**hold** Accept until the bar under it fills (about 2 seconds). A quick tap does nothing. Back, or no
+answer for 10 seconds, goes back to the previous mode; the prompt counts those seconds down
+(*Reverting in 7 s*). The count is hidden while you hold Accept, but the 10 seconds keep running: a
+hold you started always gets to finish, while letting go early after the time is up goes straight back.
+
+**Why a hold, not a tap**
+
+A mode your TV can't show leaves you looking at a black screen, and the natural thing to do then is press
+buttons. A tap used to keep the mode, the next save wrote it to your settings, and every boot came up black.
+A hold can't happen by accident.
 
 <a name="rumble"></a>
 
@@ -207,5 +239,5 @@ This is menu rumble only, and is independent of in-game vibration, which is the 
 
 ---
 
-Source: [controls.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/controls.html).
+Source: [controls.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/controls.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/controls.html).

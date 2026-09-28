@@ -4,7 +4,7 @@ RiptOPL ships the full PS2RD cheat engine. Drop a `.cht` file in the `CHT`
 folder, enable cheats in **Game Settings**, and choose whether OPL applies them automatically or
 shows you a selection menu before the game boots.
 
-**ℹ Neutrino and cheats**
+**Neutrino and cheats**
 
 The PS2RD cheat engine is an **OPL core feature**. When a game's Loader Core is set to
 **Neutrino**, opening **Cheat Settings** shows a notice that the feature is not used with the
@@ -38,8 +38,10 @@ OPL also reads cheats out of `CHT/cht.tar` — a flat ustar archive of
 `<startup>.cht` members at a device root — and looks there **first**, searched
 across devices in the tar engine's own device order (the member name is retried with an uppercase
 `.CHT` extension as well). The loose file above is the fallback: a tar miss, an empty
-member, an oversize member, or a member that fails to parse all fall through to
-`CHT/<startup>.cht` rather than failing the launch.
+member, a member over 1 MB, or a member that fails to parse all fall through to
+`CHT/<startup>.cht` rather than failing the launch. If that loose file is missing too, a
+member that was there but empty, too large or unparseable is reported as a cheat file that failed to load
+— never as "no cheats".
 
 The format is plain text in **PS2RD format**: a cheat is a description line (the cheat name)
 followed by one or more hex code lines. A code line is exactly 16 hex digits — two groups of 8 —
@@ -170,6 +172,23 @@ The cheat mode selector below it becomes active once cheats are enabled.
 See the [Cheat Modes](#cheat-modes) section below. Select **Auto Select Cheats**
 or **Select Game Cheats** and save.
 
+<a name="no-cheat-file"></a>
+
+## When a game has no cheat file
+
+What happens depends on where cheats were turned on:
+
+- **Global Settings** (every game): the game starts without cheats, with no message. Most games
+  have no `.cht`, so with cheats on for everything a missing file is normal.
+- **Per-game Settings** (this game only): RiptOPL shows *No cheats found* and lists every
+  place it looked. **Accept** starts the game without cheats; **Back** returns to the menu.
+
+A cheat file that exists but can't be read always shows a message, however cheats were turned on. That
+covers a `cht.tar` member that is empty, over 1 MB or won't parse, and a loose
+`.cht` the device refuses to open — access denied, or held open by another session on a network
+share. One exception: a generic I/O error while opening still counts as *missing*, because an SMB
+share reports a file that isn't there that way.
+
 <a name="cheat-modes"></a>
 
 ## Cheat modes
@@ -181,7 +200,7 @@ The **PS2RD Cheat Engine Mode** setting has two options:
 | **Auto Select Cheats** | All cheat entries in the `.cht` file are enabled and applied automatically when the game launches. No selection screen is shown. |
 | **Select Game Cheats** | A cheat selection menu appears at launch time. You can navigate the list and disable individual cheats for that session. **Master Codes cannot be disabled** — they are required for any other codes to function and are always applied. |
 
-**ℹ Master Codes**
+**Master Codes**
 
 A Master Code (sometimes called a "must be on" or "activator" code) is a prerequisite hook that
 the cheat engine must write before any other codes in the file take effect. OPL identifies these
@@ -252,17 +271,17 @@ if the source is set to Global). The relevant config keys are:
 
 ## Related pages
 
-- [🎚️ Per-game Settings Full walk-through of every per-title option panel](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Per-Game-Settings)
+- [Per-game Settings Full walk-through of every per-title option panel](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Per-Game-Settings)
 
 
 
-- [⚛️ Neutrino Core Why cheats are greyed under Neutrino](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino)
+- [Neutrino Core Why cheats are greyed under Neutrino](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino)
 
 
 
-- [💾 VMC Virtual Memory Cards — another per-game feature](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Virtual-Memory-Cards)
+- [VMC Virtual Memory Cards — another per-game feature](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Virtual-Memory-Cards)
 
 ---
 
-Source: [cheats.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/cheats.html).
+Source: [cheats.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/cheats.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/cheats.html).

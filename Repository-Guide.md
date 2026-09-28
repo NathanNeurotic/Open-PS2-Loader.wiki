@@ -23,7 +23,7 @@ Review the LICENSE file for further details.<br><br>
 ![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/NathanNeurotic/Open-PS2-Loader/total?style=plastic&logo=github&logoSize=auto&label=Total%20Downloads&labelColor=navy&color=skyblue)
 [![MEGA Archive](https://img.shields.io/badge/MEGA-Rolling%20Archive-%23D90007?style=flat&logo=mega&logoColor=white)](https://mega.nz/folder/74pRHKRB#9SLDkrkvZAbeKO4Qvxg9LQ)
 
-[![License](https://img.shields.io/github/license/NathanNeurotic/Open-PS2-Loader?style=flat&labelColor=navy&color=skyblue&logo=opensourceinitiative&logoColor=white&label=License)](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/97af27d9f35d01c507a098093a2495d828a76d2a/LICENSE)
+[![License](https://img.shields.io/github/license/NathanNeurotic/Open-PS2-Loader?style=flat&labelColor=navy&color=skyblue&logo=opensourceinitiative&logoColor=white&label=License)](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/be15098835faa5c8fe58bad5fcdd9e6f9f8194c8/LICENSE)
 ![Written in C](https://img.shields.io/badge/Written%20in-C-skyblue?style=flat&logo=c&logoColor=white&labelColor=navy)
 ![Platform](https://img.shields.io/badge/Platform-PlayStation%202-skyblue?style=flat&logo=playstation2&logoColor=white&labelColor=navy)
 ![Toolchain](https://img.shields.io/badge/Toolchain-ps2dev%20%2F%20PS2SDK-skyblue?style=flat&logo=docker&logoColor=white&labelColor=navy)
@@ -48,6 +48,8 @@ Review the LICENSE file for further details.<br><br>
 > **What is RiptOPL?** A downstream fork of Open PS2 Loader with a built-in cover-art **Coverflow** theme (default), a **Favorites** tab, per-game **Neutrino** external-core launching, a reorganized category **settings layout**, DualSense support, and ready-to-use opinionated defaults. Its settings live in their own **`settings_riptopl.cfg`** to keep its master settings separate from official OPL and wOPL. Other files, including network and per-game settings, can still be shared. Favorites import from uOPL/wOPL is **one-way**: the next save writes RiptOPL’s own format to `favourites.bin`. See [Where your files live](#where-your-files-live). See **[This Fork's Additions](#this-forks-additions)**. For the canonical project, use [ps2homebrew/Open-PS2-Loader](https://github.com/ps2homebrew/Open-PS2-Loader).
 
 > 📖 **Full documentation & guides:** **<https://nathanneurotic.github.io/Open-PS2-Loader/>** — searchable setup and reference guides covering storage backends, the Neutrino core, PS1/VCD, the Theme Engine (with worked examples and an annotated sample theme), a full settings reference, and troubleshooting.
+
+> 🌙 **Our #1 recommended alternative: [LUNA](https://github.com/dnunezx/LUNA) by [darkladark](https://github.com/dnunezx).** *Lightweight Unified Neutrino Access* is a visual loader built on NHDDL and Neutrino for **lightweight, customized Neutrino gameplay**. If RiptOPL is more loader than you need, start there. darkladark also contributes to RiptOPL itself; see [Acknowledgements](#acknowledgements).
 
 ## Contents
 
@@ -76,8 +78,9 @@ bundle, or build your own with `make DUALSENSE=1`.
 `neutrino/` and shortcuts — with `APPS/APP_RIPTOPL-RA/RIPTOPL-RA.ELF`, matching `ART/` files and
 `APP_RIPTOPL-RA.psu` in place of the standard app, plus a shortcut to
 **xeRAbora**, the PC client the feature talks to. It is a **development build, not a finished
-feature** — both halves are now written, the menu side included, but none of it has run on a real
-console yet — and the standard ELF is completely unaffected by it. See
+feature** — telemetry has run end to end on one real console, launched from MMCE and USB
+(oMrRexD, #702–#705), but most launch paths and edge cases are still unvalidated — and the standard
+ELF is completely unaffected by it. See
 **[docs/RETROACHIEVEMENTS.md](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/RetroAchievements-Reference)** for what it does, which launch paths can
 ever support it, and why.
 
@@ -100,12 +103,16 @@ standard app is `APP_RIPTOPL` with `RIPTOPL.ELF`; the RA app is `APP_RIPTOPL-RA`
 folders separately where you use those features. A release fails packaging if a required
 Neutrino bundle is unavailable.
 
-**Already have RiptOPL installed?** The rolling release carries one loose loader asset,
+**Already have RiptOPL installed?** The rolling release carries a loose loader asset,
 `RIPTOPL.ELF`, for exactly that case: download it and overwrite the `RIPTOPL.ELF` you already have. Its name never changes, so
 <https://github.com/NathanNeurotic/Open-PS2-Loader/releases/download/rolling/RIPTOPL.ELF> is a
 permanent link. It is the `-OFFICIALROLLING` flavour, and it is not a first install — the bare loader
-does not bring `POPS/`, `EMBER/`, `neutrino/` or the language files. Apart from that one file, GitHub
-does not publish bare loader ELFs or separate checksum/SDK manifests in the normalized asset set.
+does not bring `POPS/`, `EMBER/`, `neutrino/` or the language files. `RIPTOPL-RA.ELF`
+(<https://github.com/NathanNeurotic/Open-PS2-Loader/releases/download/rolling/RIPTOPL-RA.ELF>) does the
+same for the RetroAchievements app: replace `APPS/APP_RIPTOPL-RA/RIPTOPL-RA.ELF` with it. Both are
+copied from `-OFFICIALROLLING` builds, so a run in which that build failed publishes neither; update
+from the matching package then. Apart from those two files, GitHub does not publish bare loader ELFs
+or separate checksum/SDK manifests in the normalized asset set.
 The workflow can also publish `v*` tags, but no such stable release is currently offered here.
 
 
@@ -137,7 +144,7 @@ contains and how to pull it.
 1. Extract the normal installable archive. Copy `APPS/APP_RIPTOPL/` to your device's `APPS/` directory, or import `APP_RIPTOPL.psu` with a PS2 save manager to install that app on a memory card. The supplied app uses `-OFFICIALROLLING` when that build is available; the labelled ELF folders provide [other build choices](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Release-Reference#which-build-should-i-use).
 2. Copy `ART/` to the device's artwork directory. For Neutrino, copy the complete `neutrino/` folder to `mc0:/neutrino/` or `mc1:/neutrino/`. Install the `POPS/` and `EMBER/` companions for PS1 as described in [PS1 games](#ps1-games-two-cores-one-list). The PSU contains the app files only.
 3. Prepare your game's source: `CD/` or `DVD/` for folder-based PS2 libraries, HDLoader partitions for APA, or `games.csv` for HTTP. See [How to use](#how-to-use).
-4. In **Settings → Game Sources**, enable the device and its start mode. For a network source, set **Network Connectivity** to **Manual** or **Auto**, then choose the protocol in **Network** and enter your server's settings.
+4. In **Settings → Game Sources**, enable the device and its start mode. For a network source, set **Network Connectivity** to **Manual** or **Auto** and pick the **Protocol** under it, then enter your server's settings in **Network**.
 5. Use the server's Test action where available, then choose **Save Changes** before launching a game. A successful menu test is not proof that gameplay works.
 6. Launch one test game. If it fails, record the exact build, SDK flavour, source and core before changing settings; see [Frequent Issues](#frequent-issues).
 
@@ -255,7 +262,9 @@ This build layers several features on top of upstream OPL:
 > latest build, re-fetched at publish time (download/extraction failures can omit it; check the release notes), under its **AFL-3.0** licence. We add exactly one file to
 > that folder — `config/bsd-udpfsbd.toml`, because Neutrino ships `udpfs_bd.irx` without a matching
 > `-bsd` token and RiptOPL launches UDPFS as `-bsd=udpfsbd`. Nothing of rickgaiser's is altered or
-> removed. RiptOPL is one of several front-ends built on Neutrino, alongside **NHDDL**, **XEB+
+> removed. RiptOPL is one of several front-ends built on Neutrino, alongside
+> **[LUNA](https://github.com/dnunezx/LUNA)** by **[darkladark](https://github.com/dnunezx)** (our #1
+> recommended alternative, for lightweight, customized Neutrino gameplay), **NHDDL**, **XEB+
 > Plugin**, **RETROLauncher**, **OSD-XMB** and **PSBBN/BBNL**. Please report *launching* problems to
 > **us** — the argument building and hand-off are ours — and genuine Neutrino bugs upstream.
 
@@ -270,7 +279,8 @@ This build layers several features on top of upstream OPL:
   loads live (a restart is only needed to *switch away* from a protocol already loaded). Confirming
   Network Settings applies the current values and reconnects immediately; if the first connection
   fails, press **Select / Refresh** on the failed network page to retry it. Run it from the
-  **[PS2 Servers](https://github.com/NathanNeurotic/PS2-Servers)** all-in-one PC launcher. See the
+  **[PS2 Servers](https://github.com/NathanNeurotic/PS2-Servers)** all-in-one PC launcher. Confirmed
+  on a real PS2 (Kingdom Hearts, 2026-09-26) with every Neutrino setting left at its default. See the
   network-boot section of **[docs/NEUTRINO.md](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino-Reference#4-network-boot--the-network-protocol-selector)**.
 - **HTTP library (new):** point RiptOPL at a server meeting the [HTTP client response profile](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/HTTP-Reference), and it reads a `games.csv` catalog and streams the ISOs straight off it
   through OPL’s own core. The PC side is **[Docmine17](https://github.com/Docmine17)’s**
@@ -279,11 +289,15 @@ This build layers several features on top of upstream OPL:
   server**. No VMC, no Neutrino and no PS1 over HTTP, and it has **not been hardware-tested yet**.
   See **[docs/HTTP.md](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/HTTP-Reference)**.
 - **UDPFS network boot (Neutrino):** a newer network transport (Neutrino's UDPRDMA) offered
-  alongside UDPBD. The network controls are split across two pages: **Game Sources** holds the
-  **Network Connectivity** row (Off / Manual / Auto), and **Network** holds **Protocol**
-  (**SMB / UDPFS / UDPBD / HTTP**), **SMB Version** (SMBv1 / SMB2, live only while Protocol is SMB),
+  alongside UDPBD. **Game Sources** holds the **Network Connectivity** row (Off / Manual / Auto) with
+  **Protocol** (**SMB / UDPFS / UDPBD / HTTP**) indented under it; the same **Protocol** row is on
+  **Network** too, and changing it on either page changes both. Setting Connectivity to **Off** keeps
+  your protocol: turning it back on brings the same one back. **Network** also holds
+  **SMB Version** (SMBv1 / SMB2, live only while Protocol is SMB),
   and **Access** (Files / IMG — locked to Files
-  for SMB/HTTP and to IMG for UDPBD, free only for UDPFS). UDPFS launches via `-bsd=udpfsbd` with a
+  for SMB/HTTP and to IMG for UDPBD, free only for UDPFS). **Default Menu → ETH Games** opens
+  whichever page that protocol's games are on (for UDPBD / UDPFS IMG, the network drive's page if it
+  has attached by the time the menu appears). UDPFS launches via `-bsd=udpfsbd` with a
   bundled `bsd-udpfsbd.toml`. Use the
   **[PS2 Servers](https://github.com/NathanNeurotic/PS2-Servers)** all-in-one PC launcher for UDPFS,
   SMB and UDPBD; advanced users can run **[pcm720/udpfsd](https://github.com/pcm720/udpfsd)** directly.
@@ -352,7 +366,8 @@ This build layers several features on top of upstream OPL:
   memory cards and `settings.txt` are written straight through it.
 
   **Credit and licence — Ember is created by [Gageformer](https://github.com/Gageformer), and its
-  official release page is <https://github.com/Gageformer/Ember/releases>.** Ember is an
+  bundled release is [Ember Beta 2](https://github.com/Gageformer/Ember/releases/tag/Beta-2).**
+  The repository shortcut ships as `EMBER/Ember Official Webpage.url`. Ember is an
   independent PS1 emulator written from scratch for the PS2. It is bundled unmodified under the **Ember Public
   Beta Testing Licence**, which ships in the release package as `EMBER/LICENSE-BETA.txt` and governs
   the build it accompanies. That licence permits non-commercial bundling but prohibits selling,
@@ -360,14 +375,24 @@ This build layers several features on top of upstream OPL:
   supply your own, from hardware and media you lawfully own. Please report Ember problems to *us*
   first rather than to Gageformer: the launching is ours.
 
-  **Ember display mode.** The **PS Emulation Settings** page carries an *Ember Display Mode* setting
-  (**Default** / **240p** / **480p**). Ember's `settings.txt` is an optional file, and this keeps it
-  that way. Choose **240p** or **480p** and RiptOPL writes that key into
-  `<device>:/EMBER/settings.txt` when you launch an Ember title — creating the file if it is not
-  there, updating it in place if it is, and on the launching device only. Choose **Default** and it
-  goes back to having no setting: the key is removed, and so is the file if that key was all it
-  held. Any other lines you or a future Ember put in there are preserved throughout, and *Default*
-  never creates a file that was not already there.
+  **Ember settings.** The **PS Emulation Settings** page carries four Ember rows: *Ember Display Mode*
+  (**Default** / **240p** / **480i** / **480p**), *Ember Dithering* (**Default** / **On** / **Off**),
+  *Ember Shading* (**Default** / **15-bit** / **24-bit (experimental)**) and *Ember Controller*
+  (**Default** / **Auto** / **Analog** / **D2A**). When you launch an Ember title, RiptOPL writes
+  those settings into `<device>:/EMBER/settings.txt` on the launching device, creating the file if it is not
+  there and updating it in place if it is. **480p** needs component or HDMI (composite shows no
+  picture), so picking it asks first. RiptOPL only touches a setting you have changed here: a row
+  left on **Default** leaves that key alone, so a `settings.txt` written by hand keeps working;
+  changing a row back to **Default** removes the key again (and the file, if that was all it held).
+  Every other line in the file is kept.
+
+  **Per game:** on an Ember title, **Triangle → Ember Game Settings** sets that game's *Ember
+  Controller*. It is saved in the game's `CFG/<Folder Name>.cfg` and written to
+  `EMBER/games/<Folder Name>/settings.txt` at launch, overriding the global row. Left on **Default**, it
+  leaves any `controller` line already in that game's file alone; changed back to **Default** after a
+  choice, it removes that line so the global row applies. On a Favourites entry it edits the same
+  setting as on the device page. Controller
+  is the only per-game setting, on Ember's author's advice.
 
 - **Alternate POPSTARTER builds:** the release package ships
   `POPS/POPSTARTER VERSIONS/` containing five builds of POPSTARTER — **MAIN**, **DEBUG**,
@@ -390,7 +415,9 @@ This build layers several features on top of upstream OPL:
   notification, or pause). APPS and Favorites remain independent. Wherever L3 does something, the
   view you leave a page on is **remembered across sessions** — each device page, the Favorites
   shelf and the APPS split side keep their own position, restored the next time you boot (a
-  remembered view that the display setting no longer allows is simply dropped). Pressing L3 never
+  remembered view that the display setting no longer allows is simply dropped). BDM pages save one
+  position per device type (USB, iLink, MX4SIO, exFAT HDD, UDPBD), so a device keeps its view when the
+  `mass` slot numbers swap between boots. Pressing L3 never
   writes to storage: the positions ride along with a write that already happens — **launching a
   game, or saving settings** — so toggling and then powering off without doing either is the one
   case that is not kept. On a combined
@@ -425,7 +452,7 @@ This build layers several features on top of upstream OPL:
   it no longer falls back to the first USB page.
 - **DualSense / DualShock 5 (USB):** optional controller support — available in the prebuilt
   `RIPTOPL-VARIANTS-*.zip` release bundle (one ELF per SDK flavour), or build with `make DUALSENSE=1`.
-- **1080p GSM video mode:** forced progressive 1080p (1920×1080) GSM mode is built directly into all standard builds (`make GSM1080P=1`). Full GSM documentation: **[docs/GSM.md](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/GSM-Reference)**. Selecting 1080p in the per-game GSM picker is guarded by a **three-step confirmation**; if a game loses the picture, disable/change its GSM override before relaunching. **Triangle + Cross** at boot affects only the OPL menu and requires a 480p-capable display/connection.
+- **1080p GSM video mode:** forced progressive 1080p (1920×1080) GSM mode is built directly into all standard builds (`make GSM1080P=1`). Full GSM documentation: **[docs/GSM.md](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/GSM-Reference)**. Selecting 1080p in the per-game GSM picker is guarded by a **three-step confirmation**; if a game loses the picture, disable/change its GSM override before relaunching. **Triangle + Cross** at boot affects only the OPL menu and requires a 480p-capable display/connection; **Triangle + Circle** forces the interlaced Auto mode instead.
 - **Ready-to-use defaults:** a fresh install boots with sensible options already enabled —
   widescreen, cover art, notifications, sound effects + boot sound, delete/rename, and
   the PS2 logo. Video mode stays **Auto**. Every storage device ships **off**, so the first boot
@@ -446,9 +473,9 @@ and then, still holding them, press the second half:
 
 | Hold | Then press | Result |
 | ---- | ---------- | ------ |
-| L1 + L2 + R1 + R2 | **Start + Select** | Reset - quit the game and return to RiptOPL |
+| L1 + L2 + R1 + R2 | **Start + Select** | Reset - quit the game to the PS2 browser, or to the **IGR Path** ELF |
 | L1 + L2 + R1 + R2 | **L3 + R3** | Power off the console |
-| L1 + L2 + R1 + R2 | **Up** | In-game screenshot (needs GSM on **and** an `IGS=1` build; off in release builds) |
+| L1 + L2 + R1 + R2 | **Up** | In-game screenshot (needs GSM on **and** an `IGS=1` build: off in the main release loader, on in the `-extra1` loaders in `RIPTOPL-VARIANTS-*.zip` — see [docs/IGR.md](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/IGR-Reference#in-game-screenshots-igs)) |
 
 The console's own power button works too: **one press** powers off, **two presses** reset.
 
@@ -458,9 +485,10 @@ per-game compatibility **Mode 6 - Disable
 IGR** is set, and under the **Neutrino core**, which has no IGR at all - which is why Mode 6 is greyed
 out there. PS1 titles use POPSTARTER's or Ember's own IGR, not this one.
 
-**IGR Path** (*Settings -> General & System*) boots a custom ELF from `mc0:`/`mc1:` on reset instead of
-returning to the browser. **IGR Bootcard Slot(s)** (*Settings -> Game Sources -> MMCE Settings*) sends a switch-to-bootcard
-command as the reset happens.
+**IGR Path** (*Settings -> General & System*) boots a custom ELF from `mc0:`/`mc1:` or a FAT32 USB drive (`mass:/`) on reset instead of
+exiting to the PS2 browser; give it RiptOPL's own ELF to come back to RiptOPL. A USB path also needs two driver files on the
+memory card - see [docs/IGR.md](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/IGR-Reference#where-a-reset-takes-you). **IGR Bootcard Slot(s)** (*Settings -> Game Sources ->
+MMCE Settings*) sends a switch-to-bootcard command as the reset happens.
 
 ### Game list
 
@@ -472,7 +500,7 @@ command as the reset happens.
 | Circle | Go up one folder level |
 | Triangle | Per-game settings |
 | Square | Game info page |
-| L1 / R1 | Previous / next page |
+| L1 / R1 | Previous / next page (both wrap around at the ends) |
 | L2 / R2 | First / last page |
 | L3 | Cycle the page's library view |
 | R3 | Star or un-star as a Favorite |
@@ -481,7 +509,8 @@ command as the reset happens.
 
 Cross and Circle follow the **Select button** setting, except in the settings screens, where Cross is
 always OK and Circle always Cancel. Holding **Triangle + Cross at boot** forces the menu to 480p
-progressive as a recovery path for a display that cannot sync the saved video mode.
+progressive as a recovery path for a display that cannot sync the saved video mode; **Triangle +
+Circle** forces Auto (the region's interlaced mode) for a TV that can't take 480p.
 
 ## How to use
 
@@ -580,8 +609,8 @@ are supported using the folder structure above.
 > session.
 >
 > **RiptOPL network defaults:** the network protocol selector defaults to **Off** — under
-> **Game Sources** set **Network Connectivity** to **Manual** or **Auto**, then in **Network** set
-> **Protocol** to **SMB**, before the **NET Games** tab appears. The Network page
+> **Game Sources** set **Network Connectivity** to **Manual** or **Auto** and **Protocol** (under it,
+> or on **Network**) to **SMB**, before the **NET Games** tab appears. The Network page
 > ships static defaults (PS2 `192.168.1.10`, PC `192.168.1.100`, share `games`, user `guest`);
 > adjust them to your LAN. The default **SMB Port is `1111`** — a non-privileged port (>1024), so a server
 > binds it without admin/root. The **Network** page opens with **Advanced Options** on, so
@@ -676,11 +705,34 @@ In this method, both the ELF and `title.cfg` must be in the same folder under `A
 
 > NOTE: In both methods, pay close attention to file names because, as already mentioned, OPL is case-sensitive.
 
+### The REBOOT IOP? prompt
+
+Launching an ordinary app ELF, from Apps or from an app in Favorites, first asks **REBOOT IOP?**:
+
+| Button | Result |
+| ------ | ------ |
+| **Cross** (YES) | Reset the IOP before the app starts, so it begins with a freshly reset I/O processor. |
+| **Circle** (NO) | Start the app on the IOP as RiptOPL left it, with its drivers still loaded. |
+| **Triangle** | Cancel and stay in the list. |
+
+To answer it once for good, add `REBOOTIOP=YES` or `REBOOTIOP=NO` to the app's `title.cfg`.
+`REBOOT_IOP` also works as the key, and `1`/`0`, `TRUE`/`FALSE` or `ON`/`OFF` as the value; any other
+value brings the prompt back. A `conf_apps.cfg` entry reads the same line from its per-app file,
+`CFG/<ELF name>.cfg` on an enabled source (for `mass:APPS/MYAPP.ELF`, that is `CFG/MYAPP.ELF.cfg`).
+That also applies when `conf_apps.cfg` and a `title.cfg` list the same ELF: RiptOPL keeps the
+`conf_apps.cfg` entry, so a `REBOOTIOP` line in `title.cfg` has no effect there.
+
+POPSTARTER launches never ask: `POPSTARTER.ELF` and the `XX.`, `SB.`, `EL.` and `SM.` launcher ELFs
+keep their own PS1 launch path. An app on the APA HDD always gets the HDD cleanup before it starts,
+whichever answer you give.
+
 ## Cheats
 
 OPL accepts `.cht` files in PS2RD format. Name them after the game’s startup ID, for example `CHT/SLUS_123.45.cht`. An uncompressed `CHT/cht.tar` containing `<startup>.cht` members is also supported, with loose files used as a fallback. Each cheat file corresponds to a specific game and must be stored in the `CHT` directory on your device.
 Cheats are structured as hexadecimal codes, with proper headers as descriptions to identify their function.
 You can activate cheats via OPL's graphical interface. Navigate to a games settings, enable cheats and select the desired mode.
+
+If a game has no cheat file, what happens depends on where cheats were turned on. With cheats on in the **Global Settings** (every game), the game just starts without cheats. With cheats on in that game's **Per-game Settings**, RiptOPL lists where it looked and asks: Accept starts the game without cheats, Back returns to the menu. A cheat file that exists but can't be read always asks: that includes a `cht.tar` member that is empty, over 1 MB or won't parse, and a loose file the device refuses (access denied, or held by another session). A generic I/O error still counts as missing, because an SMB share reports a missing file that way.
 
 ### Cheat Modes
 
@@ -738,7 +790,7 @@ To run OPL, you need an entry point for running PS2 titles. You can use everythi
 Repository scripts live in `tools/`; run them from the repository root. Existing
 Makefile targets retain their names and output locations.
 
-Use one of the toolchain images in [the CI matrix](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/97af27d9f35d01c507a098093a2495d828a76d2a/.github/workflows/flavours.yml). Both pinned
+Use one of the toolchain images in [the CI matrix](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/be15098835faa5c8fe58bad5fcdd9e6f9f8194c8/.github/workflows/flavours.yml). Both pinned
 and rolling SDK images are supported; the latest SDK is not required. For a reproducible baseline,
 use the `PS2DEVPINNED` image digest from that matrix. From the repository root with Docker available:
 
@@ -775,8 +827,16 @@ Back up the device before any reformat; do not reformat solely because of the sc
 ### OPL does not display anything on boot
 
 Hold **Triangle + Cross** while RiptOPL initializes to force **480p for the OPL menu**. Your display
-and connection must accept 480p. Once visible, choose a suitable menu mode under **Interface** and
-save. **START** skips saved configuration and uses defaults if you need to undo a saved menu setup.
+and connection must accept 480p. On a TV that only takes interlaced signals (a CRT, for example),
+hold **Triangle + Circle** instead: it forces **Auto**, the region's interlaced mode. Once visible,
+choose a suitable menu mode under **Interface** and save. **START** skips saved configuration and
+uses defaults if you need to undo a saved menu setup.
+
+When you change the video mode, keeping it takes a **hold** of Accept (about 2 seconds, until the bar
+fills). A tap does nothing, and Back or 10 seconds without an answer restores the previous mode, so a
+mode your TV can't show can't be kept by pressing buttons blind. The prompt counts those seconds down;
+holding Accept hides the count but doesn't stop it, so a hold you started always finishes, while letting
+go early after the time is up goes straight back.
 
 ### The internal HDD shows code 402, or "Formatted: NO" in another tool
 
@@ -794,6 +854,15 @@ data; this will not change. It mostly affects large desktop external drives whos
 4K sectors. The same drive in a generic enclosure usually presents 512-byte sectors, but it must be
 **reformatted** after the move. A drive that is 4K natively (4Kn) stays 4K in any enclosure. Ordinary
 512e drives (4K physical, 512 logical) are not affected.
+
+### A USB / MX4SIO / exFAT page lists no PS2 games
+
+If RiptOPL says *Could not open the CD or DVD folder in mass0: (error 5)*, neither folder would open at
+the path it names (the device plus your BDM Prefix Path, if set). Error 5 is an I/O error (check the
+device on a PC), 2 means the folder is missing and couldn't be created, 13 is access denied. An empty
+folder never shows this: RiptOPL creates `CD` and `DVD` itself and simply lists nothing. It scans once
+and does not retry in the background; press **Select** on that page to scan again. Details:
+[Troubleshooting](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Troubleshooting#ps2-folders-unreadable).
 
 ### The menu works, but launching a game loses the picture
 
@@ -867,12 +936,18 @@ With special and sincere thanks to:
   in-game DEV9 dependency, making cold telemetry launches bring networking up safely, and putting
   the RA controls back where they are actually read and saved. The fixes were narrow, well-tested,
   and explicitly kept from contaminating normal build behavior.
+- **[darkladark](https://github.com/dnunezx)** — creator of **[LUNA](https://github.com/dnunezx/LUNA)**
+  (*Lightweight Unified Neutrino Access*), his own visual loader built on NHDDL and Neutrino, with a
+  PS2-inspired glass interface and four switchable library views. LUNA is **our #1 recommended
+  alternative to RiptOPL** for lightweight, customized Neutrino gameplay. He also contributes to
+  RiptOPL directly: his [#733](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/733) brings
+  LUNA's Collection cover-art screen to RiptOPL's renderer. Thank you for sharing your work with us.
 - **saildot4k** — for **BDMA-ATA** (exFAT internal-HDD block-device support), and the fixes,
   feedback, and oversight that shaped this fork's block-device work. A big piece of getting it right.
 - **[techwritescode](https://git.techwritescode.dev/techwritescode/PSUManager)** — for
   **PSUManager**, whose CC0 core documents the PS2 save container format and independently
   validates the `APP_RIPTOPL.psu` and `APP_RIPTOPL-RA.psu` release saves. Its unmodified
-  core and license are preserved in [third_party/PSUManager](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/97af27d9f35d01c507a098093a2495d828a76d2a/third_party/PSUManager/README.md).
+  core and license are preserved in [third_party/PSUManager](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/be15098835faa5c8fe58bad5fcdd9e6f9f8194c8/third_party/PSUManager/README.md).
 - **eliminator1403** — for dedicated **testing, bug reports, and real-hardware feedback** that
   has repeatedly caught issues and shaped fixes across this fork. Invaluable QA.
 - **Berion** — for the artwork and theme design that has shaped how OPL *looks* for years.
@@ -887,7 +962,7 @@ With special and sincere thanks to:
 ### The wider Open PS2 Loader team
 
 RiptOPL inherits the work of everyone who built Open PS2 Loader over the years. They are
-credited in full in [CREDITS](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/97af27d9f35d01c507a098093a2495d828a76d2a/CREDITS), and named here so this fork never obscures whose
+credited in full in [CREDITS](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/be15098835faa5c8fe58bad5fcdd9e6f9f8194c8/CREDITS), and named here so this fork never obscures whose
 work it is built on:
 
 - **Core developers** — Ifcaro, volca, jimmikaelkael, polo35, izdubar, hominem.te.esse and
@@ -932,4 +1007,4 @@ because that upstream work is open for everyone to learn from.
 
 ---
 
-Source: [README.md @ 97af27d9f35d](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/97af27d9f35d01c507a098093a2495d828a76d2a/README.md).
+Source: [README.md @ be15098835fa](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/be15098835faa5c8fe58bad5fcdd9e6f9f8194c8/README.md).

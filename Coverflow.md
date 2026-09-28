@@ -4,7 +4,7 @@ RiptOPL's default theme — a centered cover-art carousel with an alpha-faded
 reflection, animated scrolling between titles, and aspect-correct cover frames in both 4:3
 and widescreen. It is a **built-in theme**: no files to copy, active out of the box.
 
-**ℹ Built-in, not a THM folder theme**
+**Built-in, not a THM folder theme**
 
 `<Coverflow>` is compiled into RiptOPL and appears in the theme list alongside
 any custom `THM/` themes you add. You can switch to a different theme in
@@ -85,7 +85,7 @@ If no matching cover is found the carousel shows the built-in `cover` placeholde
 instead. Art is loaded into a shared texture cache. The cache is pre-sized internally (the
 built-in carousel uses a fixed slot count) and is not user-configurable.
 
-**ℹ Art is shared across OPL builds**
+**Art is shared across OPL builds**
 
 Because all OPL-family builds use the same `ART/` folder layout, artwork you already
 have for stock OPL, uOPL, or wOPL works with RiptOPL's Coverflow carousel without any changes.
@@ -135,5 +135,5 @@ not appear in the Coverflow Settings menu.
 
 ---
 
-Source: [coverflow.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/coverflow.html).
+Source: [coverflow.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/coverflow.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/coverflow.html).

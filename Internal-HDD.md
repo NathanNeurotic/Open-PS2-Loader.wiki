@@ -7,7 +7,7 @@ RiptOPL supports two completely different ways to use the PS2's internal ATA/IDE
 *drive* at mount time rather than in the dialog: APA is kept off an MBR/GPT/exFAT disk, and BDM only
 publishes a `massN:` slot where a FAT/exFAT partition exists. Only 48-bit LBA drives are supported; check the drive and adapter specifications before use.
 
-**ℹ Which format should I use?**
+**Which format should I use?**
 
 **APA/PFS** is the classic choice: maximum compatibility with every existing tool (HDL-Dump, uLaunchELF, ps2-packer,
 etc.) and the format your existing HDLoader library already lives on. **exFAT** is the modern choice: copy ISOs
@@ -170,7 +170,7 @@ Format the drive exFAT from your PC before use. Key rules:
 - Filesystem: **exFAT**
 - Allocation unit size: **Default** — do not choose a custom cluster size
 
-**ℹ Why "Default" allocation unit size?**
+**Why "Default" allocation unit size?**
 
 Windows and macOS format exFAT with a cluster size based on the drive capacity when you leave it at Default. Choosing
 a custom cluster size (e.g. 32 KB or 128 KB) can produce a layout that the PS2's BDMAssault driver does not
@@ -255,7 +255,7 @@ POPSTARTER's stock driver only reads FAT32, so booting a PS1 game from the exFAT
 a VCD it auto-equips that title's matching exFAT driver pair — copying the correct BDMAssault modules onto
 `mc?:/POPSTARTER/` for you — right before boot. You do not need to touch anything.
 
-**ℹ Manual equip (only after turning auto-equip Off)**
+**Manual equip (only after turning auto-equip Off)**
 
 The manual **BDMA Source** / **BDMA Mode** pickers are hidden while **VCD BDMA Apply on Launch** is On.
 If you turn that toggle **Off** to manage the equip yourself, they appear on the same
@@ -289,7 +289,7 @@ you may know from older OPL builds:
   the APA driver, so its APA side does not list.
 - **FAT/exFAT never writes the first 128 MB of an APA disk**, including on APA \+ exFAT hybrids.
 
-**⚠ Code 402, or "Formatted: NO" — do not format the disk**
+**Code 402, or "Formatted: NO" — do not format the disk**
 
 Code **402** means the HDD answered, but its APA partition table can't be read. The same damage shows
 as **"Connected: YES / Formatted: NO"** in wLaunchELF. Every partition header and every game is almost
@@ -367,5 +367,5 @@ hardware power-cut test yet.
 
 ---
 
-Source: [hdd.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/hdd.html).
+Source: [hdd.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/hdd.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/hdd.html).

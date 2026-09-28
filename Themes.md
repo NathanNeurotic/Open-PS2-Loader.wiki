@@ -118,7 +118,7 @@ kind *is* the page's kind, so nothing is redirected at all. The same rule picks 
 the matching `*Info*` family. In a Coverflow carousel the cover **width** stays uniform (so spacing
 stays even) and only the height follows each row's own element aspect.
 
-**ℹ Two cover caches on a mixed list**
+**Two cover caches on a mixed list**
 
 The games, apps and Favorites
 families share one cover-art cache (deduplicated by `pattern`), while the **PS1/VCD view keeps its
@@ -126,7 +126,7 @@ own** — separate PS2 and PS1 views reuse the device's game *list* indices, so 
 covers on every toggle. A mixed list therefore draws from **two** caches at once, PS1 rows from the VCD one and
 everything else from the shared one, and both are warmed.
 
-**⚠ Contiguous-numbering rule**
+**Contiguous-numbering rule**
 
 Blocks are read **in order from 0
 and the engine stops at the first gap.** If you define `main0`, `main1`,
@@ -245,6 +245,17 @@ Set with `type=`. Elements marked **(item)** redraw whenever you move the select
 | `BdmIndex` | The block-device (BDM) mode indicator — shows which mass device slot is active. |
 | `Coverflow` **(item)** | **This fork:** a centred cover-art carousel (see §9). |
 
+Elements are drawn in the order the theme declares them, with one exception: every `ItemText`
+is moved to the end of its screen's list, so the selected item's startup filename is never painted over
+by art declared after it.
+
+Images keyed on the **`ICO`** suffix — an `ItemIcon`, a `GameImage` with
+`pattern=ICO`, or an `ItemsList` with `decorator=ICO` — are the theme's disc art.
+The user can hide them with **Disc Artwork** (*Settings → Interface → Artwork Settings*, on by
+default), and that removes the element's `default=` image as well, so plan a layout that still
+reads without them. Art keyed on any other suffix, such as `COV` covers and `BG`
+backgrounds, is unaffected; a `Background` with `pattern=ICO` is hidden too.
+
 ### Text-element extras
 
 | Property | Used by | Notes |
@@ -346,7 +357,7 @@ parse. What to expect there:
   `MenuIcon`/`HintText` block on *every* page (overlapping), and treats a
   second `ItemsList` as the apps list while still drawing it on the games screen. Per-device
   layouts are effectively RiptOPL-only.
-- **⚠ The one rule:** **always include one plain (unfiltered) `ItemsList`**. A theme
+- **The one rule:** **always include one plain (unfiltered) `ItemsList`**. A theme
   with none — e.g. a Coverflow-only theme, or one where every list carries `devices=` —
   *crashes regular OPL on the first scroll* (a latent upstream bug in its default-list repair;
   RiptOPL fixed it on our side). Ship the plain list and the theme is safe everywhere.
@@ -416,7 +427,7 @@ game's current value for that attribute; where the glyph comes from depends on t
   `<id>_COV.png`): `PS2_#System.png`, `CD_#Media.png`,
   `PS2DVD_#DiscType.png`. A `default=` gives the fallback badge.
 
-**⚠ Disk-theme filename order**
+**Disk-theme filename order**
 
 The file is
 `<value>_<attribute>`, *not* `<attribute>_<value>` —
@@ -489,7 +500,7 @@ unlocks the live **Coverflow Settings** menu.
 | `reflection` | `1` to draw the mirrored reflection below each cover. Tune with `reflection_offset`. |
 | `x`, `y`, `width`, `height` | Carousel position and per-cover size. `width`/`height` should match your case art's pixel size so the overlay corners line up; they also set the box **aspect**. |
 
-**⚠ Don't double-correct widescreen**
+**Don't double-correct widescreen**
 
 The carousel applies the
 widescreen / pixel-aspect correction itself at draw time, exactly like the stock cover path. Author your covers'
@@ -855,27 +866,27 @@ info15:
 
 ## See also
 
-- [🎴 Coverflow The default theme \& its live settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow)
+- [Coverflow The default theme \& its live settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow)
 
 
 
-- [💿 PS1 / PS1 view Where the vcdMain family is used](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games)
+- [PS1 / PS1 view Where the vcdMain family is used](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games)
 
 
 
-- [⭐ Favorites The favsMain/favsInfo family](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Favorites)
+- [Favorites The favsMain/favsInfo family](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Favorites)
 
 
 
-- [🔧 Settings Reference Selecting \& applying a theme](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Settings)
+- [Settings Reference Selecting \& applying a theme](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Settings)
 
 
 
-- [📚 POPStarter docs ↗ PS1 internals: config table, IGR, cheats, multi-disc](https://nathanneurotic.github.io/POPSLoader/)
+- [POPStarter docs ↗ PS1 internals: config table, IGR, cheats, multi-disc](https://nathanneurotic.github.io/POPSLoader/)
 
 **Detailed reference:** [Theme engine: full authoring reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Theme-Engine-Reference).
 
 ---
 
-Source: [themes.html @ f3aff94f9fcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3aff94f9fcb9ecfde983328b5a0b216cb55d26a/themes.html).
+Source: [themes.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/themes.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/themes.html).
