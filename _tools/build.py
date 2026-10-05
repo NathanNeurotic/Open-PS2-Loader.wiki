@@ -163,6 +163,15 @@ class Converter(MarkdownConverter):
             return "\n\n**" + text.strip() + "**\n\n"
         return "\n\n" + text.strip() + "\n\n"
 
+    # Definition lists (the credits page): GitHub's wiki Markdown has no ": definition" syntax, so
+    # markdownify's default leaves a stray colon in the visible text. A bold term line and a plain
+    # paragraph read the same and keep the text identical to the page.
+    def convert_dt(self, el, text, parent_tags):
+        return "\n\n**" + text.strip() + "**\n\n"
+
+    def convert_dd(self, el, text, parent_tags):
+        return "\n\n" + text.strip() + "\n\n"
+
 
 def convert_site(path, sha):
     soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
