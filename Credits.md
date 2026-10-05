@@ -56,7 +56,7 @@ contributed code, ideas, or directly-ported features:
 Beyond the repositories above, these individuals deserve particular recognition for contributions
 that directly shaped this fork.
 
-### KrahJohlito — uOPL / wOPL
+**KrahJohlito — uOPL / wOPL**
 
 The legend, and the single biggest influence on this fork. Creator of **uOPL (Unofficial Open PS2
 Loader)** and its continuation **wOPL**, where the modern OPL experience was invented. The Neutrino
@@ -65,18 +65,18 @@ RiptOPL — were designed and pioneered by him, and everything this fork does wi
 reimplementation of his work. We learned more reading his code than anywhere else. RiptOPL is,
 above all, a tribute to it.
 
-### Wolf3s — the wider OPL scene
+**Wolf3s — the wider OPL scene**
 
 For contributions across the wOPL effort and the wider OPL scene, and for past work on an independent
 **uOPL** fork that kept unique features and unmerged work alive.
 
-### bbsan2k — MMCE Protocol
+**bbsan2k — MMCE Protocol**
 
 Author of the **MMCE (Memory Card Mass Storage)** protocol that makes SD-card game loading
 through the PS2's memory-card slot possible. OPL's entire MMCE device path — and everything
 this fork builds on top of it — traces directly back to that work.
 
-### rickgaiser — Neutrino (second PS2 core)
+**rickgaiser — Neutrino (second PS2 core)**
 
 Author of **[Neutrino](https://github.com/rickgaiser/neutrino)**, a
 *"Small, Fast and Modular PS2 Device Emulator"* — and RiptOPL's **second PS2 loader core**
@@ -99,7 +99,7 @@ same core, and are worth a look if you want a different shape of launcher over i
 [us](https://github.com/NathanNeurotic/Open-PS2-Loader/issues) — building the arguments
 and handing off are ours — and genuine Neutrino bugs upstream.
 
-### Gageformer — Ember (second PS1 core)
+**Gageformer — Ember (second PS1 core)**
 
 Author of **[Ember](https://github.com/Gageformer/Ember/releases)**, an independent PlayStation 1 emulator written from
 scratch for the PlayStation 2 — original recompiler, memory model, geometry pipeline and graphics
@@ -116,7 +116,7 @@ launching is ours.
 Ember's own licence credits **[DuckStation](https://github.com/stenzek/duckstation)**
 as a correctness reference for a small number of routines. Ember is not a fork or port of it.
 
-### hacan359 (yoba) — RetroAchievements
+**hacan359 (yoba) — RetroAchievements**
 
 Author of **RetroAchievements support for real PlayStation 2 hardware**, and of the PC client
 it talks to, **[xeRAbora](https://github.com/hacan359/xerabora)** (MIT). The console works out *which* game an image is and streams the
@@ -129,7 +129,7 @@ as its own `RIPTOPL-RetroAchievements-*.zip` build with a shortcut to xeRAbora i
 *RiptOPL* problems to [us](https://github.com/NathanNeurotic/Open-PS2-Loader/issues)
 first, not to him — the loader side is ours.
 
-### [oMrRexD](https://github.com/oMrRexD) — RetroAchievements stabilization
+**[oMrRexD](https://github.com/oMrRexD) — RetroAchievements stabilization**
 
 Contributor of the **real-hardware investigation and stabilization pass** that made RiptOPL's
 RetroAchievements build reliably boot and communicate on the tested USB/MMCE paths. His PRs
@@ -143,7 +143,7 @@ by testing on a real PlayStation 2\. That contribution is part of the reason the
 
 <a name="darkladark"></a>
 
-### [darkladark](https://github.com/dnunezx) — LUNA
+**[darkladark](https://github.com/dnunezx) — LUNA**
 
 Creator of **[LUNA](https://github.com/dnunezx/LUNA)** (*Lightweight Unified Neutrino
 Access*), his own visual loader built on NHDDL and Neutrino, with a PS2-inspired glass interface
@@ -154,52 +154,52 @@ He also contributes to RiptOPL directly: his
 [#733](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/733) brings LUNA's Collection
 cover-art screen to RiptOPL's renderer. Thank you for sharing your work with us.
 
-### saildot4k — BDMA-ATA / exFAT HDD
+**saildot4k — BDMA-ATA / exFAT HDD**
 
 Contributor of **BDMA-ATA** (exFAT internal-HDD block-device support via BDMAssault),
 plus the fixes, feedback, and ongoing oversight that shaped this fork's block-device work.
 Getting exFAT HDD right — for both PS2 and PS1 titles — would not have happened without that
 collaboration.
 
-### Aerosol — UDPFS and VMC testing
+**Aerosol — UDPFS and VMC testing**
 
 Tested UDPFS across Linux, Windows and direct connections, identified the explicit-bind
 workaround, and confirmed that CRLF config output could leave a carriage return in a VMC
 filename. Converting the config to LF restored VMC loading.
 
-### Testers — Testing \& Feedback
+**Testers — Testing \& Feedback**
 
 For dedicated **testing, bug reports, and real-hardware feedback** that has repeatedly
 caught issues and shaped fixes across this fork. Hands-on QA on real PS2 hardware is what turns
 a build that compiles into a build that actually works. Credited in the OPL CREDITS file:
 **eliminator1403**, **lucaslmgv**, **AndrewBento**, **AcidReach**, **bodvenomz**,
-**nuno6573**, **Blade1984**, and **zackcage6**.
+**nuno6573**, **Blade1984**, **zackcage6**, and **Aislinn🏳️‍⚧️**.
 
-### AdityaKumar7209 — Modulo-R1 (folder browsing idea)
+**AdityaKumar7209 — Modulo-R1 (folder browsing idea)**
 
 Whose [**Modulo-R1**](https://github.com/AdityaKumar7209/Modulo-R1-Beta-Preview---PS2)
 project inspired this fork's **folder browsing** in the game list.
 
-### Irfanlesnar — PS2-Launcher
+**Irfanlesnar — PS2-Launcher**
 
 Creator of [**PS2-Launcher**](https://github.com/Irfanlesnar/PS2-Launcher),
 whose UI and feature ideas contributed to the wider OPL fork ecosystem and inspired parts of
 RiptOPL's presentation.
 
-### pcm720 — udpfsd / nhddl
+**pcm720 — udpfsd / nhddl**
 
 For [**udpfsd**](https://github.com/pcm720/udpfsd) and
 [**nhddl**](https://github.com/pcm720/nhddl), key foundations for modern PS2
 network streaming and Neutrino HDD-launch conventions.
 
-### Berion — Artwork \& Theme Design
+**Berion — Artwork \& Theme Design**
 
 Responsible for the UI design and artwork that has defined how OPL looks for years. The
 visual language this fork builds on — icon style, layout sensibility, theme conventions —
 owes a great deal to that craft. Berion is credited as UI designer in the original OPL
 CREDITS file.
 
-### Ifcaro \& jimmikaelkael — OPL Origins
+**Ifcaro \& jimmikaelkael — OPL Origins**
 
 The **original Open PS2 Loader authors** (copyright 2009). Without their decision to write
 OPL in the open — and license it under the Academic Free License — none of the downstream
@@ -209,7 +209,7 @@ work described on this page would have been possible. Everything starts here.
 
 ## The Name
 
-### Akilluminati47 — the name RiptOPL
+**Akilluminati47 — the name RiptOPL**
 
 **RiptOPL is named by [Akilluminati47](https://github.com/akilluminati47).** He came up
 with it before the project existed, and it stuck. Every release, every build and every thread
@@ -313,7 +313,7 @@ core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games#ember).
 
 Open PS2 Loader, and this fork, are licensed under the
 **Academic Free License version 3.0**. Review the
-[LICENSE](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/be15098835faa5c8fe58bad5fcdd9e6f9f8194c8/LICENSE)
+[LICENSE](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/7f0c672a8d8d489eff57250cfb4c1519fc21a1b5/LICENSE)
 file in the repository for the full terms.
 
 **Why a fork at all, rather than contributing upstream?**
@@ -329,5 +329,5 @@ is where the community's energy should go for long-term development.
 
 ---
 
-Source: [credits.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/credits.html).
+Source: [credits.html @ a76001535458](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a7600153545897062c645e4d559e8d1f4dbe8ea5/credits.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/credits.html).

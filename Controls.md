@@ -103,17 +103,16 @@ one control state, not two different bindings.
 
 ### Settings screens
 
-**Settings pins Cross and Circle**
+**Settings follow the Select Button setting**
 
-In the settings screens **Cross is always OK and Circle is always Cancel**, whichever way the global Select
-button setting is configured. This is deliberate — it keeps the settings UI stable no matter how the browser
-is set up.
+The settings screens, their save prompt, and the reboot-IOP prompt use the configured **Select Button**
+for confirm and back. Changing the browser's Select Button setting changes these screens too.
 
 | Button | Action |
 | --- | --- |
 | **L1 / R1** | Move to the previous / next settings screen |
-| **Cross** | OK |
-| **Circle** | Cancel |
+| **Configured confirm button** | OK |
+| **Configured cancel/back button** | Back to the Settings index, keeping changes in RAM |
 
 See the [Settings Reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Settings) for what each screen contains.
 
@@ -239,5 +238,5 @@ This is menu rumble only, and is independent of in-game vibration, which is the 
 
 ---
 
-Source: [controls.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/controls.html).
+Source: [controls.html @ a76001535458](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a7600153545897062c645e4d559e8d1f4dbe8ea5/controls.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/controls.html).

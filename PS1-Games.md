@@ -164,16 +164,17 @@ has to be on writable media.
 
 ### Ember settings
 
-Ember reads an optional `settings.txt`. RiptOPL can write it for you from four rows on
-**Settings → PS Emulation Settings**, and a fifth per game:
+Ember reads an optional `settings.txt`. RiptOPL can write it for you from five rows on
+**Settings → PS Emulation Settings**, and four more per game:
 
 | Row | Values | Written to |
 | --- | --- | --- |
 | **Ember Display Mode** | Default / 240p / 480i / 480p | `<device>:/EMBER/settings.txt` (`display`). **480p** needs component or HDMI — composite shows no picture — so choosing it asks first. |
+| **Ember Timing** | Default / Auto / NTSC / PAL | `EMBER/settings.txt` (`timing`). *Auto* follows the disc region; NTSC forces 60 Hz and PAL 50 Hz. |
 | **Ember Dithering** | Default / On / Off | `EMBER/settings.txt` (`dither`) |
 | **Ember Shading** | Default / 15-bit / 24-bit (experimental) | `EMBER/settings.txt` (`shading`). 24-bit can cause issues. |
 | **Ember Controller** | Default / Auto / Analog / D2A | `EMBER/settings.txt` (`controller`) |
-| **Triangle → Ember Game Settings** (per game) | Default / Auto / Analog / D2A | `EMBER/games/<Folder Name>/settings.txt` (`controller`), overriding the global row for that game. Saved in the game's `CFG/<Folder Name>.cfg`; on a Favourites entry it edits the same setting as on the device page. |
+| **Triangle → Ember Game Settings** (per game) | Ember Timing, Dithering, Shading and Controller, each with the same values as the global row | `EMBER/games/<Folder Name>/settings.txt` (`timing`, `dither`, `shading`, `controller`), overriding the global rows for that game. Written as soon as you press OK, before any launch, and applied again at launch. An untouched *Default* keeps a value already in the file; changing a row back to *Default* removes that override. Display Mode stays global. Saved in the game's `CFG/<Folder Name>.cfg`; on a Favourites entry it edits the same setting as on the device page. |
 
 **RiptOPL only touches a setting you have changed in RiptOPL.** A row left on **Default**
 leaves that key alone in every file, so a `settings.txt` written by hand keeps working
@@ -348,7 +349,7 @@ For the full HDD setup guide, including the APA/exFAT layout and how to enable B
 - The per-game Loader Core, GSM, Cheats, PADEMU, and OSD options do not apply to PS1 games;
   POPSTARTER ignores them and the UI reflects this. **Triangle** on a PS1 title offers
   **Global PS Emulation Settings** instead, which opens the global PS emulation settings page, plus
-  **Rename**. An Ember title also offers **Ember Game Settings** (its Ember Controller; see
+  **Rename**. An Ember title also offers **Ember Game Settings** (its Ember Timing, Dithering, Shading and Controller; see
   [Ember](#ember)).
 - SMB PS1 requires POPSTARTER's own network modules on the memory card in addition to the
   network config files.
@@ -383,5 +384,5 @@ re-documented here:
 
 ---
 
-Source: [ps1-vcd.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/ps1-vcd.html).
+Source: [ps1-vcd.html @ a76001535458](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a7600153545897062c645e4d559e8d1f4dbe8ea5/ps1-vcd.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/ps1-vcd.html).

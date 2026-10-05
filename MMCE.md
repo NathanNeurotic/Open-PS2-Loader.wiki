@@ -20,7 +20,7 @@ namespace alongside USB. If your adapter does not expose the MMCE protocol, see 
 
 Format the SD card as **FAT32** or **exFAT** with an MBR partition table. Create the standard OPL folder
 tree at the card root: `DVD/`, `CD/`, `ART/`, `CFG/`, `VMC/`,
-`THM/`, `CHT/`, `APPS/`. Copy PS2 game ISOs into `DVD/` (DVD-format
+`THM/`, `CHT/`, `APPS/`, and `EMBER/` (Ember PS1 games). Copy PS2 game ISOs into `DVD/` (DVD-format
 titles) or `CD/` (CD-format titles). Defragment game files — ideally copy to PC, reformat, copy back.
 Up to 64 fragments per file are tolerated since OPL v1.2.0 beta rev1893, but contiguous files are strongly
 preferred for reliability.
@@ -60,6 +60,7 @@ automatically on first launch.
 | `CHT/` | Cheat files |
 | `APPS/` | Homebrew ELFs |
 | `LNG/` | Language packs |
+| `EMBER/` | Ember PS1 emulator, BIOS, settings, and game folders |
 
 The device prefix is `mmce0:/` (slot 0\) or `mmce1:/` (slot 1). In
 `conf_apps.cfg`, reference ELFs on the MMCE card as `mmce:APPS/MYAPP.ELF`.
@@ -252,5 +253,5 @@ save.
 
 ---
 
-Source: [mmce.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/mmce.html).
+Source: [mmce.html @ a76001535458](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a7600153545897062c645e4d559e8d1f4dbe8ea5/mmce.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/mmce.html).

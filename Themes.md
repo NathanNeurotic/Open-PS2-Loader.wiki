@@ -19,7 +19,7 @@ theme doesn't supply falls back to OPL's embedded default assets.
 ## 1 · File \& folder structure
 
 Themes live in the `THM` support folder. Each theme is its *own* sub-folder whose name
-**must start with `thm_`**; the loader strips that prefix to form the name you see in the theme
+**must start with `thm_`** (in any letter case: `THM_` and `Thm_` work too, and on a case-sensitive UDPFS server a `thm` or `Thm` support folder is found as well); the loader strips that prefix to form the name you see in the theme
 picker. Inside the folder, all the artwork/fonts sit alongside a single `conf_theme.cfg`.
 
 ```
@@ -189,8 +189,10 @@ all, since font loading is skipped for buffer-loaded built-in themes).
 
 The plasma background is a gradient
 between two colours: `plasma_blend_color` is the **low** end and `bg_color` the
-**high** end. Setting only `bg_color` keeps the classic look, because
-`plasma_blend_color` defaults to black. Set both to tint the whole gradient.
+**high** end. A key the theme leaves out follows **Settings → Colors**, whose RiptOPL defaults are
+`#0C3AA8` (high) over `#00020A` (low), a near-black blue. Set
+`plasma_blend_color=#000000` for the classic black low end, or set both to tint the whole
+gradient.
 
 <a name="common-properties"></a>
 
@@ -265,6 +267,24 @@ backgrounds, is unaffected; a `Background` with `pattern=ICO` is hidden too.
 | `display` | text | `0` \= always show label \+ value; `1` \= only when the value exists; `2` \= value only (no label). |
 | `wrap` | text | `1` \= word-wrap within `width`/`height`. |
 | `title` | `AttributeText` | Override the auto-localised label for the attribute. |
+
+<a name="text-room"></a>
+
+### Long text never draws over other elements — *this fork*
+
+When a theme loads, each single-line text element (`StaticText`, `AttributeText`,
+`ItemText`, the game count) and each `ItemsList` works out how far its text can run
+on its row before it reaches another element of the same screen, or the screen edge. Longer text scrolls
+inside that space, one character at a time, pausing at each end. In a list only the highlighted row
+scrolls; the other rows end in "…".
+
+- An element the text **starts inside** (a banner or panel you draw the text on) does not count; only
+  what the text would run **into** does.
+- A `width` you set still limits the text. It now scrolls there instead of being cut off.
+- Centred text gets the same room on both sides. `wrap=1` text keeps wrapping as before.
+- An image with no `width`/`height` is sized from its `default` image; a
+  cover (`GameImage`) with neither is treated as 140×200.
+- If the space works out smaller than about three characters, the element is drawn exactly as before.
 
 ### List extras
 
@@ -888,5 +908,5 @@ info15:
 
 ---
 
-Source: [themes.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/themes.html).
+Source: [themes.html @ a76001535458](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a7600153545897062c645e4d559e8d1f4dbe8ea5/themes.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/themes.html).

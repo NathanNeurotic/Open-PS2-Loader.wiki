@@ -22,7 +22,7 @@ ZSO conversion is done on your PC before copying files to the PS2's storage devi
 
 - **Python 3** — any recent 3.x release.
 - **lz4 Python library** — install once with `pip install lz4`.
-- **ziso.py** — included in the `pc/` folder of the OPL source repository.
+- **ziso.py** — included in the `pc/` folder of the Open-PS2-Loader source repository.
 
 <a name="compress"></a>
 
@@ -145,5 +145,5 @@ entry.
 
 ---
 
-Source: [zso.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/zso.html).
+Source: [zso.html @ a76001535458](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a7600153545897062c645e4d559e8d1f4dbe8ea5/zso.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/zso.html).

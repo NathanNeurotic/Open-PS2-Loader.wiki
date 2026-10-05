@@ -97,6 +97,7 @@ THM/        Theme assets
 LNG/        Language files
 CHT/        PS2RD cheat files (.cht)
 APPS/       Homebrew ELF files
+EMBER/      Ember PS1 emulator, BIOS, settings, and game folders
 ```
 
 **i PS1 games on USB / MX4SIO / iLink**
@@ -251,5 +252,5 @@ is SBP-2 compliant.
 
 ---
 
-Source: [usb.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/usb.html).
+Source: [usb.html @ a76001535458](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a7600153545897062c645e4d559e8d1f4dbe8ea5/usb.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/usb.html).

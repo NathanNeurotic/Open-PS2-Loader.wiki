@@ -56,6 +56,7 @@ boot=RIPTOPL.ELF
 | `boot` | Yes | The ELF filename to launch, relative to the app's own folder. |
 | `argv1` | No | A single argument passed to the ELF on launch, as its first argument. Useful for homebrew that takes a path or a mode on its command line. |
 | `REBOOTIOP` | No | Answers the **REBOOT IOP?** launch prompt for this app once and for all: `YES` or `NO`. Has no effect when `conf_apps.cfg` also lists the ELF. See [Launching an app](#reboot-iop). |
+| `REBOOT_IOP` | No | Alias for `REBOOTIOP`. Values `1`/`0`, `YES`/`NO`, `TRUE`/`FALSE`, and `ON`/`OFF` are accepted. |
 
 **`argv1` and the per-app settings screen**
 
@@ -172,5 +173,5 @@ positions the other entries rely on. Remove the extra line yourself if you do no
 
 ---
 
-Source: [apps.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/apps.html).
+Source: [apps.html @ a76001535458](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a7600153545897062c645e4d559e8d1f4dbe8ea5/apps.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/apps.html).

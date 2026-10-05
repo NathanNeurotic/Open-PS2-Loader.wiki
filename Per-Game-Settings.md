@@ -135,9 +135,7 @@ audio plays correctly. The screen shows the default ticked. Untick it and save t
 
 When the Loader Core is Neutrino, OPL converts the compatibility bitmask to Neutrino's
 `-gc=<value>` format, forwarding modes 1, 2, 3, 5, and 7 (mode 4 and mode 6 have
-no Neutrino equivalent and are silently skipped). The **Download Defaults** button — which downloads
-OPL-bitmask compatibility data from the network — is greyed under the Neutrino core because
-that data does not map to `-gc`.
+no Neutrino equivalent and are silently skipped).
 
 <a name="dma-mode"></a>
 
@@ -256,7 +254,6 @@ will be silently ignored at launch.
 | Mode 4 — Skip Videos | **Active** | Greyed (no Neutrino equivalent) |
 | Mode 6 — Disable IGR | **Active** | Greyed (no Neutrino equivalent) |
 | Mode 7 — Fix IOP buffer overrun | Greyed (no OPL effect) | **Active** |
-| Download Defaults button | **Active** | Greyed (OPL bitmask data, not -gc) |
 | Cheats panel | **Active** | Shows "not used with Neutrino core" |
 | GSM panel | **Active** | Shows "not used with Neutrino core" |
 | PADEMU / Pad Macro panels | **Active** | Shows "not used with Neutrino core" |
@@ -273,7 +270,8 @@ entry: the choice is inert and no `$CoreLoader` key is written. For POPSTARTER-s
 settings (IGR hotkeys, multi-disc, cheats), see the
 [POPStarter docs](https://nathanneurotic.github.io/POPSLoader/); for Ember, see
 [Ember — the second PS1 core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games#ember). An Ember row's Triangle menu has its own
-**Ember Game Settings** entry for that game's Ember Controller.
+**Ember Game Settings** entry for that game's Ember Timing, Dithering, Shading and Controller,
+written to the game's `settings.txt` as soon as you press OK.
 
 <a name="save-test-remove"></a>
 
@@ -347,5 +345,5 @@ on the same drive.
 
 ---
 
-Source: [per-game-settings.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/per-game-settings.html).
+Source: [per-game-settings.html @ a76001535458](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a7600153545897062c645e4d559e8d1f4dbe8ea5/per-game-settings.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/per-game-settings.html).

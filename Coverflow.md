@@ -135,5 +135,5 @@ not appear in the Coverflow Settings menu.
 
 ---
 
-Source: [coverflow.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/coverflow.html).
+Source: [coverflow.html @ a76001535458](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a7600153545897062c645e4d559e8d1f4dbe8ea5/coverflow.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/coverflow.html).

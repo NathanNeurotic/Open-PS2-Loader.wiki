@@ -181,7 +181,7 @@ settings:
 > post-2692 change corrects the mismatch; only a new hardware pass can establish whether it was the
 > complete cause, so this remains **pending retest** rather than being documented as proven.
 
-On top of those, you can pass **extra Neutrino flags** (e.g. media-type or video tweaks)
+On top of those, you can pass **extra Neutrino flags**
 in two places. Both are **appended after** the auto-built arguments; **global first, then
 per-game**, so a game can extend the global set.
 
@@ -199,7 +199,18 @@ Both rows are **buttons** that open the same structured sub-screen rather than o
 field: **Quick Boot** (`-qb`), **Debug Colors** (`-dbc`), **PS2 Logo** (`-logo`), **Working Dir**
 (`-cwd`), **Config** (`-cfg`), **Boot ELF** (`-elf`), `-ata0`, `-ata0id`, `-ata1`, plus a
 free-text **Extra** field for everything else. OPL reassembles the fields in the order Neutrino
-accepts, with the Extra / `--b` tail last.
+accepts, with the Extra / `--b` tail last. Select any text field to edit its full value with the
+on-screen keyboard; the row displays a short preview. The complete assembled argument string must
+fit its 255-character saved limit, and the editor refuses to save an overlong result instead of
+silently truncating it. At launch, OPL composes the full global, per-game, and automatic arguments
+and checks the 14-entry / 256-byte ExecPS2 budget before leaving the menu. If either limit is
+exceeded, a manual launch shows a warning and stays in the menu so no requested argument is
+silently lost. HDD autolaunch falls back to the native core, as it does for other Neutrino
+preflight failures.
+
+A flag that has its own row is **moved into that row** when you save: type `-logo` into Extra and,
+after saving, Extra no longer shows it but the **PS2 Logo** row is on. It is still sent, exactly
+once. To check what a launch really passes, use **Show Launch Arguments** (below).
 
 Quick Boot means **enter Neutrino's load environment directly**; it is not merely a boot-screen
 toggle. RiptOPL supplies it automatically for USB, iLink, and UDPFS handoffs, so enabling the field
@@ -208,26 +219,61 @@ yourself on those devices changes nothing and does not add a duplicate.
 The stored format is unchanged — a space-separated string, e.g.:
 
 ```
--mt=dvd -gsm=1
+-cfg=custom -qb
 ```
 
-> **Editor length:** each on-screen field still edits at most 31 characters (the same limit as
-> Custom ELF / Game ID), but fields you don't touch keep their full stored value, so editing one
-> field no longer truncates the others. Edit `neutrino_args` / `$NeutrinoArgs` directly in the
-> config file only when a single field needs more than 31 characters — OPL reads and forwards the
-> full string at launch.
+The **Extra Args** field accepts Neutrino flags not given their own row, including `-bsdfs`,
+`-mc0`/`-mc1`, `-gc`, and `--b` for an ELF's own arguments. RiptOPL normally derives the game
+device (`-bsd`) and ISO (`-dvd`) and provides VMC, compatibility, and video controls elsewhere in
+the GUI. Overrides of those boot-critical values are expert settings: the chosen backend and image
+path still have to agree, and a missing VMC file can prevent boot.
 
-### Automatic `-elf=` (enabled by default; config key only)
+| Upstream option | On-console control (global and per-game where applicable) |
+|---|---|
+| `-bsd`, `-dvd` | Derived from the selected game source and image; an override can be entered in either Extra Args field. |
+| `-bsdfs` | Per-game **Neutrino Filesystem** picker, or either Extra Args field for a global/default or a custom value. |
+| `-gsm` | Global **Neutrino Video** and **Neutrino GSM Compatibility** defaults; per-game pickers override them. |
+| `-gc` | Per-game compatibility switches; either Extra Args field can also carry a manual value. |
+| `-mc0`, `-mc1` | Per-game VMC controls; either Extra Args field can carry a manual path. |
+| `-elf`, `-cwd`, `-cfg`, `-ata0`, `-ata0id`, `-ata1`, `-qb`, `-dbc`, `-logo` | Named controls in both Advanced Arguments screens. Automatic `-elf` also has a global toggle. |
+| `--b` and ELF arguments | Enter in Extra Args. If both scopes use `--b`, RiptOPL collects the Neutrino options first and passes one combined ELF-argument tail, global then per-game. |
 
-RiptOPL defaults `neutrino_elf_arg` to `1` (there is deliberately no settings-screen row for
-this), making every Neutrino launch also pass
+All of these controls are reachable from RiptOPL's GUI. The Extra Args field retains a way to
+enter new Neutrino options if upstream adds them before RiptOPL has a named control.
+
+### Automatic `-elf=` (enabled by default)
+
+**Game Launching → Auto Boot ELF (-elf)** controls `neutrino_elf_arg`. It defaults on, making
+Neutrino launches also pass
 `-elf=cdrom0:\<STARTUP>;1` -- the game's boot-file path -- so Neutrino's per-GameID
 `config/<GameID>.toml` compatibility lookup can resolve before its IOP reset. It is only
 emitted for retail-shaped startups (`AAAA_NNN.NN`) and never when your own args already carry
-an `-elf=`. Set `neutrino_elf_arg = 0` by hand to disable it if a launch misbehaves.
+an `-elf=`. Turn it off in the GUI if a launch misbehaves. For a single game, the per-game **Boot
+ELF** field can supply `auto` (Neutrino's own disc lookup) or a specific ELF path, which suppresses
+the generated boot path for that game.
+
+### See the exact launch arguments
+
+**Game Launching → Neutrino Defaults → Show Launch Arguments** (`neutrino_show_args`, off by
+default) shows, before every Neutrino launch, the complete argument list Neutrino will receive:
+the automatic arguments, the global and per-game ones, and the VMC paths, in order. An argument
+that contains a space (a spaced ISO or VMC path) is shown in quotes; it is still one argument.
+**Accept** launches; **Back** returns to the menu without launching. The list is the one the
+launch itself uses, not a reconstruction, so it settles questions such as whether a per-game
+`-logo` made it through. It appears only after the argument budget check passes, and never on an
+autolaunch (there is no menu to answer it).
+
+### Video-mode limits
+
+Neutrino's current `-gsm` modes are 240p/288p, 480p/576p, and 1080i x1–x3; the low-resolution
+modes follow the game's PAL/NTSC choice. **Off** keeps its native 480i/576i output. Neither
+Neutrino's documented CLI nor NHDDL's game-video GUI supplies a force-NTSC-480i option for a PAL
+game. NHDDL's `video: ntsc` setting changes **NHDDL's own menu**, not Neutrino's game output.
+The upstream loader parses `-gsm=:1` through `:3`, but its EE core does not enable GSM when no
+video mode is selected, so field compatibility alone is not an effective substitute.
 
 For the full list of flags Neutrino accepts, see the
-[Neutrino documentation](https://github.com/rickgaiser/neutrino).
+[Neutrino documentation](https://github.com/ps2max32/neutrino/blob/master/README.md).
 
 ## 4. Network boot — the Network Protocol selector
 
@@ -358,8 +404,7 @@ When a game's core is **Neutrino**:
   > 1080p mode used by the native OPL core.
   OPL compat **mode 4 (Skip Videos)** and **mode 6 (Disable IGR)** are greyed —
   they're OPL ee-core features with **no Neutrino equivalent** (Neutrino has no in-game reset, and
-  no PSS/BIK video-skip), so OPL never forwards them. **Download Defaults** is greyed too (it pulls
-  OPL-bitmask data that doesn't map to `-gc`). Modes 1/2/3/5 *do* map to `-gc`, and a Neutrino-only
+  no PSS/BIK video-skip), so OPL never forwards them. Modes 1/2/3/5 *do* map to `-gc`, and a Neutrino-only
   **mode 7** (greyed under the OPL core — the inverse of 4/6) maps to `-gc=7` (fix games that overrun
   an IOP buffer).
 - **Neutrino GSM Compatibility** (Compatibility screen, beside Neutrino Video) — **Off / Type 1
@@ -423,4 +468,4 @@ Rules that follow from Neutrino's design (verified against `rickgaiser/neutrino`
 
 ---
 
-Source: [docs/NEUTRINO.md @ be15098835fa](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/be15098835faa5c8fe58bad5fcdd9e6f9f8194c8/docs/NEUTRINO.md).
+Source: [docs/NEUTRINO.md @ 7f0c672a8d8d](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/7f0c672a8d8d489eff57250cfb4c1519fc21a1b5/docs/NEUTRINO.md).

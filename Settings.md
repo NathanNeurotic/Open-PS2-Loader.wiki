@@ -234,6 +234,14 @@ Shown only when **Protocol** is HTTP: **HTTP server** (IP), **HTTP port** (defau
 **HTTP base path** (default `/`) and **Test HTTP server**. They are separate from the SMB
 fields, so pointing HTTP elsewhere never changes SMB. See [HTTP](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/HTTP).
 
+<a name="network-retroachievements"></a>
+
+### RetroAchievements
+
+In the [RetroAchievements](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/RetroAchievements) build only, this page ends with
+**RetroAchievements telemetry** and **RetroAchievements badges**. They are shown whatever the
+Protocol is: telemetry uses the network driver the game launch loads, not the menu's.
+
 <a name="pops-network-settings"></a>
 
 ### POPSTARTER Network Settings
@@ -247,9 +255,7 @@ games over SMB need. They are not RiptOPL's settings.
   folder. Nothing is written until you press OK.
 - The fields are the PS2's IP address type, IP, mask and gateway, then the SMB server's address, port,
   share, user and password.
-- OK writes only what you actually changed. On a first setup, with neither file on the card, saving the SMB values writes `IPCONFIG.DAT` too, as DHCP unless a complete static IP is entered. In the [RetroAchievements](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/RetroAchievements)
-  build, the screen also holds the **RetroAchievements telemetry** and **RetroAchievements badges**
-  switches.
+- OK writes only what you actually changed. On a first setup, with neither file on the card, saving the SMB values writes `IPCONFIG.DAT` too, as DHCP unless a complete static IP is entered.
 
 **i Apply and reconnect immediately**
 
@@ -391,9 +397,10 @@ PS1 games: both cores (POPSTARTER and Ember), the PS1 list, and the BDMA driver 
 | POPSTARTER.ELF Path | text (full path) | Where `POPSTARTER.ELF` is. *\<not set\>* (the default) looks in the VCD's own `POPS` folder, then `mc0:`/`mc1:`; APA HDD VCDs use `__common/POPS`. A path you set is tried first, on any device, and falls back the same way when it is unavailable. The editor takes the whole path. Replaces the old *POPSTARTER.ELF Device* picker, whose device choice becomes the matching path when you upgrade. SMB PS1 VCDs also use an `SB.<name>.ELF` selector. |
 | RetroGEM Game ID | Off / On | Draws the game-ID barcode read by Pixel FX / RetroGEM / PS2Digital when a PS1 VCD launches. On by default. |
 | Ember Display Mode | Default / 240p / 480i / 480p | Output mode Ember uses, written to `settings.txt` in the launching device's `EMBER` folder. *480p* needs component or HDMI (composite shows no picture), so choosing it asks first. RiptOPL used to label 480i as "480p"; it has always written 480i. |
+| Ember Timing | Default / Auto / NTSC / PAL | Ember's timing standard, written to the same `settings.txt`. |
 | Ember Dithering | Default / On / Off | Ember's dithering, written to the same `settings.txt`. |
 | Ember Shading | Default / 15-bit / 24-bit (experimental) | Ember's colour depth, written to the same `settings.txt`. 24-bit is experimental and can cause issues in some games. |
-| Ember Controller | Default / Auto / Analog / D2A | Ember's controller mode, written to the same `settings.txt`. Usually best set per game with **Triangle → Ember Game Settings**, which overrides this row. For all four Ember rows, *Default* leaves a hand-written value alone, and changing a row back to *Default* removes it. See [Ember](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games#ember). |
+| Ember Controller | Default / Auto / Analog / D2A | Ember's controller mode, written to the same `settings.txt`. Usually best set per game with **Triangle → Ember Game Settings**, which overrides this row. For all five Ember rows, *Default* leaves a hand-written value alone, and changing a row back to *Default* removes it. See [Ember](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games#ember). |
 | VCD Games List Settings | \[sub-screen\] | See [below](#vcd-list-settings). |
 | POPSTARTER Network Settings | \[sub-screen\] | POPSTARTER's own network files, needed for PS1 over SMB. See [POPSTARTER Network Settings](#pops-network-settings). |
 | VCD BDMA Apply on Launch | Off / On | On by default. Launching a PS1 VCD then equips its matching exFAT driver on the memory card first, and *BDMA Source* and *BDMA Mode* are hidden. Turn it off to manage those yourself. |
@@ -486,21 +493,21 @@ supplying only some of the eight falls back to the built-in sound for the rest. 
 Press **Triangle** on a game to open its menu. Each screen is documented in full on the
 [Per-game Settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Per-Game-Settings) page.
 
-- **Game Settings** — Loader Core, DMA Mode, Game ID, Custom ELF, compatibility Modes 1–7, Download Defaults, and the Neutrino overrides (Neutrino Launch Args, Neutrino Video, Neutrino GSM Compatibility, Neutrino Filesystem). See [Neutrino Core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino).
+- **Game Settings** — Loader Core, DMA Mode, Game ID, Custom ELF, compatibility Modes 1–7, and the Neutrino overrides (Neutrino Launch Args, Neutrino Video, Neutrino GSM Compatibility, Neutrino Filesystem). See [Neutrino Core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino).
 - **Cheat Settings** — PS2RD Cheat Engine, its mode, and PS2RD Cheat Image. Global or per-game. See [Cheats](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Cheats).
 - **Configure GSM** — GSM Selector, forced video mode, H-POS and V-POS, Emulate FIELD Flipping. Global or per-game. OPL core only. See [GSM Video Modes](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/GSM).
 - **Configure VMC** — VMC Slot 1 and Slot 2 assignment, image creation and deletion, and keeping a physical card in a slot. See [VMC](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Virtual-Memory-Cards).
 - **Controller Emulation** and **Controller Macros** — per-game pad emulation and macros. See [PADEMU](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PADEMU).
 - **OSD Settings** — OSD language, screen size and video mode. See [OSD Settings](#osd-settings) above.
 - **Save Changes**, **Test Changes** and **Remove Settings** — save this game's settings, launch with them unsaved, or delete them.
-- On a PS1 title the menu is shorter: **Global PS Emulation Settings**, **Ember Game Settings** (Ember titles only: this game's Ember Controller) and **Rename**. See [Ember](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games#ember).
+- On a PS1 title the menu is shorter: **Global PS Emulation Settings**, **Ember Game Settings** (Ember titles only: this game's Ember Timing, Dithering, Shading and Controller, written to its `settings.txt` when you press OK) and **Rename**. See [Ember](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games#ember).
 - **Rename** and **Delete** — only with *Write Operations* on, and never for PS2 games on the internal HDD. See [Disk safety](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Internal-HDD#disk-safety).
 
 **Which settings are greyed out under the Neutrino core?**
 
 OPL-only features are unavailable when a game is set to use the Neutrino core. In the per-game
 **Game Settings** screen the following are greyed (shown with a *"Not used with Neutrino"*
-hint): Modes 4 and 6 (Skip Videos and Disable IGR), Download Defaults, and the Configure GSM, Cheat
+hint): Modes 4 and 6 (Skip Videos and Disable IGR), and the Configure GSM, Cheat
 Settings and Controller Emulation / Controller Macros screens. Modes 1/2/3/5 stay active because they map
 directly to Neutrino's `-gc=` flag. Mode 7 is Neutrino-only and is available (passes
 `-gc=7` to Neutrino). DMA Mode, Game ID, Custom ELF, and VMC settings remain active regardless
@@ -512,5 +519,5 @@ of core. See [Per-game Settings](https://github.com/NathanNeurotic/Open-PS2-Load
 
 ---
 
-Source: [settings.html @ 2c3e24ed7d44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2c3e24ed7d44e6cf47828505540ff06821ddaa5c/settings.html).
+Source: [settings.html @ a76001535458](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a7600153545897062c645e4d559e8d1f4dbe8ea5/settings.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/settings.html).
