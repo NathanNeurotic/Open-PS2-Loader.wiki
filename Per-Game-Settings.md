@@ -347,3 +347,7 @@ on the same drive.
 
 Source: [per-game-settings.html @ a76001535458](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a7600153545897062c645e4d559e8d1f4dbe8ea5/per-game-settings.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/per-game-settings.html).
+
+## Custom ELF path recovery
+
+PR #885 prevents backslashes multiplying during config save/reload. Previously expanded or truncated paths are not reconstructed automatically: update, re-enter the original Custom ELF path once, save and reopen to check it remains intact. A white screen alone is not proof of this configuration bug.

@@ -90,7 +90,7 @@ switch to SMB2, switch back to SMBv1 or point RiptOPL at a server that speaks SM
 
 ## Access — Files vs IMG
 
-The **Access** row is always present in Game Sources, but it is only free to change while
+The **Access** row is on **Settings > Network**, not Game Sources, but it is only free to change while
 **Protocol** \= **UDPFS** — under SMB it is value-locked to **Files** and under UDPBD to
 **IMG**, greyed in both cases. Its two values are **Files** (default) and **IMG**.
 They are the **same UDPFS protocol** in two shapes: Files is
@@ -397,3 +397,7 @@ the OPL built-in core and does not require Neutrino).
 
 Source: [network-boot.html @ a76001535458](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a7600153545897062c645e4d559e8d1f4dbe8ea5/network-boot.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/network-boot.html).
+
+## Saved protocol changes
+
+UDPFS keeps its Files/IMG preference separately from UDPBD's fixed IMG mode. Set Access on Settings > Network and match the server's folder/image mode. Switching an already loaded driver needs a restart; if an application restart retains the old connection, fully restart the console with the saved configuration. Deleting the config is not the normal apply procedure. Report old/new protocol, Access, application versus console restart, and server version.

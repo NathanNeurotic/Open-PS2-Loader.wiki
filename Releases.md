@@ -308,3 +308,7 @@ See the `Makefile` for the option flags, including `DUALSENSE=1` (a
 
 Source: [releases.html @ a76001535458](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a7600153545897062c645e4d559e8d1f4dbe8ea5/releases.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/releases.html).
+
+## PR and Actions test artifacts
+
+Open the supplied Actions run, verify its source commit, and download the requested ZIP under Artifacts while signed into GitHub. OPL-OFFICIALROLLING uses the moving official toolchain; OPL-OFFICIALPINNED is its pinned counterpart. An artifact's rolling label does not prove the commit is published in the rolling release. Read BUILD-MANIFEST.txt and retain the full installed companion folders. Expired artifacts need a new build. Report commit, flavour, device, filesystem, core, VMC and PADEMU state.

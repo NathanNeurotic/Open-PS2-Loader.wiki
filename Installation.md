@@ -247,3 +247,7 @@ On a slow device a folder of loose images costs one file open per cover. **Cover
 
 Source: [install.html @ a76001535458](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a7600153545897062c645e4d559e8d1f4dbe8ea5/install.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/install.html).
+
+## Updating companion cores
+
+Replacing RIPTOPL.ELF updates only the menu/loader. Use the full package when release notes announce updated companion cores or modules, or when folders are missing. Back up settings and save cards first; keep your configured Neutrino/Ember installation complete.

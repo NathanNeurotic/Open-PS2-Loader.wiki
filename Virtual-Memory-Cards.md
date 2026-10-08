@@ -175,3 +175,7 @@ Yes. Because the Name field is free-form, you can type the same filename for mul
 
 Source: [vmc.html @ a76001535458](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a7600153545897062c645e4d559e8d1f4dbe8ea5/vmc.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/vmc.html).
+
+## Failed creation versus layout warnings
+
+Back up VMC/name.bin before deleting, resizing or recreating it. A creation error, unfinished progress or missing file differs from a completed card with a layout warning. Check path, writable access, space and connection. A console restart can clear a stuck creation session but cannot defragment an existing card. Native single-extent requirements and Neutrino's shared extent budget differ. Report card size, core, filesystem, exact error/stage, VMC/PADEMU state and whether the same unchanged file works after restart.

@@ -910,3 +910,7 @@ info15:
 
 Source: [themes.html @ a76001535458](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a7600153545897062c645e4d559e8d1f4dbe8ea5/themes.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/themes.html).
+
+## UDPFS artwork
+
+Put game artwork in the share's ART directory. PR #888 recognizes ASCII directory case variants such as art on case-sensitive servers, preferring populated canonical ART or a populated alternative when ART is empty. Keep one artwork directory. Filename case still needs to match the startup ID and expected suffix. Failed directory indexes fall back to direct lookup; report source commit, server version and whether the same files load on another device.
