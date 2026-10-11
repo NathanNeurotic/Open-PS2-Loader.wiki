@@ -10,7 +10,7 @@
 
 ## Test builds and save-card recovery
 
-For a supplied PR artifact, follow [Testing a PR or Actions build](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d2c64674ea98259d99fd02745fe846830453f328/docs/TEST-BUILDS.md). For card creation failures, consult [VMC creation and recovery](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d2c64674ea98259d99fd02745fe846830453f328/docs/VMC.md) before deleting or recreating a card containing saves. For build flavours, app placement, Browser/OSDSYS and launch-failure reports, see [Setup questions](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d2c64674ea98259d99fd02745fe846830453f328/docs/SETUP-QUESTIONS.md).
+For a supplied PR artifact, follow [Testing a PR or Actions build](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/3e54f036ded7c4afe0abe97696fa7faed90059c2/docs/TEST-BUILDS.md). For card creation failures, consult [VMC creation and recovery](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/3e54f036ded7c4afe0abe97696fa7faed90059c2/docs/VMC.md) before deleting or recreating a card containing saves. For build flavours, app placement, Browser/OSDSYS and launch-failure reports, see [Setup questions](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/3e54f036ded7c4afe0abe97696fa7faed90059c2/docs/SETUP-QUESTIONS.md).
 
 ## Community Contributors
 
@@ -42,7 +42,7 @@ Review the LICENSE file for further details.<br><br>
 ![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/NathanNeurotic/Open-PS2-Loader/total?style=plastic&logo=github&logoSize=auto&label=Total%20Downloads&labelColor=navy&color=skyblue)
 [![MEGA Archive](https://img.shields.io/badge/MEGA-Rolling%20Archive-%23D90007?style=flat&logo=mega&logoColor=white)](https://mega.nz/folder/74pRHKRB#9SLDkrkvZAbeKO4Qvxg9LQ)
 
-[![License](https://img.shields.io/github/license/NathanNeurotic/Open-PS2-Loader?style=flat&labelColor=navy&color=skyblue&logo=opensourceinitiative&logoColor=white&label=License)](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d2c64674ea98259d99fd02745fe846830453f328/LICENSE)
+[![License](https://img.shields.io/github/license/NathanNeurotic/Open-PS2-Loader?style=flat&labelColor=navy&color=skyblue&logo=opensourceinitiative&logoColor=white&label=License)](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/3e54f036ded7c4afe0abe97696fa7faed90059c2/LICENSE)
 ![Written in C](https://img.shields.io/badge/Written%20in-C-skyblue?style=flat&logo=c&logoColor=white&labelColor=navy)
 ![Platform](https://img.shields.io/badge/Platform-PlayStation%202-skyblue?style=flat&logo=playstation2&logoColor=white&labelColor=navy)
 ![Toolchain](https://img.shields.io/badge/Toolchain-ps2dev%20%2F%20PS2SDK-skyblue?style=flat&logo=docker&logoColor=white&labelColor=navy)
@@ -366,7 +366,7 @@ This build layers several features on top of upstream OPL:
   for a `.VCD`. Files inside can be named anything; `.cue` is preferred over `.exe` over `.bin`.
   Ember writes its per-game memory cards (`MC1.vmc`, `MC2.vmc`) into that same folder, so it must be
   on writable media. Available on USB, MX4SIO, iLink, exFAT-ATA, MMCE, SMB, the internal APA/PFS
-  hard drive, UDPFS and UDPBD. The two UDP network pages list Ember only; ordinary device pages
+  hard drive, UDPFS and UDPBD. UDPFS Files also lists POPSTARTER VCDs; UDPBD and UDPFS IMG list Ember only. Ordinary device pages
   merge Ember and POPSTARTER rows.
 
   **On an internal APA/PFS drive**, where there is no filesystem root to copy a folder to, the
@@ -463,13 +463,15 @@ This build layers several features on top of upstream OPL:
   `POPS/usbhdfsd.irx.ilink`, copies them to the memory card without the `.ilink` suffix, and hands
   POPSTARTER the normal local-device `XX.` selector, but revision 2692 returned to wLaunchELF in all
   four SDK flavours. Every BDMA pair ships as loose files in
-  `POPS/`; none is embedded in `RIPTOPL.ELF`. UDPFS and UDPBD also expose a PS1 view, but those
-  network pages list **Ember titles only**: Ember inherits the live connection, while POPSTARTER's
-  normal IOP reset discards the live network mount. **POPS UDPFS** uses
-  **Okeanos’s BDM-UDPFS Assault** driver instead: USB-first, read-only VCD fallback to a UDPFS server.
-  The `.udpfs` pair and optional IP config examples are included in `POPS/`; see
-  **[manual POPS UDPFS setup](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Reference#pops-udpfs-with-bdm-udpfs-assault)**. Automatic network VCD
-  enumeration/equip is a separate integration step.
+  `POPS/`; none is embedded in `RIPTOPL.ELF`. **UDPFS Files** lists uppercase server
+  `POPS/*.VCD` alongside Ember titles and prepares POPSTARTER launches using
+  **Okeanos's BDM-UDPFS Assault** USB-first, read-only driver. Automatic BDMA equip selects
+  the `.udpfs` pair; its source may be any supported device's `POPS/`, including APA
+  `__common/POPS/`. **POPS Network Settings ? POPS UDPFS Network Settings** saves the two
+  runtime config files to every connected USB volume's `POPS/` folder. Launch requires those
+  copies to be valid and agree, since the Alpha driver reads configs from USB after its IOP
+  reset. See **[POPS UDPFS setup](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Reference#pops-udpfs-with-bdm-udpfs-assault)**.
+  The new VCD handoff awaits console validation. UDPBD and UDPFS IMG remain Ember-only.
 - **Core-aware per-game settings:** the per-game screen adapts to the selected **Loader Core** —
   under Neutrino it greys the panels Neutrino ignores (GSM, PADEMU, OSD Language and the
   OPL-only compat modes; cheats work on both cores) and offers a structured **Neutrino Video** picker (Off / 240p / 480p /
@@ -575,7 +577,7 @@ For APA, RiptOPL uses existing partitions only: a usable `hdd_partition` selecti
 `hdd0:__common/OPL/conf_hdd.cfg`, then an existing `+OPL`, then `__common/OPL/`.
 If no suitable data partition exists it fails without creating one. See [HDD](#hdd).
 
-An internal HDD can use GPT partitioning with exFAT to address capacity beyond MBR's conventional 2 TiB limit. exFAT alone does not remove that limit from an MBR disk. See [exFAT storage](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d2c64674ea98259d99fd02745fe846830453f328/docs/EXFAT.md) for setup and driver/hardware limitations.
+An internal HDD can use GPT partitioning with exFAT to address capacity beyond MBR's conventional 2 TiB limit. exFAT alone does not remove that limit from an MBR disk. See [exFAT storage](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/3e54f036ded7c4afe0abe97696fa7faed90059c2/docs/EXFAT.md) for setup and driver/hardware limitations.
 
 ### Where your files live
 
@@ -675,7 +677,7 @@ Sources**. For PS2, 48-bit LBA internal HDDs are supported. The HDD can be forma
 	- When formatting drives for the exFAT filesystem, please make sure the `Allocation unit size` is set to `Default`.
 	- **PS1 games:** PS1 `*.VCD` titles in the HDD's `POPS/` folder list under the **L3** PS1 view like any other device. To boot them, use the BDMA rows on **Settings → PS Emulation Settings**. **VCD BDMA Apply on Launch** is on by default and equips the matching exFAT driver automatically; turn it off to reveal the manual **BDMA Source** / **BDMA Mode** pickers and set **BDMA Mode → HDD (exFAT)** by hand so POPSTARTER can read the exFAT volume. See **[docs/VCD.md](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Reference)**.
 
-For internal exFAT HDD setup, MBR/GPT choices, large-file benefits, fragmentation and VMC limits, and an empty-game-list checklist, read **[exFAT storage](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d2c64674ea98259d99fd02745fe846830453f328/docs/EXFAT.md)**. APA and exFAT use different game lists; enabling APA is not required for a plain exFAT disk.
+For internal exFAT HDD setup, MBR/GPT choices, large-file benefits, fragmentation and VMC limits, and an empty-game-list checklist, read **[exFAT storage](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/3e54f036ded7c4afe0abe97696fa7faed90059c2/docs/EXFAT.md)**. APA and exFAT use different game lists; enabling APA is not required for a plain exFAT disk.
 
 ## APPS
 
@@ -831,7 +833,7 @@ To run OPL, you need an entry point for running PS2 titles. You can use everythi
 Repository scripts live in `tools/`; run them from the repository root. Existing
 Makefile targets retain their names and output locations.
 
-Use one of the toolchain images in [the CI matrix](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d2c64674ea98259d99fd02745fe846830453f328/.github/workflows/flavours.yml). Both pinned
+Use one of the toolchain images in [the CI matrix](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/3e54f036ded7c4afe0abe97696fa7faed90059c2/.github/workflows/flavours.yml). Both pinned
 and rolling SDK images are supported; the latest SDK is not required. For a reproducible baseline,
 use the `PS2DEVPINNED` image digest from that matrix. From the repository root with Docker available:
 
@@ -992,7 +994,7 @@ With special and sincere thanks to:
 - **[techwritescode](https://git.techwritescode.dev/techwritescode/PSUManager)** — for
   **PSUManager**, whose CC0 core documents the PS2 save container format and independently
   validates the `APP_RIPTOPL.psu` and `APP_RIPTOPL-RA.psu` release saves. Its unmodified
-  core and license are preserved in [third_party/PSUManager](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d2c64674ea98259d99fd02745fe846830453f328/third_party/PSUManager/README.md).
+  core and license are preserved in [third_party/PSUManager](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/3e54f036ded7c4afe0abe97696fa7faed90059c2/third_party/PSUManager/README.md).
 - **eliminator1403** — for dedicated **testing, bug reports, and real-hardware feedback** that
   has repeatedly caught issues and shaped fixes across this fork. Invaluable QA.
 - **Berion** — for the artwork and theme design that has shaped how OPL *looks* for years.
@@ -1007,7 +1009,7 @@ With special and sincere thanks to:
 ### The wider Open PS2 Loader team
 
 RiptOPL inherits the work of everyone who built Open PS2 Loader over the years. They are
-credited in full in [CREDITS](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d2c64674ea98259d99fd02745fe846830453f328/CREDITS), and named here so this fork never obscures whose
+credited in full in [CREDITS](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/3e54f036ded7c4afe0abe97696fa7faed90059c2/CREDITS), and named here so this fork never obscures whose
 work it is built on:
 
 - **Core developers** — Ifcaro, volca, jimmikaelkael, polo35, izdubar, hominem.te.esse and
@@ -1052,4 +1054,4 @@ because that upstream work is open for everyone to learn from.
 
 ---
 
-Source: [README.md @ d2c64674ea98](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d2c64674ea98259d99fd02745fe846830453f328/README.md).
+Source: [README.md @ 3e54f036ded7](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/3e54f036ded7c4afe0abe97696fa7faed90059c2/README.md).

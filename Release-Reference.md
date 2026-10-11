@@ -43,7 +43,7 @@ runtime write.
 
 The `.psu` format and independent package check use the CC0
 [PSUManager core by techwritescode](https://git.techwritescode.dev/techwritescode/PSUManager),
-preserved with its license in [third_party/PSUManager](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d2c64674ea98259d99fd02745fe846830453f328/third_party/PSUManager/README.md).
+preserved with its license in [third_party/PSUManager](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/3e54f036ded7c4afe0abe97696fa7faed90059c2/third_party/PSUManager/README.md).
 The core is release-host tooling and does not enter the installable packages.
 
 Apart from the single stable-named `RIPTOPL.ELF` above, the final GitHub release intentionally has
@@ -58,13 +58,14 @@ The current UI presents the **PS2/PS1 Game Display** setting on Interface:
 Mixed → PS2 → PS1; **PS2** and **PS1** lock one library and make L3 fully inert. APPS is independent:
 it can remain one Mixed ELF list or split Apps / `[PS1]`-titled ELFs across L3. Favorites is also
 independent and always cycles **All in One → PS2 → PS1 → ELF**. Returning from Start/Settings retains
-the page the user paused on. UDPFS and UDPBD PS1 views publish Ember titles only because POPSTARTER
-does not inherit those live mounts after its IOP reset. POPS UDPFS instead uses
-Okeanos’s [BDM-UDPFS Assault](https://github.com/Okeanos86/BDMAssault/releases):
-`POPS/usbd.irx.udpfs`, `POPS/usbhdfsd.irx.udpfs`, `POPS/IPCONFIG.DAT` and
-`POPS/UDPFSCONFIG.DAT` provide the manual USB-first, read-only UDPFS VCD workflow.
-See [setup and credits](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Reference#pops-udpfs-with-bdm-udpfs-assault); automatic network VCD
-enumeration/equip is a separate integration step. Confirming Network Settings now applies
+the page the user paused on. UDPFS Files lists POPSTARTER VCDs alongside Ember titles and automatically
+selects Okeanos's [BDM-UDPFS Assault](https://github.com/Okeanos86/BDMAssault/releases)
+`.udpfs` pair when VCD BDMA Apply on Launch is enabled. The supplied `POPS/IPCONFIG.DAT`
+and `POPS/UDPFSCONFIG.DAT` are editable in POPS UDPFS Network Settings; saving applies
+both files to every connected USB volume. Launch requires matching valid USB configs.
+Driver sources remain device-independent (`POPS/`, or APA `__common/POPS/`), while the
+Alpha driver's runtime configs and other non-VCD files remain on USB. This new VCD
+handoff awaits console validation. UDPBD and UDPFS IMG remain Ember-only. Confirming Network Settings now applies
 the current values and reconnects immediately; Select / Refresh retries a failed network page.
 
 `<version>` is the `ps2dev:latest` build's `git describe` (e.g. `v1.2.0-Beta-2562-c553567`); each
@@ -140,7 +141,7 @@ whether the bleeding-edge build succeeded.
 
 ## How it updates
 
-[`.github/workflows/rolling-release.yml`](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d2c64674ea98259d99fd02745fe846830453f328/.github/workflows/rolling-release.yml):
+[`.github/workflows/rolling-release.yml`](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/3e54f036ded7c4afe0abe97696fa7faed90059c2/.github/workflows/rolling-release.yml):
 
 - Triggers on every push to `rebuild/main` (updates `rolling`), on every `v*` **tag** push (cuts a
   curated per-version release with identical packaging), and on manual **Run workflow** (workflow_dispatch).
@@ -187,4 +188,4 @@ Both installable ZIPs require a usable `neutrino/` bundle; a failed download or 
 
 ---
 
-Source: [ROLLING_RELEASE.md @ d2c64674ea98](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d2c64674ea98259d99fd02745fe846830453f328/ROLLING_RELEASE.md).
+Source: [ROLLING_RELEASE.md @ 3e54f036ded7](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/3e54f036ded7c4afe0abe97696fa7faed90059c2/ROLLING_RELEASE.md).
