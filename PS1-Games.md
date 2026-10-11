@@ -451,5 +451,5 @@ re-documented here:
 
 ---
 
-Source: [ps1-vcd.html @ fdc3282c83a0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fdc3282c83a0f0cc9d13c0840fee63f277a48f5f/ps1-vcd.html).
+Source: [ps1-vcd.html @ 4bab67e73979](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/4bab67e73979e5a46dd4039784a168f8a1427239/ps1-vcd.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/ps1-vcd.html).

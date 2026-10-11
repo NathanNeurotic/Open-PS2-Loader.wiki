@@ -351,5 +351,5 @@ on the same drive.
 
 ---
 
-Source: [per-game-settings.html @ fdc3282c83a0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fdc3282c83a0f0cc9d13c0840fee63f277a48f5f/per-game-settings.html).
+Source: [per-game-settings.html @ 4bab67e73979](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/4bab67e73979e5a46dd4039784a168f8a1427239/per-game-settings.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/per-game-settings.html).

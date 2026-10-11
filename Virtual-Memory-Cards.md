@@ -85,21 +85,21 @@ This dialog manages a single VMC image file. It contains the following fields:
 | Field | What it does |
 | --- | --- |
 | **Name** | The base filename (no extension). OPL pre-fills a suggested name derived from the game's title ID; you can change it to any name you like. A name can be up to 31 characters. |
-| **Size** | Dropdown: `8 Mb` / `16 Mb` / `32 Mb` / `64 Mb`. This is the size that will be written when you create or modify the file. If a file already exists at the correct size it is shown as valid; if the file exists but the size does not match it is shown as invalid. |
-| **Status** | Read-only. One of: **VMC file exists.** (valid, ready to use), **Invalid VMC file, size is incorrect.** (file found but wrong size — must be resized or a new file created), or **VMC file needs to be created.** (no file found at that name yet). |
+| **Size** | Dropdown: `8 Mb` / `16 Mb` / `32 Mb` / `64 Mb`. This is the size used when creating a new file. Existing images cannot be resized implicitly. If a file already exists at the correct size it is shown as valid; if the file exists but the size does not match it is shown as invalid. |
+| **Status** | Read-only. One of: **VMC file exists.** (valid, ready to use), **Invalid VMC file, size is incorrect.** (file found but wrong size — back up the image before explicitly deleting and replacing it), or **VMC file needs to be created.** (no file found at that name yet). |
 | **Progress** | A 0–100% progress bar that fills while a VMC is being created or reformatted. It is driven by the IOP `genvmc` module in real time. |
-| **Create / Modify / Abort / OK** | The primary action button. Its label changes based on state: **Create** (no file yet), **Modify** (a valid VMC file already exists — reformats only if you change the size before pressing it), **Abort** (creation in progress — cancels it), or **OK** (creation complete — dismisses the dialog). |
+| **Create / Modify / Abort / OK** | The primary action button. Its label changes based on state: **Create** (no file yet), **Modify** (an existing VMC; changing its size is refused to preserve saves), **Abort** (creation in progress — cancels it), or **OK** (creation complete — dismisses the dialog). |
 | **Delete** | Permanently deletes the VMC image file from the drive after a confirmation prompt. Only visible when a file exists. |
 
-**Reformat warning**
+**Existing saves are protected**
 
-If you change the **Size** of an already-existing VMC image and press **Modify**, OPL will reformat the file. The UI shows the warning *"Changing the size will reformat the VMC."* This wipes all saves stored in that image. Back up any saves you need before resizing.
+If you change the **Size** of an existing VMC image and press **Modify**, RiptOPL refuses replacement and leaves the image untouched. Back up the existing `VMC/<name>.bin`, then use the explicitly confirmed **Delete** action before creating a card of another size. An existing image with an invalid size is protected too. This does not expand a card while preserving its saves.
 
 <a name="creation-process"></a>
 
 ## How image creation works
 
-When you press **Create** (or **Modify**), OPL loads the `genvmc` IOP module and hands it the target path and size. The module formats the image in the background, writing a valid PS2 Memory Card superblock and cluster structure. The Progress bar updates live while this happens. Creation of an 8 MB VMC typically takes a few seconds on USB; larger sizes take proportionally longer.
+When you create a new image, OPL loads the `genvmc` IOP module and hands it the target path and size. The module formats the image in the background, writing a valid PS2 Memory Card superblock and cluster structure. The Progress bar updates live while this happens. Creation of an 8 MB VMC typically takes a few seconds on USB; larger sizes take proportionally longer.
 
 Once the progress bar reaches 100% the button label changes to **OK**. Pressing OK confirms the new or updated VMC and returns you to the VMC slot picker.
 
@@ -199,5 +199,5 @@ Yes. Because the Name field is free-form, you can type the same filename for mul
 
 ---
 
-Source: [vmc.html @ fdc3282c83a0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fdc3282c83a0f0cc9d13c0840fee63f277a48f5f/vmc.html).
+Source: [vmc.html @ 4bab67e73979](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/4bab67e73979e5a46dd4039784a168f8a1427239/vmc.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/vmc.html).
