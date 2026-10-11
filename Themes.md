@@ -246,6 +246,7 @@ Set with `type=`. Elements marked **(item)** redraw whenever you move the select
 | `LoadingIcon` | The animated loading spinner (only one per theme). |
 | `BdmIndex` | The block-device (BDM) mode indicator — shows which mass device slot is active. |
 | `Coverflow` **(item)** | **This fork:** a centred cover-art carousel (see §9). |
+| `SaveIcon` **(item)** | **This fork:** the selected PS2 game's own 3D save icon, spinning (see §10). Draws nothing unless the user turns on **3D Save Icons**. |
 
 Elements are drawn in the order the theme declares them, with one exception: every `ItemText`
 is moved to the end of its screen's list, so the selected item's startup filename is never painted over
@@ -590,9 +591,44 @@ The per-theme horizontal nudge `coverflow_cover_offset` is the one Coverflow kno
 live in the theme (a global key — see §3). For the in-menu walkthrough of these settings, see
 [Coverflow](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow).
 
+<a name="saveicon"></a>
+
+## 10 · The SaveIcon element
+
+**This fork.** `type=SaveIcon` draws the selected PS2 game's own save icon — the 3D model the PS2
+browser shows — spinning, and moving too when the icon is animated. It comes from:
+
+1. the game's **per-game VMC** (slot 1, then slot 2\) when one is assigned and switched on, else
+2. the **memory cards** in the console: the newest save of that game on either card. Slot 2 is skipped while
+   MX4SIO is enabled, because that is where an MX4SIO sits.
+
+`x`/`y`/`aligned` place the element and `width`/`height`
+(64×64 by default) give the box the whole icon fits in, at every angle of its turn; `scaled=1` (the
+default) narrows it on a 16:9 screen like any image. Lighting comes from the save's own `icon.sys`.
+
+It draws **nothing** while the user's **3D Save Icons** setting is off (*Settings → Interface → Artwork
+Settings*, off by default), on an app row, or when the game has no readable
+save. A theme can place it unconditionally, but should not put anything under it that depends on it being there. The
+cards are read only once the cursor has rested on a game for a quarter of a second, on the worker that also loads
+cover art.
+
+```
+main19:
+	type=SaveIcon
+	x=-128
+	y=86
+	width=64
+	height=52
+```
+
+Both built-in themes place one: `<OPL>` above the cover and `<Coverflow>` under the
+centre cover, and both between the two screenshots of the info page.
+
+For a PS1 row, the same element draws the card's 2D icon rather than a PS2 3D model. It reads POPSTARTER's `SLOT0.VMC`/`SLOT1.VMC` in the VCD save folder or Ember's `MC1.vmc`/`MC2.vmc` in the game folder. No icon is expected before a save exists. See [PS1 save icons](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games#save-icons).
+
 <a name="coordinates"></a>
 
-## 10 · Coordinates \& scaling
+## 11 · Coordinates \& scaling
 
 ### Author on 640×480
 
@@ -613,7 +649,7 @@ a layout survives resolution changes.
 
 <a name="worked-examples"></a>
 
-## 11 · Worked examples
+## 12 · Worked examples
 
 ### An info-page metadata label
 
@@ -666,7 +702,7 @@ info14:
 
 <a name="complete-sample"></a>
 
-## 12 · A complete, annotated sample theme
+## 13 · A complete, annotated sample theme
 
 This is the shipped default `<OPL>` theme (`misc/conf_theme_OPL.cfg`), annotated.
 It is a full, valid `conf_theme.cfg` — copy it into `THM/thm_MyTheme/`, edit, and you have
@@ -904,13 +940,17 @@ info15:
 
 - [POPStarter docs ↗ PS1 internals: config table, IGR, cheats, multi-disc](https://nathanneurotic.github.io/POPSLoader/)
 
+<a name="udpfs-artwork"></a>
+
+## Artwork on UDPFS shares
+
+For UDPFS Files mode, place game artwork in the share's `ART/` directory using the normal title-ID and artwork-suffix naming convention described above. On a case-sensitive server, RiptOPL's #888 resolver recognizes ASCII case variants such as `art/`. It prefers canonical `ART/` when populated, or a populated alternative when canonical ART is empty. Keep one artwork directory to avoid ambiguous split collections.
+
+This resolves the directory spelling, not every filename's case. Match the game startup ID and expected suffix exactly on case-sensitive shares. An interrupted directory index is discarded so ordinary file lookup can continue. If artwork remains missing, verify that the server shares the intended root, the files are present and readable, and the same files load from another device. Include the RiptOPL commit and server version in the report.
+
 **Detailed reference:** [Theme engine: full authoring reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Theme-Engine-Reference).
 
 ---
 
-Source: [themes.html @ a76001535458](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a7600153545897062c645e4d559e8d1f4dbe8ea5/themes.html).
+Source: [themes.html @ d80a110affa5](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d80a110affa59b489ade022d8f830436c92d1bb8/themes.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/themes.html).
-
-## UDPFS artwork
-
-Put game artwork in the share's ART directory. PR #888 recognizes ASCII directory case variants such as art on case-sensitive servers, preferring populated canonical ART or a populated alternative when ART is empty. Keep one artwork directory. Filename case still needs to match the startup ID and expected suffix. Failed directory indexes fall back to direct lookup; report source commit, server version and whether the same files load on another device.

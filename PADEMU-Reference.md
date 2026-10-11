@@ -14,6 +14,11 @@ PADEMU is the work of **belek666**.
 a title whose Loader Core is Neutrino shows *"This setting is not used with the Neutrino core."* If
 you need PADEMU for a game, that game has to launch on the OPL core.
 
+This also applies to UDPFS/UDPBD games and their Favourites, which always use Neutrino.
+An interactive Neutrino launch warns if the game's effective global or per-game PADEMU setting is
+enabled. Saved settings are preserved for OPL-core games. Autolaunch logs the limitation without
+waiting for a dialog.
+
 PADEMU is compiled in by default (`PADEMU ?= 1`), so stock builds have it.
 
 ---
@@ -102,4 +107,4 @@ Emulation itself is on.
 
 ---
 
-Source: [docs/PADEMU.md @ 7f0c672a8d8d](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/7f0c672a8d8d489eff57250cfb4c1519fc21a1b5/docs/PADEMU.md).
+Source: [docs/PADEMU.md @ d2c64674ea98](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d2c64674ea98259d99fd02745fe846830453f328/docs/PADEMU.md).

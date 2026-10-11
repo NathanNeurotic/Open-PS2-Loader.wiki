@@ -198,14 +198,34 @@ The **PS2RD Cheat Engine Mode** setting has two options:
 | Mode | Behaviour |
 | --- | --- |
 | **Auto Select Cheats** | All cheat entries in the `.cht` file are enabled and applied automatically when the game launches. No selection screen is shown. |
-| **Select Game Cheats** | A cheat selection menu appears at launch time. You can navigate the list and disable individual cheats for that session. **Master Codes cannot be disabled** — they are required for any other codes to function and are always applied. |
+| **Select Game Cheats** | A cheat selection menu appears at launch time: tick the cheats you want and press Start. **Your picks are remembered for that game** and are already ticked next time, on either core. They are matched by cheat name, so a `.cht` that gains or reorders cheats keeps them. The first time, only the Master Codes are on. **Master Codes cannot be disabled** — they are required for any other codes to function and are always applied. A game started by Auto Loading runs its remembered picks without showing the menu. |
 
 **Master Codes**
 
 A Master Code (sometimes called a "must be on" or "activator" code) is a prerequisite hook that
-the cheat engine must write before any other codes in the file take effect. OPL identifies these
-by their address type and always keeps them enabled, even in **Select Game Cheats** mode.
+the cheat engine must write before any other codes in the file take effect. OPL recognises them by
+their heading — `Mastercode`, `Master Code` or `Enable Code (Must Be On)`, in any
+case and spacing — and always keeps them enabled, even in **Select Game Cheats** mode.
 You will see them in the selection menu but cannot toggle them off.
+
+<a name="neutrino"></a>
+
+## Cheats with the Neutrino core
+
+A game set to the Neutrino core uses the same `.cht` file, the same settings and the same
+selection menu. At launch RiptOPL writes the enabled codes to `riptopl-cheats.toml` where Neutrino
+reads its configs — its `config/` folder, the Neutrino folder itself for a flat install, or a
+`-cwd=` you forward — and adds `-cfg=riptopl-cheats` to the launch. The file is
+rewritten every time and is safe to delete.
+
+- No enabled codes means no file and no `-cfg`.
+- A `-cfg=` of your own still loads: Neutrino keeps only its last `-cfg`, which is ours, and
+  ours names yours in its `depends`.
+- If the folder will not take the file (a read-only share, a full card), RiptOPL asks before launching
+  without cheats. Auto Loading launches without them.
+- The **PS2RD Cheat Image** (`.img`) is OPL-core only and is greyed for a Neutrino game.
+- **Show Launch Arguments** (see [Neutrino Core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino#show-args)) shows the
+  `-cfg` before you launch.
 
 <a name="ps2rd-image"></a>
 
@@ -266,6 +286,7 @@ if the source is set to Global). The relevant config keys are:
 | `$EnableCheat` | 0 \= Off, 1 \= On | Enables the PS2RD Cheat Engine for this game. |
 | `$CheatMode` | 0 \= Auto Select, 1 \= Select Game Cheats | Whether all cheats run automatically or a selection menu appears at launch. |
 | `$EnableImage` | 0 \= Off, 1 \= On | Loads and applies the prebuilt `.img` binary patch alongside (or instead of) text codes. |
+| `$CheatSel000`, `$CheatSel001`, … | a cheat name | The optional cheats picked in Select Game Cheats mode, one name per key. Rewritten on every pick; Master Codes are never stored. |
 
 <a name="related"></a>
 
@@ -283,5 +304,5 @@ if the source is set to Global). The relevant config keys are:
 
 ---
 
-Source: [cheats.html @ a76001535458](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a7600153545897062c645e4d559e8d1f4dbe8ea5/cheats.html).
+Source: [cheats.html @ d80a110affa5](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d80a110affa59b489ade022d8f830436c92d1bb8/cheats.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/cheats.html).

@@ -4,7 +4,7 @@ RiptOPL supports two completely different ways to use the PS2's internal ATA/IDE
 **APA/PFS partition scheme** (HDLoader format, used by HDL-Dump and virtually all legacy tools), and the modern
 **exFAT filesystem** routed through the Block Device Manager (BDMAssault). Both formats are supported and both can be enabled at the same time — one shared
 `ata_bd` stack serves APA and BDM, and neither toggle greys the other. Arbitration happens per
-*drive* at mount time rather than in the dialog: APA is kept off an MBR/GPT/exFAT disk, and BDM only
+*drive* at mount time rather than in the dialog: APA is kept off a plain MBR/GPT/exFAT disk (the recognized APA\+MBR hybrid is handled separately), and BDM only
 publishes a `massN:` slot where a FAT/exFAT partition exists. Only 48-bit LBA drives are supported; check the drive and adapter specifications before use.
 
 **Which format should I use?**
@@ -172,18 +172,17 @@ Format the drive exFAT from your PC before use. Key rules:
 
 **Why "Default" allocation unit size?**
 
-Windows and macOS format exFAT with a cluster size based on the drive capacity when you leave it at Default. Choosing
-a custom cluster size (e.g. 32 KB or 128 KB) can produce a layout that the PS2's BDMAssault driver does not
-read correctly. Stick with Default to stay on the tested path.
+Use the formatter's Default as the setup recommendation. A custom cluster size alone does not prove a volume is incompatible;
+record the actual sector and cluster sizes when diagnosing a mount failure. Changing cluster size requires backing up and reformatting the volume.
 
 <a name="exfat-fragmentation"></a>
 
 ### Fragmentation warning
 
-The PS2 cannot seek efficiently through fragmented files. Add files **one at a time**, sequentially, or use a
-tool that writes files contiguously — do not drag-drop a batch of files simultaneously (most OSes will interleave
-the writes, fragmenting every file in the batch). If you already have a fragmented drive, defragment it before
-use or reformat and re-copy.
+The block-device loader has a bounded fragment table. Sequential copies with enough free space reduce fragmentation,
+but neither a batch copy nor a single-file copy proves the resulting extent layout. Native OPL shares 64 entries across image parts;
+Neutrino shares its budget across the ISO and VMCs. Native OPL VMC backing must be contiguous. Back up your files before repair;
+do not reformat an otherwise readable disk solely because its games are absent from the list.
 
 <a name="exfat-enable"></a>
 
@@ -229,17 +228,9 @@ In `conf_apps.cfg`, use `mass:` as the device prefix (the same as USB).
 
 <a name="exfat-hybrid"></a>
 
-### APA \+ exFAT hybrid disks (PSBBN Definitive)
+### APA-Jail / APA \+ exFAT hybrid disks
 
-Some disks carry both formats. PSBBN Definitive's "APA-Jail" layout keeps its launchers on APA, and the games,
-`ART/`, `CFG/` and official OPL's settings on an exFAT partition. A RiptOPL launched from the
-APA side uses the **exFAT volume as its settings home**, as official OPL does. It turns the exFAT HDD on and,
-if the BDM page was off, starts it on **Auto**, so the exFAT games show up without touching any settings.
-
-- Settings an older RiptOPL build saved in the APA data home (`+OPL` or `__common/OPL/`) are
-  carried over, and the next save writes them to exFAT.
-- A **Custom Settings Path** saved in the APA data home still decides: RiptOPL then keeps its settings on APA.
-- Once RiptOPL has saved its own settings on exFAT, the BDM start mode is whatever you choose.
+APA-Jail lets APA/PFS system storage coexist with an MBR exFAT game area. Games stored as files appear through the exFAT BDM list. For an APA launch, RiptOPL normally uses exFAT for settings, with existing settings and explicit redirects deciding the final home. See the [complete APA-Jail guide below](#guide-apa-jail-apapfs-and-exfat-on-the-same-disk) for migration, exceptions, supported layouts and safety.
 
 <a name="exfat-ps1"></a>
 
@@ -363,9 +354,109 @@ hardware power-cut test yet.
 - On PS3 Backward Compatible units, HDD mode requires CFW with Cobra. See [PS3 BC](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS3-Compatibility).
 - ZSO compressed images are supported on exFAT HDD exactly as on USB. See [ZSO Format](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/ZSO).
 
+<a name="guide-exfat-storage-setup-benefits-and-limits"></a>
+
+## exFAT storage: setup, benefits and limits
+
+RiptOPL can read games stored as files on an exFAT volume, including an internal ATA HDD. **MBR and GPT are supported partition-table choices for the internal exFAT HDD.** The filesystem, partition table and game layout are separate decisions: GPT does not make a missing `DVD` folder appear, and enabling APA does not select the exFAT game list.
+
+<a name="guide-choose-the-layout"></a>
+
+## Choose the layout
+
+| Layout | Where PS2 games live | Source to enable |
+| --- | --- | --- |
+| Internal HDD, exFAT with MBR | `CD/` and `DVD/` files | BDM and Internal HDD (exFAT) |
+| Internal HDD, exFAT with GPT | `CD/` and `DVD/` files | BDM and Internal HDD (exFAT) |
+| Internal HDD, APA/HDLoader | Installed game partitions | HDD (APA) |
+
+MBR with 512-byte logical sectors has the conventional approximately 2 TiB addressing limit. GPT permits partition addresses beyond that limit; this is not a guarantee that every disk capacity, adapter or partition layout has been tested. Neither choice changes the speed of the ATA connection. A supported hybrid APA/exFAT layout can expose both sources, but constructing one is an advanced partitioning task, not a requirement for ordinary exFAT use.
+
+**GPT/exFAT is enabled through BDM; it is not blocked by the APA safety check.** RiptOPL registers both MBR and GPT partition drivers. Selecting the separate HDD (APA) source does not make a GPT/exFAT volume an APA disk. This follows the distinction in [grimdoomer's large-capacity HDD implementation](https://github.com/grimdoomer/Open-PS2-Loader/blob/d1f51be4452074c2352931e0b9c474da9242e481/src/hddsupport.c): GPT/exFAT uses the block-device path, while the APA/PFS stack is skipped for non-APA media.
+
+Use a disk exposing **512-byte logical sectors**. A 512e disk has 4 KiB physical sectors but presents 512-byte logical sectors and is acceptable. A 4Kn disk presents 4096-byte logical sectors and is unsupported. Back up existing files before formatting or changing the partition table; conversion is not a troubleshooting step for an empty game list.
+
+<a name="guide-set-up-an-internal-exfat-hdd"></a>
+
+## Set up an internal exFAT HDD
+
+1. Create an MBR or GPT partition table and an exFAT volume on your PC. Use the formatter's **Default** allocation-unit size.
+2. Create `DVD` and `CD` at the volume root. Put DVD game images in `DVD/` and CD game images in `CD/`. For example, `DVD/SLUS_203.12.Game Name.iso` follows the established OPL naming format. Keep the complete image rather than splitting it for FAT32's file-size limit.
+3. In **Settings → Game Sources**, enable **BDM Devices Start Mode** and **Internal HDD (exFAT)**. The separate **HDD (APA) Start Mode** controls APA game partitions; it is not required to enumerate a plain exFAT disk.
+4. Leave **BDM Prefix Path** empty when `CD/` and `DVD/` are at the root. A prefix of `OPL` instead searches `OPL/CD/` and `OPL/DVD/`. The prefix applies to BDM sources, so check its effect on other attached devices too.
+5. Open the HDD (exFAT) BDM game list. The default startup page only chooses which list opens first; it does not move games between the APA and BDM lists. Save settings when the setup is correct.
+
+The internal exFAT HDD mounts into the shared `massN:` namespace. `mass0:` does **not** always mean USB: numbers depend on mount order. For a Neutrino custom path, the typed `ata:/neutrino/neutrino.elf` alias identifies internal ATA storage more reliably than a fixed slot number.
+
+<a name="guide-benefits-and-limitations"></a>
+
+## Benefits and limitations
+
+- **PC file management:** copy images and artwork as ordinary files rather than installing each PS2 game into an HDLoader partition. exFAT supports individual files larger than FAT32's 4 GiB limit.
+- **Large-disk partitioning:** GPT removes MBR's conventional addressing limit. exFAT alone does not remove that limit from an MBR disk.
+- **Game compatibility still depends on the core:** native OPL supports ISO, ZSO and UL layouts; Neutrino uses ISO. Changing the filesystem does not resolve every game's compatibility settings. See [Neutrino](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino).
+- **Fragmentation still matters:** native OPL shares a bounded 64-entry fragment table across image parts. Neutrino's BDM mapping budget includes the ISO and VMCs together. Copy files sequentially with adequate free space; a fresh copy can help, but deleting and recopying is not guaranteed to make a file contiguous.
+- **VMCs have additional write constraints:** native OPL's FAT32/exFAT VMC backing must be contiguous. Neutrino supports multiple extents within its shared budget. Back up cards containing saves before attempting repairs. See [VMC creation and recovery](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Virtual-Memory-Cards).
+- **Booting and loading games are different:** support for an exFAT game disk does not make that disk a FreeHDBoot/APA boot installation. Launch RiptOPL using an available boot method, then use its BDM list.
+- **PS1 uses a separate runtime:** place VCDs in `POPS/` and use the matching BDMA exFAT setup for POPSTARTER. PS2 exFAT support alone does not install that runtime. See [VCD setup](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games).
+
+<a name="guide-apa-jail-apapfs-and-exfat-on-the-same-disk"></a>
+
+## APA-Jail: APA/PFS and exFAT on the same disk
+
+**APA-Jail is a hybrid layout, not another filesystem or an option you enable in RiptOPL.** It lets APA/PFS storage for PSBBN/system data coexist with an exFAT area for game files and homebrew. The [PSBBN Definitive Project](https://github.com/CosmicScale/PSBBN-Definitive-Project) uses APA-Jail, developed by Berion. Use that project's installation tools and instructions to create or maintain its layout; ordinary PC repartitioning can destroy the APA side.
+
+RiptOPL recognizes the supported **APA\+MBR hybrid** by a valid, checksummed APA header plus an MBR FAT/exFAT partition entry beyond the APA reserved area. An MBR signature alone does not make a plain APA disk an APA-Jail disk.
+
+| Disk layout | BDM FAT/exFAT access | APA/PFS access |
+| --- | --- | --- |
+| Plain MBR/exFAT | Supported | Not an APA disk |
+| Plain GPT/exFAT | Supported | Not an APA disk |
+| Recognized APA\+MBR/exFAT (APA-Jail) | Supported | Supported for a valid APA layout |
+| Mixed GPT\+APA metadata | GPT FAT/exFAT volumes still use BDM | Not implemented by the currently embedded APA driver |
+
+The last row is an **APA-driver limitation, not a ban on GPT**. The current APA build uses the traditional APA journal/error-sector layout; a GPT-aware APA build needs a different layout. Its APA stack is skipped on GPT media, leaving BDM's GPT driver enabled. Do not remove that separation merely to force the APA page to open a GPT disk.
+
+<a name="guide-games-and-settings-on-apa-jail"></a>
+
+### Games and settings on APA-Jail
+
+Games stored as files on the exFAT side belong in its `DVD/`, `CD/` and `POPS/` folders and appear through **BDM → Internal HDD (exFAT)**. The **HDD (APA)** list is for HDLoader game partitions; it does not list those exFAT files. RiptOPL may itself be launched from the APA side without moving the game files there.
+
+For an APA launch on a recognized hybrid, RiptOPL normally adopts the mounted exFAT volume as its settings home:
+
+- Existing RiptOPL settings on exFAT are preferred first.
+- Otherwise, a **Custom Settings Path** saved in the APA data home keeps that explicit routing in force.
+- Without that redirect, older RiptOPL settings in `+OPL` or `__common/OPL/` are read as carry-over settings. The next save writes to the exFAT home; this is not a destructive move or deletion of the old settings.
+- On a first run, an official-OPL seed, or APA carry-over, the exFAT home enables the ATA BDM transport and starts a disabled BDM list on **Auto**. Once RiptOPL has saved its own settings there, your saved BDM start-mode choice is respected.
+
+This depends on the exFAT volume mounting successfully. If it is not available during discovery, RiptOPL can use an accessible APA data home instead. Check the reported settings path and the actual volume before deleting configurations or assuming a save failed. RiptOPL's master file is `settings_riptopl.cfg`; official OPL's `conf_opl.cfg` is a separate file. Network, artwork, per-game files and other shared data still need their correct paths.
+
+<a name="guide-safety-and-troubleshooting"></a>
+
+### Safety and troubleshooting
+
+RiptOPL is not an APA-Jail partition manager. Its APA driver refuses partition-table modifications, and the ATA BDM write fence protects the first 128 MiB of an APA disk. Those guards do not validate every possible hybrid layout or make an overlapping partition safe. Back up valuable data, use the layout's own maintenance tools, and do not convert an installed APA-Jail disk to GPT or reformat it to fix an empty list.
+
+For missing games, check the **exFAT BDM list**, its transport/start settings and prefix first. For missing settings, check which home was selected and whether an APA Custom Settings Path is present. **Code 402 is not an instruction to format.** See [APA safety and recovery](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/APA-Safety).
+
+<a name="guide-hdd-detected-but-games-missing"></a>
+
+## HDD detected, but games missing
+
+Check the game list and path before changing the disk:
+
+1. Verify you are viewing the **BDM HDD (exFAT)** source, rather than the APA HDD source. Both use an HDD icon.
+2. Check BDM start mode, the internal-HDD transport toggle, and **BDM Prefix Path**. An old configuration can point at a subfolder even when your files are at the root.
+3. Check the actual `DVD/` and `CD/` contents, image names/extensions, and the selected PS2/PS1 view. A VCD in `POPS/` belongs in the PS1 view.
+4. Refresh the source after applying settings. If the disk does not mount at all, check its partition/filesystem and sector size separately from game enumeration.
+5. Record the exact build suffix, core, settings and unchanged disk layout when comparing builds. Back up your settings before trying a clean configuration; deleting all settings loses useful evidence and is not a required installation step.
+
+The fixes in [PR #894](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/894) address a stale live BDM prefix after settings changes and an ATA readiness probe after the existing startup settle. Host tests demonstrate those defects and their fixes; they do not establish that either was the cause of every reported empty list, or replace a same-console test.
+
 **Detailed reference:** [APA hard disk safety and code 402](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/APA-Safety).
 
 ---
 
-Source: [hdd.html @ a76001535458](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a7600153545897062c645e4d559e8d1f4dbe8ea5/hdd.html).
+Source: [hdd.html @ d80a110affa5](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d80a110affa59b489ade022d8f830436c92d1bb8/hdd.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/hdd.html).

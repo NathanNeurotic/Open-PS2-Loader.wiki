@@ -41,18 +41,16 @@ Every supported game page holds a PS2 list and a PS1 list:
 list with filters, or one locked library. They remain views of the same device page — with the same
 covers, favorites, and per-game settings — rather than separate device tabs.
 
-**UDPFS and UDPBD list Ember only**
+**POPS UDPFS and Ember network libraries**
 
-Their PS1 pages are enabled, but never publish POPSTARTER/VCD rows. Ember inherits the already-live
-`udpfs:` or network block-device mount; POPSTARTER resets the IOP and cannot restore either
-transport. Hiding rows that cannot launch keeps the network PS1 page honest.
+RiptOPL’s UDPFS/UDPBD pages currently enumerate Ember folders. **POPSTARTER can read VCDs over UDPFS** using [Okeanos’s BDM-UDPFS Assault](https://github.com/Okeanos86/BDMAssault/releases): USB is tried first, then the same VCD path is read from the server. Other POPS files remain on USB. See [manual setup, supplied files and credits](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games#pops-udpfs). This separate driver survives POPSTARTER’s IOP reset; automatic network VCD enumeration/equip remains a separate integration step. UDPBD is outside this driver’s scope.
 
 <a name="default-game-view"></a>
 
 ## PS2/PS1 Game Display
 
-The same picker appears on both **Settings → Interface** and
-**Settings → PS Emulation Settings**. They edit one value:
+The picker is on **Settings → Interface**. It is one global setting for every device
+page:
 
 | Value | Behavior |
 | --- | --- |
@@ -120,6 +118,8 @@ relocate `POPSTARTER.ELF`, keep the BDMA driver variants in the same folder: Rip
 looks for them there first. The old **POPSTARTER.ELF Device** picker is gone; its device choice
 becomes the matching path when you upgrade.
 
+When none of them has it, the launch says **Missing POPSTARTER.ELF** and names the path it looked at: your **POPSTARTER.ELF Path** when it is set, otherwise the device's `POPS/POPSTARTER.ELF` (on the internal HDD, `hdd0:__common/POPS/POPSTARTER.ELF`).
+
 <a name="ember"></a>
 
 ## Ember — the second PS1 core
@@ -161,6 +161,10 @@ exactly as it does for a `*.VCD`. Files inside can be named anything;
 `.cue` is preferred over `.exe` over `.bin`. Ember writes its
 per-game memory cards (`MC1.vmc`, `MC2.vmc`) into that same game folder, so it
 has to be on writable media.
+
+**When a piece is missing**
+
+Ember games stay in the list even when `ember.elf` is missing or misnamed, so you can see them. Launching one then says what is missing and names the exact path RiptOPL looked at, for example `mass0:/EMBER/ember.elf` or `mass0:/EMBER/bios.bin`. On the internal HDD it names the partition, such as `hdd0:__.EMBER/EMBER/ember.elf`.
 
 ### Ember settings
 
@@ -210,6 +214,50 @@ If a VCD's filename follows the PS1 disc-ID pattern `SXXX_NNN.NN.Title.VCD`, Rip
 keys cover art and per-game config off that PS1 ID — so covers load from your `ART/`
 folder exactly as they do for PS2 games. Any other `*.VCD` filename is still listed and
 launched; it just won't auto-match art by ID.
+
+<a name="pops-udpfs"></a>
+
+## POPS UDPFS with BDM-UDPFS Assault
+
+[Okeanos's BDM-UDPFS Assault](https://github.com/Okeanos86/BDMAssault/releases/tag/Alpha)
+adds **read-only UDPFS fallback** to POPSTARTER's USB driver. USB is tried first; when a VCD
+is absent there, the driver requests the same path from the UDPFS server after POPSTARTER's
+IOP reset. This is a POPSTARTER driver, separate from Neutrino's PS2 UDPFS loader.
+
+The included `POPS/` folder supplies these four files:
+
+| Included file | Installation / purpose |
+| --- | --- |
+| `usbd.irx.udpfs` | Copy to `mc?:/POPSTARTER/usbd.irx`, removing `.udpfs` |
+| `usbhdfsd.irx.udpfs` | Copy to `mc?:/POPSTARTER/usbhdfsd.irx`, removing `.udpfs` |
+| `IPCONFIG.DAT` | Optional USB `mass:/POPS/IPCONFIG.DAT`: PS2 IP, netmask, optional gateway |
+| `UDPFSCONFIG.DAT` | Optional USB `mass:/POPS/UDPFSCONFIG.DAT`: UDPFS server IP |
+
+Keep `POPSTARTER.ELF`, your own `POPS_IOX.PAK`, and all other required POPS files on USB.
+On the server, place the VCD at the matching path relative to the shared root, for example
+`POPS/SLUS_011.56.VCD`; the driver also accepts `POPS0/` through `POPS9/`. Use uppercase
+`.VCD`. Only VCD reads fall back to the network; other files and writes stay on USB.
+The upstream release reports testing with `udpfsd` and `udpfs_server.py`.
+
+Edit the supplied examples for your LAN before use: `IPCONFIG.DAT` contains
+`192.168.1.10 255.255.255.0 192.168.1.1`, and `UDPFSCONFIG.DAT` contains `192.168.1.11`.
+Without a valid IP config, the driver uses PS2 `192.168.1.10/24`; without a valid same-subnet
+server address it uses broadcast discovery. The server must be on the PS2's subnet: the
+driver does not route through the gateway. These files are read from USB, not from the
+memory card and not from RiptOPL's saved network settings.
+
+**Manual setup:** back up any existing memory-card driver pair before installing this pair.
+Turn **VCD BDMA Apply on Launch** off to prevent an automatic local-driver equip from replacing
+it. This documents POPSTARTER's UDPFS driver workflow; RiptOPL's UDPFS page still enumerates
+Ember titles, and a UDPFS BDMA picker / automatic VCD handoff is a separate integration step.
+Use a POPSTARTER launcher configured for the matching VCD path; simply installing these files
+does not add VCD rows to RiptOPL's network page. UDPBD is a different protocol and does not gain
+POPS support from this pair.
+
+Credit goes to **Okeanos** for BDM-UDPFS Assault, **israpps** for the original BDM Assault,
+**krHACKen** for POPSTARTER, **rickgaiser** for Neutrino/UDPFS/UDPRDMA, **pcm720** for `udpfsd`,
+and the **PS2SDK contributors**. The upstream release is **Alpha**. Its license and third-party
+notices accompany the drivers in `POPS/UDPFS-NOTICES/`.
 
 <a name="bdma"></a>
 
@@ -380,9 +428,15 @@ re-documented here:
 
 - [Storage Memory card layout for POPS saves and modules](https://nathanneurotic.github.io/POPSLoader/storage.html)
 
+<a name="save-icons"></a>
+
+## PS1 save icons
+
+**Artwork Settings ? 3D Save Icons** also displays PS1 save artwork, using the card's 2D icon. POPSTARTER cards are `SLOT0.VMC`/`SLOT1.VMC` in the VCD's accompanying save folder; Ember cards are `MC1.vmc`/`MC2.vmc` inside the listed game folder. Launch the game and create a save first. These emulator cards are separate from the PS2 `VMC/<name>.bin` assignments.
+
 **Detailed reference:** [PS1/VCD reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Reference).
 
 ---
 
-Source: [ps1-vcd.html @ a76001535458](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a7600153545897062c645e4d559e8d1f4dbe8ea5/ps1-vcd.html).
+Source: [ps1-vcd.html @ d80a110affa5](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d80a110affa59b489ade022d8f830436c92d1bb8/ps1-vcd.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/ps1-vcd.html).

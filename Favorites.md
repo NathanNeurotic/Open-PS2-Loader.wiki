@@ -182,5 +182,5 @@ because the launch path proxies to the source device entry with all its settings
 
 ---
 
-Source: [favourites.html @ a76001535458](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a7600153545897062c645e4d559e8d1f4dbe8ea5/favourites.html).
+Source: [favourites.html @ d80a110affa5](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d80a110affa59b489ade022d8f830436c92d1bb8/favourites.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/favourites.html).

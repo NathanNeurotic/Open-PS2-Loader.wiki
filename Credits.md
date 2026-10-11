@@ -154,6 +154,10 @@ He also contributes to RiptOPL directly: his
 [#733](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/733) brings LUNA's Collection
 cover-art screen to RiptOPL's renderer. Thank you for sharing your work with us.
 
+**Okeanos — POPS UDPFS / BDM-UDPFS Assault**
+
+**[BDM-UDPFS Assault](https://github.com/Okeanos86/BDMAssault/releases)** by **[Okeanos](https://github.com/Okeanos86)** — POPSTARTER-specific BDMA drivers with read-only UDPFS fallback for VCDs, based on israpps' BDM Assault. Credits also belong to krHACKen (POPSTARTER), rickgaiser (UDPFS/UDPRDMA), pcm720 (udpfsd), and the PS2SDK contributors. See [POPS UDPFS setup](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games#pops-udpfs) and the bundled upstream notices.
+
 **saildot4k — BDMA-ATA / exFAT HDD**
 
 Contributor of **BDMA-ATA** (exFAT internal-HDD block-device support via BDMAssault),
@@ -173,7 +177,7 @@ For dedicated **testing, bug reports, and real-hardware feedback** that has repe
 caught issues and shaped fixes across this fork. Hands-on QA on real PS2 hardware is what turns
 a build that compiles into a build that actually works. Credited in the OPL CREDITS file:
 **eliminator1403**, **lucaslmgv**, **AndrewBento**, **AcidReach**, **bodvenomz**,
-**nuno6573**, **Blade1984**, **zackcage6**, and **Aislinn🏳️‍⚧️**.
+**nuno6573**, **Blade1984**, **zackcage6**, **Vapor**, and **Aislinn🏳️‍⚧️**.
 
 **AdityaKumar7209 — Modulo-R1 (folder browsing idea)**
 
@@ -313,7 +317,7 @@ core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games#ember).
 
 Open PS2 Loader, and this fork, are licensed under the
 **Academic Free License version 3.0**. Review the
-[LICENSE](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/7f0c672a8d8d489eff57250cfb4c1519fc21a1b5/LICENSE)
+[LICENSE](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d2c64674ea98259d99fd02745fe846830453f328/LICENSE)
 file in the repository for the full terms.
 
 **Why a fork at all, rather than contributing upstream?**
@@ -329,5 +333,5 @@ is where the community's energy should go for long-term development.
 
 ---
 
-Source: [credits.html @ a76001535458](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a7600153545897062c645e4d559e8d1f4dbe8ea5/credits.html).
+Source: [credits.html @ d80a110affa5](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d80a110affa59b489ade022d8f830436c92d1bb8/credits.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/credits.html).

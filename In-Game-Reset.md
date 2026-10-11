@@ -89,6 +89,13 @@ turns the hook off for that title. If a game misbehaves in a way that started wh
 RiptOPL, this is the mode to try — at the cost of losing IGR for that game. See
 [Per-game Settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Per-Game-Settings).
 
+Fewer games should need it now. IGR used to watch the pad from a **VBLANK interrupt handler**, and merely
+registering one black-screened some games (Fatal Fury: Battle Archives Volume 2), whatever the handler did. It now
+polls the pad from its own low-priority thread, woken by a timer about once a frame, and registers nothing on VBLANK
+(official OPL #1762, ported here). The **RetroAchievements** loader is the exception: its per-frame memory snapshots
+and unlock notice must run inside that interrupt, so it keeps the handler, and the games it upsets still need Mode 6
+there.
+
 ### Under the Neutrino core
 
 **Neutrino has no IGR**
@@ -143,6 +150,10 @@ clicks. The screenshot combination uses **Up**, so it needs no analog mode.
 Try the console power button as a cross-check: if that resets and the pad combination does not, the hook is
 fine and the problem is in the pad half.
 
+**IGR stopped answering in a game that worked on an older build.** Report the title. IGR now polls the pad
+from a low-priority thread (see [When IGR is not available](#limitations)), and a game that never lets
+such a thread run would starve it. The power button does not depend on the pad and is the quickest cross-check.
+
 **Reset takes me somewhere unexpected.** Check **IGR Path** in *Settings → General \& System*. A stale
 path left over from an earlier setup will boot that ELF instead of exiting to the PS2 browser. A USB path that lands
 in the PS2 browser anyway is missing its memory-card drivers — see [Where a reset takes
@@ -155,7 +166,7 @@ normal play can trigger IGR by accident. Set **Mode 6 — Disable IGR** for that
 
 | File | Role |
 | --- | --- |
-| `ee_core/src/padhook.c` | The hook itself: pad pattern matching, the VBLANK interrupt handler, combo dispatch, the IGR thread |
+| `ee_core/src/padhook.c` | The hook itself: pad pattern matching, the polling IGR thread and its one-frame alarm (the VBLANK interrupt handler in RetroAchievements builds only), combo dispatch |
 | `ee_core/include/padhook.h` | The combo constants (`IGR_COMBO_R1_L1_R2_L2`, `IGR_COMBO_START_SELECT`, `IGR_COMBO_R3_L3`, `IGR_COMBO_UP`) |
 | `ee_core/src/cd_igr_rpc.c` | IOP-side reset RPC |
 | `ee_core/src/igs_api.c` | Screenshot capture and BMP writing |
@@ -165,5 +176,5 @@ normal play can trigger IGR by accident. Set **Mode 6 — Disable IGR** for that
 
 ---
 
-Source: [igr.html @ a76001535458](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a7600153545897062c645e4d559e8d1f4dbe8ea5/igr.html).
+Source: [igr.html @ d80a110affa5](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d80a110affa59b489ade022d8f830436c92d1bb8/igr.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/igr.html).

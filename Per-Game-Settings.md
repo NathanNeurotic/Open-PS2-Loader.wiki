@@ -52,11 +52,10 @@ The screen adapts immediately when you change this picker — see
 
 **i UDPBD / UDPFS games always launch through Neutrino**
 
-Network-boot games (UDPBD / UDPFS) have no OPL core backend, so they launch through Neutrino whatever
-this picker says. On the block-device tabs (UDPBD and UDPFS **IMG**) the Loader Core selector is
-locked to **Neutrino** and cannot be changed; on the UDPFS **Files** tab the row stays editable,
-but the launch forces Neutrino anyway. If `neutrino.elf` is missing, OPL warns
-you and returns to the menu — there is no fallback.
+Network-boot games (UDPBD / UDPFS) have no OPL core backend, so they launch through Neutrino.
+The Loader Core selector is locked to **Neutrino** on UDPBD, UDPFS **IMG**, and UDPFS
+**Files** games, including Favorites that resolve back to those sources. If
+`neutrino.elf` is missing, OPL warns you and returns to the menu — there is no fallback.
 
 <a name="neutrino-args-video"></a>
 
@@ -95,7 +94,7 @@ Core is Neutrino. They are greyed under `<OPL>`.
 | 1080i x1 | `-gsm=1080ix1` | Force 1080i |
 | 1080i x2 | `-gsm=1080ix2` | Force 1080i |
 | 1080i x3 | `-gsm=1080ix3` | Force 1080i — the community "1080p impression" setting |
-| Default | *(nothing per-game)* | Removes `$NeutrinoVideo` entirely, so the title follows the global **Settings → Game Launching → Neutrino Video** value |
+| Default | *(nothing per-game)* | Removes `$NeutrinoVideo` entirely, so the title follows the global **Settings → Game Launching → Neutrino Defaults → Neutrino Video** value |
 
 See [Neutrino Core §5](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino#neutrino-video) for the same table with the global
 default explained.
@@ -186,11 +185,12 @@ longer names can be set by editing the `.cfg` file directly.
 ## Cheat Settings
 
 The **Cheat Settings** screen lets you enable or disable PS2RD cheat codes loaded from a
-`.cht` file in the `CHT/` folder. Cheats are applied by OPL's built-in core at
-launch; **this panel is an OPL core feature** and is not available under Neutrino.
+`.cht` file in the `CHT/` folder. It works on **both cores**: OPL's built-in core applies
+the codes itself, and a Neutrino game gets them handed over in `riptopl-cheats.toml`. With the
+Neutrino core only the **PS2RD Cheat Image** row is greyed — Neutrino has no cheat-image support.
 
-If the game's Loader Core is set to Neutrino, opening Cheat Settings displays the message
-*"This setting is not used with the Neutrino core."*
+In **Select Game Cheats** mode the cheats you pick are remembered for that game, by name, and are already
+ticked the next time it launches, on either core.
 
 For the cheat file format and a full how-to, see [Cheats](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Cheats) and the
 [POPStarter cheats reference](https://nathanneurotic.github.io/POPSLoader/cheats.html).
@@ -254,12 +254,12 @@ will be silently ignored at launch.
 | Mode 4 — Skip Videos | **Active** | Greyed (no Neutrino equivalent) |
 | Mode 6 — Disable IGR | **Active** | Greyed (no Neutrino equivalent) |
 | Mode 7 — Fix IOP buffer overrun | Greyed (no OPL effect) | **Active** |
-| Cheats panel | **Active** | Shows "not used with Neutrino core" |
+| Cheats panel | **Active** | **Active** (PS2RD Cheat Image row greyed) |
 | GSM panel | **Active** | Shows "not used with Neutrino core" |
 | PADEMU / Pad Macro panels | **Active** | Shows "not used with Neutrino core" |
 | OSD Language panel | **Active** | Shows "not used with Neutrino core" |
 | VMC panel | **Active** | **Active** (via -mc0/-mc1) |
-| Loader Core selector | **Active** | **Active** (locked for the UDP block devices, SMB and VCD) |
+| Loader Core selector | **Active** where supported | **Active** where supported; locked to Neutrino for UDPFS/UDPBD, and locked away from Neutrino for SMB/HTTP/PS1 |
 
 **i PS1 games**
 
@@ -272,6 +272,12 @@ settings (IGR hotkeys, multi-disc, cheats), see the
 [Ember — the second PS1 core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games#ember). An Ember row's Triangle menu has its own
 **Ember Game Settings** entry for that game's Ember Timing, Dithering, Shading and Controller,
 written to the game's `settings.txt` as soon as you press OK.
+
+<a name="custom-elf-save-recovery"></a>
+
+### A Custom ELF path changed after saving
+
+The config round-trip fix in PR #885 prevents backslashes from multiplying after repeated saves. If an older build already expanded or truncated your Custom ELF value, updating does not reconstruct the original path: re-enter the correct path once, save, reopen the settings and check it remains intact. A white screen alone does not identify this bug; compare the displayed path with the original ELF location.
 
 <a name="save-test-remove"></a>
 
@@ -345,9 +351,5 @@ on the same drive.
 
 ---
 
-Source: [per-game-settings.html @ a76001535458](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a7600153545897062c645e4d559e8d1f4dbe8ea5/per-game-settings.html).
+Source: [per-game-settings.html @ d80a110affa5](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d80a110affa59b489ade022d8f830436c92d1bb8/per-game-settings.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/per-game-settings.html).
-
-## Custom ELF path recovery
-
-PR #885 prevents backslashes multiplying during config save/reload. Previously expanded or truncated paths are not reconstructed automatically: update, re-enter the original Custom ELF path once, save and reopen to check it remains intact. A white screen alone is not proof of this configuration bug.

@@ -273,8 +273,9 @@ How the menu looks: game display, theme, artwork, colours, language, and screen 
 
 | Option | Values | Description |
 | --- | --- | --- |
-| PS2/PS1 Game Display | Both (L3) / Mixed / PS2 / PS1 | *Both (L3)* keeps separate PS2 and PS1 pages toggled with L3. *Mixed* combines them and L3 cycles Mixed / PS2 / PS1. *PS2* or *PS1* shows only that type and fully disables L3. APPS and Favorites use their own rules. The same setting as on PS Emulation Settings. See [PS1 Games](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games). |
+| PS2/PS1 Game Display | Both (L3) / Mixed / PS2 / PS1 | *Both (L3)* keeps separate PS2 and PS1 pages toggled with L3. *Mixed* combines them and L3 cycles Mixed / PS2 / PS1. *PS2* or *PS1* shows only that type and fully disables L3. APPS and Favorites use their own rules. See [PS1 Games](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games). |
 | Applications Display | Mixed / Apps / PS1ELF (L3) | *Mixed* shows every ELF in one APPS list with L3 disabled. *Apps / PS1ELF (L3)* moves titles containing `[PS1]` to a second L3 page; launch behaviour is unchanged. |
+| Show \[PS1\]/\[PS2\] Labels | Off / On | Starts each disc-game row with `[PS1]` or `[PS2]`, which helps in the *Mixed* view. Off by default. Display only: names, sorting, renames and favourites are unchanged, and app and folder rows are never labelled. |
 | Video Mode | Auto / PAL / NTSC / … | Output mode for the **menu**. *Auto* follows the console. The two *FLICKER-FREE* entries at the end of the list send the same 480i/576i signal but read both fields from the same lines, so thin lines and font edges stop strobing on a CRT — at the cost of half the vertical detail. After a change, **hold** Accept to keep the new mode; a tap does nothing, and Back or 10 seconds restores the old one (see [Keeping a new video mode](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Controls#keep-video-mode)). Games use GSM instead; see [GSM Video Modes](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/GSM). |
 | Theme | *installed themes* | Active theme. The default is *Coverflow*. Themes are read from `THM/` on each device. See [Theme Engine](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes). |
 | Coverflow Settings | \[sub-screen\] | See [Coverflow Settings](#coverflow-settings). |
@@ -324,6 +325,7 @@ Tunable live while the Coverflow theme is active. See [Coverflow](https://github
 | Cover Art | Off / On | Loads cover art. When off, no art images are loaded even if present. On by default. |
 | Disc Artwork | Off / On | Shows the theme's disc art: every image keyed on the `ICO` suffix (`<ID>_ICO` in `ART/`), including the theme's own placeholder for it. Turn it off to hide the disc while keeping covers and backgrounds. On by default. |
 | Background Art | Off / On | Shows a game's background image (`<ID>_BG` in `ART/`) when the theme uses one. On by default. |
+| 3D Save Icons | Off / On | Shows a save icon where the theme has a spot for it (both built-in themes do). PS2 titles use the assigned VMC first, then memory cards. PS1 titles read the 2D save icon from POPSTARTER's SLOT0.VMC/SLOT1.VMC or Ember's MC1.vmc/MC2.vmc in the game's save folder; those cards appear after the emulator creates them. Off by default. Themes place it with the [SaveIcon element](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes#saveicon). |
 | Cover Art .tar Archive | Off / On | Also reads art from an `ART/art.tar` archive alongside the loose image files. Off by default. |
 | Art Delay | 0 (Instant) / 2 (Fast) / 5 (Medium) / 8 (Standard) | How many frames the cursor must rest on a title before its art starts loading. *0*, the default, loads straight away; a higher value skips art for titles you scroll past. |
 
@@ -350,12 +352,25 @@ What happens as a game starts, and the global defaults per-game settings fall ba
 | Option | Values | Description |
 | --- | --- | --- |
 | PS2 Logo | Off / On | Shows the PS2 logo before a game, when the disc logo is valid and matches the console's region. On by default. |
-| Default Loader Core | \<OPL\> / Neutrino | Core for games whose per-game *Loader Core* is *Default*. *\<OPL\>* (the default) is the native core; *Neutrino* chains the external `neutrino.elf`. A per-game choice always wins. See [Neutrino Core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino). |
+| Create VMC on First Launch | Off / On | Launching a PS2 game with nothing in VMC slot 1 creates an 8 MB card on the game's own device, named as the VMC screen suggests (every disc of a multi-disc game shares one), assigns it and saves it before the game starts. An existing card of that name is reused; Back during creation cancels the launch. Skips PS1 and app rows, HTTP, and the internal APA HDD under Neutrino. Off by default, because it moves those games' saves off the physical card. See [Virtual Memory Cards](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Virtual-Memory-Cards#assigning). |
+| Default Loader Core | \<OPL\> / Neutrino | Global default only for sources that support both cores. *\<OPL\>* (the default) is the native core; *Neutrino* chains the external `neutrino.elf`. UDPFS / UDPBD always use Neutrino; SMB / HTTP always use \<OPL\>. A per-game choice overrides the global default only where that source supports both. See [Neutrino Core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino). |
+| Neutrino Defaults | \[sub-screen\] | The global Neutrino settings. See [Neutrino Defaults](#neutrino-defaults). |
 | OSD Defaults | \[sub-screen\] | The global [OSD Settings](#osd-settings): the console language, screen size and video mode handed to games that do not set their own. |
 | GSM Defaults (All Games) | \[sub-screen\] | The global GSM settings. See [GSM Video Modes](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/GSM). |
+
+<a name="neutrino-defaults"></a>
+
+### Neutrino Defaults
+
+Opened from Game Launching. Games whose per-game pickers are *Default* follow these, and the arguments here go to every Neutrino launch.
+
+| Option | Values | Description |
+| --- | --- | --- |
 | Neutrino Path | text (full path) | Where `neutrino.elf` is. *\<not set\>* (the default) looks on the active game's device, then `mc0:`/`mc1:`; a path you set is tried first, on any device, and falls back the same way when it is unavailable. Device aliases such as `usb:/`, `ata:/`, `mmce:/`, `hdd:/` and `smb:/` are accepted. For MMCE \+ GameID switching, keep Neutrino on `mmceN:` (or the MMCE Prefix Path), not the same slot's `mcN:`. Replaces the old *Neutrino Device* picker. See [Neutrino Core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino#neutrino-device). |
 | Neutrino Video | Off / 240p / 480p / 1080i x1 / 1080i x2 / 1080i x3 | Default Neutrino `-gsm` video mode for games whose per-game picker is *Default*. Off by default. |
 | Neutrino GSM Compatibility | Off / Type 1 (GSM/OPL) / Type 2 / Type 3 | Field-flipping fix for games that shake or tear under a forced Neutrino video mode: the `:c` half of `-gsm`. Greyed until a Neutrino Video mode is set. Off by default. |
+| Auto Boot ELF (-elf) | Off / On | Passes the game's boot ELF to Neutrino, for example `-elf=cdrom0:\SLUS_123.45;1`, so Neutrino can find a per-title config. On by default; a Boot ELF you set in the arguments takes precedence. See [Neutrino Core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino#launch-args). |
+| Show Launch Arguments | Off / On | Just before a Neutrino launch hands over, shows every argument Neutrino will receive. **Accept** launches; **Back** stays in the menu. Auto Loading never asks. Off by default. See [Neutrino Core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino#show-args). |
 | Neutrino Advanced Arguments | \[sub-screen\] | The structured global Neutrino arguments editor. These apply to every Neutrino game; per-game arguments add on top. Prefix a flag with `$` to disable it without deleting it. See [Neutrino Core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino). |
 
 **Neutrino Path spellings and upgrades**
@@ -393,7 +408,6 @@ PS1 games: both cores (POPSTARTER and Ember), the PS1 list, and the BDMA driver 
 
 | Option | Values | Description |
 | --- | --- | --- |
-| PS2/PS1 Game Display | Both (L3) / Mixed / PS2 / PS1 | The same setting as on [Interface](#display-settings). |
 | POPSTARTER.ELF Path | text (full path) | Where `POPSTARTER.ELF` is. *\<not set\>* (the default) looks in the VCD's own `POPS` folder, then `mc0:`/`mc1:`; APA HDD VCDs use `__common/POPS`. A path you set is tried first, on any device, and falls back the same way when it is unavailable. The editor takes the whole path. Replaces the old *POPSTARTER.ELF Device* picker, whose device choice becomes the matching path when you upgrade. SMB PS1 VCDs also use an `SB.<name>.ELF` selector. |
 | RetroGEM Game ID | Off / On | Draws the game-ID barcode read by Pixel FX / RetroGEM / PS2Digital when a PS1 VCD launches. On by default. |
 | Ember Display Mode | Default / 240p / 480i / 480p | Output mode Ember uses, written to `settings.txt` in the launching device's `EMBER` folder. *480p* needs component or HDMI (composite shows no picture), so choosing it asks first. RiptOPL used to label 480i as "480p"; it has always written 480i. |
@@ -440,9 +454,9 @@ Opened from PS Emulation Settings or Interface.
 
 | Option | Values | Description |
 | --- | --- | --- |
-| Sound Effects | Off / On | UI navigation sound effects. On by default in RiptOPL. |
-| Boot Sound | Off / On | Plays a sound when RiptOPL starts. On by default in RiptOPL. |
-| Background Music | Off / On | Streams background music. On by default, and silent unless a music file is found (see below). |
+| Sound Effects | Off / On | UI navigation sound effects. Off by default, as in stock OPL. |
+| Boot Sound | Off / On | Plays a sound when RiptOPL starts. Off by default. |
+| Background Music | Off / On | Streams background music. Off by default; when on, it stays silent unless a music file is found (see below). |
 | Sound Effects Volume | 0–100 | Volume of UI sound effects. |
 | Boot Sound Volume | 0–100 | Volume of the boot sound. |
 | Background Music Volume | 0–100 | Volume of background music. |
@@ -507,8 +521,9 @@ Press **Triangle** on a game to open its menu. Each screen is documented in full
 
 OPL-only features are unavailable when a game is set to use the Neutrino core. In the per-game
 **Game Settings** screen the following are greyed (shown with a *"Not used with Neutrino"*
-hint): Modes 4 and 6 (Skip Videos and Disable IGR), and the Configure GSM, Cheat
-Settings and Controller Emulation / Controller Macros screens. Modes 1/2/3/5 stay active because they map
+hint): Modes 4 and 6 (Skip Videos and Disable IGR), and the Configure GSM and Controller Emulation /
+Controller Macros screens. Cheat Settings stays: Neutrino runs cheats too, and only its PS2RD Cheat
+Image row is greyed. Modes 1/2/3/5 stay active because they map
 directly to Neutrino's `-gc=` flag. Mode 7 is Neutrino-only and is available (passes
 `-gc=7` to Neutrino). DMA Mode, Game ID, Custom ELF, and VMC settings remain active regardless
 of core. See [Per-game Settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Per-Game-Settings).
@@ -519,5 +534,5 @@ of core. See [Per-game Settings](https://github.com/NathanNeurotic/Open-PS2-Load
 
 ---
 
-Source: [settings.html @ a76001535458](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a7600153545897062c645e4d559e8d1f4dbe8ea5/settings.html).
+Source: [settings.html @ d80a110affa5](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d80a110affa59b489ade022d8f830436c92d1bb8/settings.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/settings.html).

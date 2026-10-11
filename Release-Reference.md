@@ -23,7 +23,7 @@ archives by purpose (RA, DEBUG and language packs are listed when produced):
 | `RIPTOPL-<version>-src.zip` | Source snapshot to rebuild this exact commit. |
 | `RIPTOPL-LANGS-*.zip` | Extra UI language files (`.lng` + non-Latin fonts) — copy into your OPL folder. |
 | `RIPTOPL-VARIANTS-*.zip` | Alternate build configs across the moving and pinned ps2dev flavours; the normalizer also adds one ready-made DualSense (`DUALSENSE=1`) loader for each available official flavour. |
-| `RIPTOPL-RetroAchievements-*.zip` | **Complete RetroAchievements install kit.** `APPS/APP_RIPTOPL-RA/RIPTOPL-RA.ELF`, `ART/RIPTOPL-RA.ELF_*.png`, and `APP_RIPTOPL-RA.psu` mirror the standard layout with distinct RA names. The PSU contains only the direct files in `APP_RIPTOPL-RA`. The installable app prefers the `-OFFICIALROLLING` `PADEMU=1` build (the same loader as `RIPTOPL-RA.ELF`), then falls back to the ps2dev builds in this order: pinned `PADEMU=1`, `ps2dev:latest` `PADEMU=1`, pinned `PADEMU=0`, `ps2dev:latest` `PADEMU=0`; labelled RA ELF folders remain for comparisons. It also contains `POPS/`, `EMBER/`, `neutrino/`, the five standard shortcuts and `xeRAbora.url`. PC client: [xeRAbora GitHub](https://github.com/hacan359/xerabora) · [required v0.1.0-alpha.10 download](https://github.com/hacan359/xerabora/releases/tag/v0.1.0-alpha.10). RA telemetry has run on one console from MMCE and USB, but most launch paths still need hardware validation; see [docs/RETROACHIEVEMENTS.md](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/RetroAchievements-Reference). |
+| `RIPTOPL-RetroAchievements-*.zip` | **Complete RetroAchievements install kit.** `APPS/APP_RIPTOPL-RA/RIPTOPL-RA.ELF`, `ART/RIPTOPL-RA.ELF_*.png`, and `APP_RIPTOPL-RA.psu` mirror the standard layout with distinct RA names. The PSU contains only the direct files in `APP_RIPTOPL-RA`. The installable app prefers the `-OFFICIALROLLING` `PADEMU=1` build (the same loader as `RIPTOPL-RA.ELF`), then falls back to the ps2dev builds in this order: pinned `PADEMU=1`, `ps2dev:latest` `PADEMU=1`, pinned `PADEMU=0`, `ps2dev:latest` `PADEMU=0`; labelled RA ELF folders remain for comparisons. It also contains `POPS/`, `EMBER/`, `neutrino/`, the five standard shortcuts and `xeRAbora.url`. PC client: [xeRAbora GitHub](https://github.com/hacan359/xerabora) · [required v0.1.0-alpha.15 download](https://github.com/hacan359/xerabora/releases/tag/v0.1.0-alpha.15). RA telemetry has run on one console from MMCE and USB, but most launch paths still need hardware validation; see [docs/RETROACHIEVEMENTS.md](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/RetroAchievements-Reference). |
 | `RIPTOPL-DEBUG-*.zip` | Diagnostic builds across the moving and pinned ps2dev flavours, when produced. |
 
 To install on a memory card, import the matching `.psu` with a PS2 save manager. For other
@@ -43,7 +43,7 @@ runtime write.
 
 The `.psu` format and independent package check use the CC0
 [PSUManager core by techwritescode](https://git.techwritescode.dev/techwritescode/PSUManager),
-preserved with its license in [third_party/PSUManager](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/7f0c672a8d8d489eff57250cfb4c1519fc21a1b5/third_party/PSUManager/README.md).
+preserved with its license in [third_party/PSUManager](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d2c64674ea98259d99fd02745fe846830453f328/third_party/PSUManager/README.md).
 The core is release-host tooling and does not enter the installable packages.
 
 Apart from the single stable-named `RIPTOPL.ELF` above, the final GitHub release intentionally has
@@ -53,13 +53,18 @@ checksums remain in the workflow log/immutable MEGA archive rather than beside t
 The permanent MEGA archive keeps the versioned `…-OFFICIALROLLING.ELF` rather than the stable copy,
 since the two are byte-identical and only the versioned name identifies what it is.
 
-The current UI presents the same **PS2/PS1 Game Display** setting on Interface and PS Emulation:
+The current UI presents the **PS2/PS1 Game Display** setting on Interface:
 **Both (L3)** switches separate device libraries; **Mixed** combines them and L3 cycles
 Mixed → PS2 → PS1; **PS2** and **PS1** lock one library and make L3 fully inert. APPS is independent:
 it can remain one Mixed ELF list or split Apps / `[PS1]`-titled ELFs across L3. Favorites is also
 independent and always cycles **All in One → PS2 → PS1 → ELF**. Returning from Start/Settings retains
 the page the user paused on. UDPFS and UDPBD PS1 views publish Ember titles only because POPSTARTER
-cannot restore those network transports after its IOP reset. Confirming Network Settings now applies
+does not inherit those live mounts after its IOP reset. POPS UDPFS instead uses
+Okeanos’s [BDM-UDPFS Assault](https://github.com/Okeanos86/BDMAssault/releases):
+`POPS/usbd.irx.udpfs`, `POPS/usbhdfsd.irx.udpfs`, `POPS/IPCONFIG.DAT` and
+`POPS/UDPFSCONFIG.DAT` provide the manual USB-first, read-only UDPFS VCD workflow.
+See [setup and credits](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Reference#pops-udpfs-with-bdm-udpfs-assault); automatic network VCD
+enumeration/equip is a separate integration step. Confirming Network Settings now applies
 the current values and reconnects immediately; Select / Refresh retries a failed network page.
 
 `<version>` is the `ps2dev:latest` build's `git describe` (e.g. `v1.2.0-Beta-2562-c553567`); each
@@ -135,7 +140,7 @@ whether the bleeding-edge build succeeded.
 
 ## How it updates
 
-[`.github/workflows/rolling-release.yml`](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/7f0c672a8d8d489eff57250cfb4c1519fc21a1b5/.github/workflows/rolling-release.yml):
+[`.github/workflows/rolling-release.yml`](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d2c64674ea98259d99fd02745fe846830453f328/.github/workflows/rolling-release.yml):
 
 - Triggers on every push to `rebuild/main` (updates `rolling`), on every `v*` **tag** push (cuts a
   curated per-version release with identical packaging), and on manual **Run workflow** (workflow_dispatch).
@@ -182,4 +187,4 @@ Both installable ZIPs require a usable `neutrino/` bundle; a failed download or 
 
 ---
 
-Source: [ROLLING_RELEASE.md @ 7f0c672a8d8d](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/7f0c672a8d8d489eff57250cfb4c1519fc21a1b5/ROLLING_RELEASE.md).
+Source: [ROLLING_RELEASE.md @ d2c64674ea98](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d2c64674ea98259d99fd02745fe846830453f328/ROLLING_RELEASE.md).

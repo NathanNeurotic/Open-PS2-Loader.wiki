@@ -67,6 +67,15 @@ If no custom VMC name has been assigned, the action button reads **Use Generic**
 
 Return to Game Settings and save. The VMC assignment is written to the per-game config and takes effect on the next launch of that game.
 
+**Or let the first launch do it**
+
+With [Settings → Game Launching → Create VMC on First Launch](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Settings#game-launching) on (it is off
+by default), launching a PS2 game with nothing in VMC slot 1 does these steps for you: it creates an 8 MB card on the
+game's own device, named as the VMC screen would suggest (every disc of a multi-disc game shares one), assigns it to
+slot 1 and saves the game's config before the game starts. An existing card with that name is reused, and Back during
+creation cancels the launch. PS1 and app rows, HTTP, and the internal APA HDD under Neutrino are skipped. Turning it on
+moves those games' saves off the physical memory card.
+
 <a name="configure-vmc-screen"></a>
 
 ## The Configure VMC screen
@@ -94,21 +103,39 @@ When you press **Create** (or **Modify**), OPL loads the `genvmc` IOP module and
 
 Once the progress bar reaches 100% the button label changes to **OK**. Pressing OK confirms the new or updated VMC and returns you to the VMC slot picker.
 
+<a name="creation-recovery"></a>
+
+## Recover from a failed VMC creation
+
+Before deleting, resizing or recreating any card that may contain saves, back up its `VMC/<name>.bin` file. Deleting a VMC deletes its saves; recreating one is not a safe first diagnostic.
+
+Separate an actual creation failure (format/write error, unfinished progress or missing file) from a completed card that receives a layout warning. Check the destination path, free space, device connection and whether the share is writable. A full console restart can clear a stuck creation session, but does not change a file's on-disk fragmentation.
+
+Report the card size, selected game core, filesystem, exact error and stage, and whether the same unchanged card works after a full restart. For Neutrino, record a fragment-budget or file-open failure separately from a native single-fragment warning. See [the bug-report checklist](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Troubleshooting#report-details); include VMC and PADEMU state.
+
 <a name="fragmentation"></a>
 
-## Fragmentation warning
+## Creation errors and fragmentation warnings
 
-VMC images on FAT32 or exFAT drives can become fragmented if the file was not written contiguously. OPL checks for fragmentation at launch time. If the assigned VMC file is fragmented, you will see:
+Creating a valid card image and placing it in a layout the launch core can use are separate steps. A newly created 8 MB file can occupy multiple extents even when the drive has plenty of free space. Free space alone does not prove contiguity.
+
+For the native OPL core on FAT32/exFAT BDM storage, VMC writes use a contiguous sector range. RiptOPL checks the layout before enabling the card. A fragmentation prompt offers to launch with the physical memory card instead; declining returns to the menu. Do not bypass this check.
 
 ```
 VMC %s file is fragmented. Continue with Memory Card in slot %d?
 ```
 
-Answering **Yes** allows the game to launch using the physical Memory Card in that slot instead. To resolve fragmentation permanently, delete the VMC image and recreate it on a freshly formatted or less-full drive, or copy the image off the drive and back again after the drive has been defragmented.
+On MMCE, unsupported filesystem queries previously produced a false creation-time fragmentation warning. [PR #877](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/877) distinguishes unsupported queries from a definite layout result. It does not establish that USB or internal exFAT reports have the same cause.
 
-**HDD VMC fragmentation**
+**Preserve your saves**
 
-VMC images on an internal APA/PFS HDD are stored inside the PFS filesystem and are not subject to FAT-style fragmentation — the fragmentation warning will not appear for HDD-based VMCs.
+Back up an existing VMC before changing its allocation or recreating it. Modify/reformat can destroy saves. Copying a backup back to the drive can change its layout, but does not guarantee a contiguous allocation; verify before use. Do not delete your only saved copy to try a different allocation.
+
+**APA/PFS HDD:** the native HDD VMC driver has its own bounded inode/block mapping. It can also display a fragmentation warning when that mapping cannot be obtained; APA is not exempt from allocation limits. Internal exFAT HDD uses the BDM path instead.
+
+**Neutrino:** its BDM mapping can use multiple extents, with a shared 64-fragment budget across the game and memory-card files in the bundled runtime. A native OPL contiguity warning and a Neutrino fragment-budget failure are different checks. Record the selected core and the exact point where the error appears.
+
+For a creation failure, record the error text/code, whether progress completed, whether the file remains, PS2 model, RiptOPL version, loader/device, FAT32/exFAT/APA filesystem, changed settings, VMC and PADEMU state. Include whether the same card works after a retry or only until reboot. See [VMC troubleshooting](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Troubleshooting#vmc-errors).
 
 <a name="access-errors"></a>
 
@@ -137,8 +164,7 @@ When a game is launched via [Neutrino](https://github.com/NathanNeurotic/Open-PS
 **Rules that follow from Neutrino's design:** the `.bin` must already exist —
 Neutrino opens it read-write with no create and *aborts the whole boot* if it can't, which is
 why RiptOPL creates cards at config time (per-game VMC menu) and verifies at launch, skipping a
-missing card with a warning instead of black-screening. Upstream caveats (Neutrino's
-`mc_emu`, as of mid-2026): only **port 1 (`-mc0`)** is actually
+missing card with a warning instead of black-screening. Bundled-runtime caveats ([Neutrino's `mc_emu` at `7be8de2`](https://github.com/rickgaiser/neutrino/blob/7be8de2/iop/mc_emu/src/mcemu_var.c)): only **port 1 (`-mc0`)** is actually
 emulated — `-mc1` is accepted but the second port stays inactive — and the advertised
 card geometry is hardcoded (≈ the first 4 MB of the image is addressed). Prefer slot 1 and
 8 MB cards for predictable results.
@@ -163,7 +189,7 @@ VMC image files are plain binary files and are not tied to any particular OPL bu
 
 **Can I use a real Memory Card dump as a VMC?**
 
-In principle, a raw Memory Card dump in the correct PS2 format (valid superblock, matching size) should work as a VMC image — but this depends on how the dump was made. Tools that produce a bit-for-bit dump of the card's flash layout are compatible. Dumps made by software that reconstructs a logical filesystem may not match the expected superblock format that OPL validates. The safest approach is to create a fresh VMC in OPL and use a save manager (such as MyMC or OPL itself via the built-in transfer feature, if available) to copy individual saves into it.
+In principle, a raw Memory Card dump in the correct PS2 format (valid superblock, matching size) should work as a VMC image — but this depends on how the dump was made. The image must contain 512-byte data pages without the physical card's ECC/spare bytes; a raw flash dump including those bytes is not directly compatible. Dumps made by software that reconstructs a logical filesystem may not match the expected superblock format that OPL validates. The safest approach is to create a fresh VMC in OPL and use a save manager (such as MyMC with a supported PS2 card image) to copy individual saves into it.
 
 
 
@@ -173,9 +199,5 @@ Yes. Because the Name field is free-form, you can type the same filename for mul
 
 ---
 
-Source: [vmc.html @ a76001535458](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a7600153545897062c645e4d559e8d1f4dbe8ea5/vmc.html).
+Source: [vmc.html @ d80a110affa5](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d80a110affa59b489ade022d8f830436c92d1bb8/vmc.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/vmc.html).
-
-## Failed creation versus layout warnings
-
-Back up VMC/name.bin before deleting, resizing or recreating it. A creation error, unfinished progress or missing file differs from a completed card with a layout warning. Check path, writable access, space and connection. A console restart can clear a stuck creation session but cannot defragment an existing card. Native single-extent requirements and Neutrino's shared extent budget differ. Report card size, core, filesystem, exact error/stage, VMC/PADEMU state and whether the same unchanged file works after restart.

@@ -72,4 +72,4 @@ confirmation still pending.
 
 ---
 
-Source: [docs/MX4SIO.md @ 7f0c672a8d8d](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/7f0c672a8d8d489eff57250cfb4c1519fc21a1b5/docs/MX4SIO.md).
+Source: [docs/MX4SIO.md @ d2c64674ea98](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d2c64674ea98259d99fd02745fe846830453f328/docs/MX4SIO.md).

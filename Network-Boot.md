@@ -28,14 +28,9 @@ PC-side server. Pick a protocol only when you have those pieces in place. Local 
 | **UDPBD** | SUDPBDv2 | a served disk image mounted as `massN:` | [PS2 Servers](https://github.com/NathanNeurotic/PS2-Servers) (recommended) / `udpbd-server` | Neutrino only |
 | **HTTP** | HTTP byte ranges | games.csv catalog and ISO streams | Server meeting the [client profile](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/HTTP) | OPL core; hardware validation pending |
 
-**PS1 over UDP: Ember only**
+**POPS UDPFS and Ember network libraries**
 
-UDPFS and UDPBD now expose the same PS1 page as other game devices, but their scan is deliberately
-limited to **Ember** folders under `EMBER/games/`. Ember performs no IOP reset and inherits
-the live `udpfs:` or `massN:` network mount. POPSTARTER resets the IOP and cannot
-restore either transport, so `POPS/*.VCD` rows are not listed on these two pages.
-**Both (L3)** reaches this Ember-only PS1 view via L3; **Mixed** combines those Ember rows with
-PS2 titles and cycles Mixed / PS2 / PS1; **PS1** pins it directly.
+RiptOPL’s UDPFS/UDPBD pages currently enumerate Ember folders. **POPSTARTER can read VCDs over UDPFS** using [Okeanos’s BDM-UDPFS Assault](https://github.com/Okeanos86/BDMAssault/releases): USB is tried first, then the same VCD path is read from the server. Other POPS files remain on USB. See [manual setup, supplied files and credits](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games#pops-udpfs). This separate driver survives POPSTARTER’s IOP reset; automatic network VCD enumeration/equip remains a separate integration step. UDPBD is outside this driver’s scope.
 
 **Apply and retry without leaving the page**
 
@@ -86,11 +81,19 @@ it mandates packet signing that this tree does not implement.
 An SMBv1-only server lists **nothing** under **SMB2**. If your share stops listing after you
 switch to SMB2, switch back to SMBv1 or point RiptOPL at a server that speaks SMB2.
 
+<a name="saved-protocol-switching"></a>
+
+## Switching protocols with saved settings
+
+UDPFS remembers its own Files/IMG choice independently of UDPBD, which always uses IMG. Switching to UDPBD and back should restore your previous UDPFS choice; a fresh configuration defaults to Files. Set Access on the Network page and make sure the PC server serves the matching folder or disk image.
+
+Once a network driver has loaded, changing its protocol or UDPFS Access requires a restart. If restarting the application leaves the old connection active or the new protocol unavailable, fully restart the console and relaunch RiptOPL with the saved settings. Deleting your configuration is not the normal way to apply a protocol change. For a report, record both the old and new protocol, UDPFS Access, whether you restarted the application or console, and the server version.
+
 <a name="udpfs-vs-udpfsbd"></a>
 
 ## Access — Files vs IMG
 
-The **Access** row is on **Settings > Network**, not Game Sources, but it is only free to change while
+The **Access** row is on **Settings → Network**, alongside Protocol. Game Sources shows Connectivity and Protocol, but no Access row. Access is only free to change while
 **Protocol** \= **UDPFS** — under SMB it is value-locked to **Files** and under UDPBD to
 **IMG**, greyed in both cases. Its two values are **Files** (default) and **IMG**.
 They are the **same UDPFS protocol** in two shapes: Files is
@@ -395,9 +398,5 @@ the OPL built-in core and does not require Neutrino).
 
 ---
 
-Source: [network-boot.html @ a76001535458](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a7600153545897062c645e4d559e8d1f4dbe8ea5/network-boot.html).
+Source: [network-boot.html @ d80a110affa5](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d80a110affa59b489ade022d8f830436c92d1bb8/network-boot.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/network-boot.html).
-
-## Saved protocol changes
-
-UDPFS keeps its Files/IMG preference separately from UDPBD's fixed IMG mode. Set Access on Settings > Network and match the server's folder/image mode. Switching an already loaded driver needs a restart; if an application restart retains the old connection, fully restart the console with the saved configuration. Deleting the config is not the normal apply procedure. Report old/new protocol, Access, application versus console restart, and server version.

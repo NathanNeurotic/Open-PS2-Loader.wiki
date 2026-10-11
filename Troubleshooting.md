@@ -244,8 +244,7 @@ POPSTARTER's built-in path handles ordinary USB FAT32; the other supported block
 
 **i UDPFS / UDPBD are Ember-only PS1 pages**
 
-No VCD rows on either network page is expected, not a failed scan. POPSTARTER cannot restore those
-connections after its IOP reset; Ember inherits the live mount, so only Ember titles are listed.
+The network-page scanner currently enumerates Ember. For POPSTARTER VCD reads over UDPFS, use [Okeanos’s BDM-UDPFS Assault setup](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games#pops-udpfs): install the matching memory-card pair, keep other POPS files and configs on USB, and check uppercase `.VCD` paths and the server subnet. This pair does not support UDPBD. Automatic network VCD enumeration/equip is a separate integration step.
 
 **i Favorites always has four views**
 
@@ -305,7 +304,87 @@ Boot combos only. For every button RiptOPL responds to — the game list, menus,
 
 - [Bug report thread Report game-specific compatibility issues](https://www.psx-place.com/threads/open-ps2-loader-game-bug-reports.19401/)
 
+<a name="vmc-errors"></a>
+
+## VMC creation or layout errors
+
+1. Back up any existing card. Record the exact error text and whether it appears during creation, after progress finishes, or during launch.
+2. Check that the game's device has a writable `VMC/` directory and enough space. For network cards, verify the server/share allows writes.
+3. Use the current rolling release before comparing MMCE behavior; its unsupported-query fix does not prove that a USB card is contiguous.
+4. Record the core (OPL or Neutrino), transport and filesystem. Native BDM VMC needs contiguous storage; Neutrino's game and card mappings share a fragment budget. See [VMC layout checks](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Virtual-Memory-Cards#fragmentation).
+5. If retrying changes the result, include the before/after error, card filename and whether reboot brings it back. Avoid recreating a card containing the only copy of your saves.
+
+<a name="report-details"></a>
+
+## Details to include in a bug report
+
+```
+PS2 MODEL:
+OPL VERSION:
+LOADER (MMCE, HDD, SMB, UDPFS, ETC):
+CORE (OPL / Neutrino / POPSTARTER / Ember):
+FILESYSTEM:
+SETTINGS CHANGED:
+VMC ENABLED/DISABLED:
+PADEMU ENABLED/DISABLED:
+EXACT ERROR AND REPRODUCTION STEPS:
+```
+
+Report a RiptOPL UI, configuration or handoff regression in [RiptOPL's tracker](https://github.com/NathanNeurotic/Open-PS2-Loader/issues). If the game failure also reproduces in standalone Neutrino with the same arguments and files, report it to [Neutrino](https://github.com/rickgaiser/neutrino/issues) and link the related report. Include a known-good version comparison when available; a black screen alone does not identify the responsible component.
+
+<a name="setup-setup-questions-and-reporting-launch-failures"></a>
+
+## Setup questions and reporting launch failures
+
+<a name="setup-which-build-should-i-download"></a>
+
+## Which build should I download?
+
+The ready-to-copy app and the unsuffixed standalone release ELF deliberately prefer **OFFICIALROLLING** when available. **PS2DEVPINNED** is the recommended conservative comparison build because its toolchain is pinned. These are different policies: the package default is not a claim that a moving SDK is the most reproducible choice.
+
+Use a named flavour from the same release when comparing behavior. Record its complete suffix; a successful build does not prove that it boots on your console. Keep the disk, configuration and selected core unchanged during a comparison. A failure in one flavour is evidence to investigate, not proof by itself of an SDK defect.
+
+<a name="setup-does-browser-mean-the-memory-card-browser"></a>
+
+## Does Browser mean the memory-card browser?
+
+Exiting to **Browser** hands control to the PS2's **OSDSYS** system interface. Seeing OSDSYS is expected. The eventual screen also depends on the console's installed boot/menu modifications. This option does not launch wLaunchELF's file browser. If you want a particular homebrew menu, configure its ELF as the exit target instead.
+
+<a name="setup-why-is-another-language-unavailable"></a>
+
+## Why is another language unavailable?
+
+English is built in. Other menu languages need the matching `lang_*.lng` files and, when required, their fonts on an enabled, readable source. Keep the language pack aligned with your build: older packs can lack new strings, which fall back to English. Apply the interface language and save settings to retain it across boots. This is separate from a game's language setting and the console's OSDSYS language.
+
+<a name="setup-neutrino-worked-then-returned-to-osdsys"></a>
+
+## Neutrino worked, then returned to OSDSYS
+
+Follow [the complete Neutrino installation and path guide](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino). RiptOPL may remain in `APPS/`; moving its own folder to the card root is not a general fix. An explicit Neutrino path must point to an ELF accompanied by its complete installation.
+
+Record the exact build, game, game device, Neutrino installation path/version, selected core, VMC state and forced video setting. Include any displayed error and whether failure occurs before or after Neutrino takes control. Compare with forced video off and physical memory cards only after recording the original settings. A reset alone cannot distinguish an ELF handoff problem, runtime module failure, game incompatibility or unsupported launch option.
+
+<a name="setup-more-noise-at-startup"></a>
+
+## More noise at startup
+
+Enabling an internal HDD source can initialize and spin up the disk even if another source is the startup page. Describe whether the noise comes from the HDD, optical drive or fan, and which sources are enabled. A report of increased noise alone does not identify a software regression or justify changing disk power behavior.
+
+<a name="setup-what-do-neutrinos-1080i-x1-x2-and-x3-mean"></a>
+
+## What do Neutrino's 1080i x1, x2 and x3 mean?
+
+All three select **1080i output**. They change the display scaling, rather than making the game render at a new resolution or frame rate. In Neutrino's scaling code, the nominal horizontal mapping uses factors of 1, 2 and 3 respectively (640, 1280 and 1920 relative to its 640-wide baseline); x1 also halves its target framebuffer/display height before calculating the scaling. These numbers describe the output mapping, not newly rendered game detail. The result depends on the game's framebuffer/field mode and your display's handling of interlaced output.
+
+Start with forced video **Off** when diagnosing a launch or display failure, and choose a preset per game after establishing a working baseline. x3 is not a 1080p mode and is not universally the best choice. See [Neutrino's scaling implementation](https://github.com/ps2max32/neutrino/blob/7be8de2798c99af433c91993e021746a54d6800d/ee/ee_core/src/gsm_api.c).
+
+<a name="setup-riptopl-neutrino-and-other-frontends"></a>
+
+## RiptOPL, Neutrino and other frontends
+
+Neutrino is a game-loading core; RiptOPL can launch it or use OPL's native core. LUNA is another frontend for Neutrino. Choosing a frontend and choosing a core are separate decisions. Consult each project's own release and supported-device documentation before moving a working setup; a different frontend is not automatically a fix for a storage or runtime problem.
+
 ---
 
-Source: [troubleshooting.html @ a76001535458](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a7600153545897062c645e4d559e8d1f4dbe8ea5/troubleshooting.html).
+Source: [troubleshooting.html @ d80a110affa5](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d80a110affa59b489ade022d8f830436c92d1bb8/troubleshooting.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/troubleshooting.html).

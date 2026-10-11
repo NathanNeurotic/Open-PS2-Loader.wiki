@@ -69,6 +69,15 @@ On the console, set **Network Connectivity** to **Manual** or **Auto** in **Game
 Use **Test** before saving. It tells you which part failed — unreachable, catalog missing, catalog
 unreadable, or the server not returning the exact bytes asked for — rather than one generic error.
 
+**Quick start: actually launching a game**
+
+1. Once **Test HTTP server** passes with a non-empty catalog, save or leave Settings with the HTTP values active.
+2. Open the **HTTP Games** page from the main menu. With Network Connectivity on **Manual**, opening the page starts the connection; **Auto** starts it at boot.
+3. Pick a catalog title and launch it normally. HTTP always uses RiptOPL's native **\<OPL\>** core; the global **Default Loader Core** does not turn HTTP into a Neutrino launch.
+4. If the page is empty, re-run **Test HTTP server**. A successful empty-catalog test proves the server is reachable, but gives the menu no game to list.
+
+The server does not need a writable share. The menu reads `games.csv`; the in-game HTTP driver then requests ISO sectors with HTTP byte ranges.
+
 An empty catalog is a valid answer, and Test says so plainly: it proves the server is there, and
 proves nothing at all about whether byte ranges work.
 
@@ -216,5 +225,5 @@ then reports a disc error. It will not sit there reconnecting forever.
 
 ---
 
-Source: [http.html @ a76001535458](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a7600153545897062c645e4d559e8d1f4dbe8ea5/http.html).
+Source: [http.html @ d80a110affa5](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d80a110affa59b489ade022d8f830436c92d1bb8/http.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/http.html).

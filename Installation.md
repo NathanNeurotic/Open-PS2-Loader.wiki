@@ -38,7 +38,7 @@ release carries a loose [`RIPTOPL.ELF`](https://github.com/NathanNeurotic/Open-P
 (the `-OFFICIALROLLING` flavour) whose filename and link never change. Download it and
 overwrite the `RIPTOPL.ELF` you already have — `POPS/`, `EMBER/`,
 `neutrino/` and your settings stay where they are. Use the full package instead if you
-want a pinned flavour, or if any of those companion folders are missing.
+want a pinned flavour, if companion folders are missing, or if the release notes announce updated companion cores or modules. Replacing only the loader does not update an existing Neutrino or Ember installation. Back up your configuration and save cards before updating; do not overwrite them with unrelated package defaults.
 
 **What is inside the installable zip?**
 
@@ -51,7 +51,7 @@ The `RIPTOPL-<version>.zip` package contains:
 - `APPS/APP_RIPTOPL-OFFICIALPINNED/RIPTOPL.ELF` — #2 recommended official pinned control.
 - `APPS/APP_RIPTOPL-PS2DEVROLLING/RIPTOPL.ELF` — #3 moving `ps2dev:latest` canary and the required-to-compile flavour.
 - `APPS/APP_RIPTOPL-OFFICIALROLLING/RIPTOPL.ELF` — #4 moving official `ps2homebrew:main` canary. Each of these four labelled folders is a complete alternate app folder, with the same set of icon and metadata files as the ready app.
-- `POPS/` — the single canonical release folder for POPSTARTER support. It contains `POPSTARTER.ELF`, the SMB externals, `PATCH_5.BIN`, and every loose BDMA `usbd.irx.*` / `usbhdfsd.irx.*` pair, including `.ilink`. No BDMA pair is embedded in `RIPTOPL.ELF`, and there is no duplicate release-root `POPSTARTER/` folder. Only `POPS.ELF` — Sony's PS1 emulator — is not distributed here.
+- `POPS/` — the single canonical release folder for POPSTARTER support. It contains `POPSTARTER.ELF`, the SMB externals, `PATCH_5.BIN`, and every loose BDMA `usbd.irx.*` / `usbhdfsd.irx.*` pair, including `.ilink` and Okeanos’s `.udpfs` pair, plus optional `IPCONFIG.DAT` / `UDPFSCONFIG.DAT` examples and upstream notices. See [POPS UDPFS setup](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games#pops-udpfs). No BDMA pair is embedded in `RIPTOPL.ELF`, and there is no duplicate release-root `POPSTARTER/` folder. Only `POPS.ELF` — Sony's PS1 emulator — is not distributed here.
 - `EMBER/` — the bundled external Ember PS1 core, unmodified and ready for the user-supplied BIOS and games.
 - `neutrino/` — the bundled Neutrino external core, shipped extracted as a drag-and-drop folder (`neutrino.elf` \+ `config/` \+ `modules/`) used by per-game Neutrino launching and **network boot (UDPBD/UDPFS)** (pre-populated with the UDPFS config). Copy the **whole folder** to a resolver location. Ordinary non-MMCE setups may use `mc0:/neutrino/` or `mc1:/neutrino/`; for MMCE games using GameID card switching, use the MMCE game device instead (`mmceN:/neutrino/`, or under its Prefix Path). No separate download is needed.
 - Five `.url` shortcuts — [PS2-Servers](https://github.com/NathanNeurotic/PS2-Servers), [udpfs-server](https://github.com/YouKnow-sys/udpfs-server), [OrbitPS2 Manager](https://github.com/Luden02/OrbitPS2-Manager), [OPL PS1 AIO Converter GUI](https://github.com/shaanhomebrew-cloud/OPL-PS1-AIO-Converter-GUI), and [PS2RD CHT Manager](https://github.com/TheRealNextria/PS2RD-CHT-Manager). These are links to the maintained external tools; the tools themselves are not embedded in the RiptOPL package.
@@ -138,9 +138,9 @@ Unlike upstream OPL — which ships with most features off and expects you to en
 | Cover Art | ON | Interface → Artwork Settings |
 | Notifications (popups) | ON | Interface |
 | PS2 Logo | ON | Game Launching |
-| Sound effects (SFX) | ON (volume 90\) | Audio Settings |
-| Boot sound | ON (volume 90\) | Audio Settings |
-| BGM (background music) | ON (volume 90\) | Audio Settings |
+| Sound effects (SFX) | OFF (volume 90\) | Audio Settings |
+| Boot sound | OFF (volume 90\) | Audio Settings |
+| BGM (background music) | OFF (volume 90\) | Audio Settings |
 | USB, iLink, MX4SIO, Internal HDD (exFAT) | OFF | Game Sources |
 | Every start mode (HDD, MMCE, BDM devices, network, Apps, Favorites) | Off | Game Sources |
 | Video mode | Auto (0) | Interface (menu only) |
@@ -178,7 +178,7 @@ therefore keeps the devices and options you already set. RiptOPL only **reads** 
 the first save writes `settings_riptopl.cfg` to RiptOPL's own settings home.
 
 **Auto Loading** (a game started straight from PSBBN, OSDMenu or another launcher) reads the same settings
-home as the menu, so global game settings apply the same way. If such a launch cannot go ahead, because the ISO
+home as the menu, so global game settings apply the same way, and it starts the game on the core you chose: the game's own **Loader Core**, or the **Default Loader Core** when the game is set to Default, Neutrino included. If such a launch cannot go ahead, because the ISO
 is missing or the device cannot be used, RiptOPL opens its menu instead of stopping on a black screen.
 
 The config file is discovered and written in this priority order (first found wins on read; saves always go back to the same path it was read from):
@@ -245,9 +245,5 @@ On a slow device a folder of loose images costs one file open per cover. **Cover
 
 ---
 
-Source: [install.html @ a76001535458](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a7600153545897062c645e4d559e8d1f4dbe8ea5/install.html).
+Source: [install.html @ d80a110affa5](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d80a110affa59b489ade022d8f830436c92d1bb8/install.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/install.html).
-
-## Updating companion cores
-
-Replacing RIPTOPL.ELF updates only the menu/loader. Use the full package when release notes announce updated companion cores or modules, or when folders are missing. Back up settings and save cards first; keep your configured Neutrino/Ember installation complete.
