@@ -398,5 +398,5 @@ the OPL built-in core and does not require Neutrino).
 
 ---
 
-Source: [network-boot.html @ 4bab67e73979](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/4bab67e73979e5a46dd4039784a168f8a1427239/network-boot.html).
+Source: [network-boot.html @ 0a6143cd8956](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/0a6143cd89562c78e4daf88c171f5166e10478c6/network-boot.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/network-boot.html).

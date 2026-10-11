@@ -317,7 +317,7 @@ core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games#ember).
 
 Open PS2 Loader, and this fork, are licensed under the
 **Academic Free License version 3.0**. Review the
-[LICENSE](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a695b9071a9f7d9178e37abce6432714abf43602/LICENSE)
+[LICENSE](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/679582deddf5d0a997ee6ab4c7b786246d3ea00c/LICENSE)
 file in the repository for the full terms.
 
 **Why a fork at all, rather than contributing upstream?**
@@ -333,5 +333,5 @@ is where the community's energy should go for long-term development.
 
 ---
 
-Source: [credits.html @ 4bab67e73979](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/4bab67e73979e5a46dd4039784a168f8a1427239/credits.html).
+Source: [credits.html @ 0a6143cd8956](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/0a6143cd89562c78e4daf88c171f5166e10478c6/credits.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/credits.html).

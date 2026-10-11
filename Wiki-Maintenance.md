@@ -52,8 +52,8 @@ publication job or additional credential configured by this setup.
 
 ## Coverage and source revisions
 
-- Source: [a695b9071a9f](https://github.com/NathanNeurotic/Open-PS2-Loader/commit/a695b9071a9f7d9178e37abce6432714abf43602)
-- Website: [4bab67e73979](https://github.com/NathanNeurotic/Open-PS2-Loader/commit/4bab67e73979e5a46dd4039784a168f8a1427239)
+- Source: [679582deddf5](https://github.com/NathanNeurotic/Open-PS2-Loader/commit/679582deddf5d0a997ee6ab4c7b786246d3ea00c)
+- Website: [0a6143cd8956](https://github.com/NathanNeurotic/Open-PS2-Loader/commit/0a6143cd89562c78e4daf88c171f5166e10478c6)
 - All website HTML pages are included, with explicit source-to-wiki mappings.
 - The complete README, release reference and selected user/developer Markdown guides are included.
 - `_tools/manifest.json` records source revisions, per-page origins, output hashes and validation counts.

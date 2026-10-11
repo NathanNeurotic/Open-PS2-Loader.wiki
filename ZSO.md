@@ -145,5 +145,5 @@ entry.
 
 ---
 
-Source: [zso.html @ 4bab67e73979](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/4bab67e73979e5a46dd4039784a168f8a1427239/zso.html).
+Source: [zso.html @ 0a6143cd8956](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/0a6143cd89562c78e4daf88c171f5166e10478c6/zso.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/zso.html).

@@ -43,7 +43,7 @@ runtime write.
 
 The `.psu` format and independent package check use the CC0
 [PSUManager core by techwritescode](https://git.techwritescode.dev/techwritescode/PSUManager),
-preserved with its license in [third_party/PSUManager](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a695b9071a9f7d9178e37abce6432714abf43602/third_party/PSUManager/README.md).
+preserved with its license in [third_party/PSUManager](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/679582deddf5d0a997ee6ab4c7b786246d3ea00c/third_party/PSUManager/README.md).
 The core is release-host tooling and does not enter the installable packages.
 
 Apart from the single stable-named `RIPTOPL.ELF` above, the final GitHub release intentionally has
@@ -141,7 +141,7 @@ whether the bleeding-edge build succeeded.
 
 ## How it updates
 
-[`.github/workflows/rolling-release.yml`](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a695b9071a9f7d9178e37abce6432714abf43602/.github/workflows/rolling-release.yml):
+[`.github/workflows/rolling-release.yml`](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/679582deddf5d0a997ee6ab4c7b786246d3ea00c/.github/workflows/rolling-release.yml):
 
 - Triggers on every push to `rebuild/main` (updates `rolling`), on every `v*` **tag** push (cuts a
   curated per-version release with identical packaging), and on manual **Run workflow** (workflow_dispatch).
@@ -188,4 +188,4 @@ Both installable ZIPs require a usable `neutrino/` bundle; a failed download or 
 
 ---
 
-Source: [ROLLING_RELEASE.md @ a695b9071a9f](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a695b9071a9f7d9178e37abce6432714abf43602/ROLLING_RELEASE.md).
+Source: [ROLLING_RELEASE.md @ 679582deddf5](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/679582deddf5d0a997ee6ab4c7b786246d3ea00c/ROLLING_RELEASE.md).

@@ -93,7 +93,7 @@ This dialog manages a single VMC image file. It contains the following fields:
 
 **Existing saves are protected**
 
-If you change the **Size** of an existing VMC image and press **Modify**, RiptOPL refuses replacement and leaves the image untouched. Back up the existing `VMC/<name>.bin`, then use the explicitly confirmed **Delete** action before creating a card of another size. An existing image with an invalid size is protected too. This does not expand a card while preserving its saves.
+If you change the **Size** of an existing VMC image and press **Modify**, RiptOPL refuses replacement and leaves the image untouched. Back up the existing `VMC/<name>.bin`, then use the explicitly confirmed **Delete** action before creating a card of another size. An existing image with an invalid size is protected too. This does not expand a card while preserving its saves. If the image cannot be read, or the device cannot be checked reliably, creation is refused. Check the device connection and write access before trying again.
 
 <a name="creation-process"></a>
 
@@ -199,5 +199,5 @@ Yes. Because the Name field is free-form, you can type the same filename for mul
 
 ---
 
-Source: [vmc.html @ 4bab67e73979](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/4bab67e73979e5a46dd4039784a168f8a1427239/vmc.html).
+Source: [vmc.html @ 0a6143cd8956](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/0a6143cd89562c78e4daf88c171f5166e10478c6/vmc.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/vmc.html).
