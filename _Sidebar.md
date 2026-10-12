@@ -69,3 +69,5 @@
 - [APA recovery tool](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/APA-Recovery-Tool)
 
 [Wiki maintenance](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Wiki-Maintenance)
+
+* [Japanese / Unicode Game Titles](Unicode-Game-Titles)

@@ -109,3 +109,5 @@ a guide does not establish hardware compatibility.
 - [APA recovery tool](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/APA-Recovery-Tool)
 
 For documentation corrections and rebuilding this wiki, see [Wiki maintenance](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Wiki-Maintenance).
+
+[Japanese / Unicode Game Titles](Unicode-Game-Titles) — optional CJK font activation with English menus.
