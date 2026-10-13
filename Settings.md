@@ -276,6 +276,7 @@ How the menu looks: game display, theme, artwork, colours, language, and screen 
 | PS2/PS1 Game Display | Both (L3) / Mixed / PS2 / PS1 | *Both (L3)* keeps separate PS2 and PS1 pages toggled with L3. *Mixed* combines them and L3 cycles Mixed / PS2 / PS1. *PS2* or *PS1* shows only that type and fully disables L3. APPS and Favorites use their own rules. See [PS1 Games](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games). |
 | Applications Display | Mixed / Apps / PS1ELF (L3) | *Mixed* shows every ELF in one APPS list with L3 disabled. *Apps / PS1ELF (L3)* moves titles containing `[PS1]` to a second L3 page; launch behaviour is unchanged. |
 | Show \[PS1\]/\[PS2\] Labels | Off / On | Starts each disc-game row with `[PS1]` or `[PS2]`, which helps in the *Mixed* view. Off by default. Display only: names, sorting, renames and favourites are unchanged, and app and folder rows are never labelled. |
+| Show CFG Titles in Game Lists | Off / On | Shows the `Title=` line from each game's CFG instead of its file name, and sorts by it. Off by default: every list refresh then reads every game's CFG, so large SMB, MMCE and MX4SIO libraries load slower. Display only: renames, favourites, art and launching keep the file name. See [Unicode game titles](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Game-Titles#cfg-titles). |
 | Video Mode | Auto / PAL / NTSC / … | Output mode for the **menu**. *Auto* follows the console. The two *FLICKER-FREE* entries at the end of the list send the same 480i/576i signal but read both fields from the same lines, so thin lines and font edges stop strobing on a CRT — at the cost of half the vertical detail. After a change, **hold** Accept to keep the new mode; a tap does nothing, and Back or 10 seconds restores the old one (see [Keeping a new video mode](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Controls#keep-video-mode)). Games use GSM instead; see [GSM Video Modes](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/GSM). |
 | Theme | *installed themes* | Active theme. The default is *Coverflow*. Themes are read from `THM/` on each device. See [Theme Engine](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes). |
 | Coverflow Settings | \[sub-screen\] | See [Coverflow Settings](#coverflow-settings). |
@@ -534,5 +535,5 @@ of core. See [Per-game Settings](https://github.com/NathanNeurotic/Open-PS2-Load
 
 ---
 
-Source: [settings.html @ 9427006bf8cd](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/9427006bf8cd3aa16d9a0354f168c225aaba43ca/settings.html).
+Source: [settings.html @ 2854a1bae2b1](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2854a1bae2b10282faa9e890f0ccf8b13c05e5ce/settings.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/settings.html).

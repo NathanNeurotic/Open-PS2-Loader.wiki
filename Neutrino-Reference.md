@@ -513,4 +513,4 @@ The adapter supports both RA modes (Xerabora, and Caduceus through its engine), 
 
 ---
 
-Source: [docs/NEUTRINO.md @ 0e0e9c37381c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/0e0e9c37381cef6383f504530f6918c8e2674e4e/docs/NEUTRINO.md).
+Source: [docs/NEUTRINO.md @ dea980ef4549](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/dea980ef4549de41dd1ee5e1261238a22da2080b/docs/NEUTRINO.md).

@@ -48,7 +48,19 @@ If you have a suitable Japanese font in the [language pack](https://github.com/N
 - Mixed Latin and Japanese characters in game titles, and missing glyphs that your own theme font does not provide.
 - The game's startup ID, filename, Favorites identity, VMC, artwork mapping, storage-driver path and launch behavior remain unchanged.
 - Automatic translation and Shift-JIS filename conversion are **not** included.
-- Per-game `CFG/<game-id>.cfg` `Title` metadata is available to themed info screens, but **does not yet override the game-list row**. The display-only override is tracked in [issue #918](https://github.com/NathanNeurotic/Open-PS2-Loader/issues/918); do not overwrite `#Name` to force a translation.
+- Per-game `CFG/<game-id>.cfg` `Title` metadata is available to themed info screens, and replaces the game-list row only when [Show CFG Titles in Game Lists](#cfg-titles) is on. Do not overwrite `#Name` to force a translation.
+
+<a name="cfg-titles"></a>
+
+## Show CFG Titles in Game Lists (optional)
+
+**Settings → Interface → Show CFG Titles in Game Lists** (off by default) makes each game row show the `Title=` line from that game's CFG, such as a Japanese title written by OPL Manager, instead of its file name. With **Sort Games Alphabetically** on (the default), lists sort by what they show.
+
+- **Display only.** The file name stays the game's identity: renaming, Favorites, cover art, per-game settings and launching keep using it. Rows without a usable `Title` (missing, empty, not valid UTF-8, or containing control characters) show the file name. Titles are kept up to 127 bytes, cut on a character boundary.
+- **Japanese titles need a font**: the optional `font_CJK.ttf` above, or the Japanese interface language, exactly like a Japanese file name.
+- **Renaming keeps the title.** A PS2 game's CFG is keyed by its game ID, so a renamed game keeps its title. A PS1 (VCD) game's CFG is keyed by its file name, so renaming it leaves the old CFG, and its title, behind.
+- **Slower list loads.** Every list refresh reads every game's CFG once in the background. Rows appear with their file names first, then switch to their titles and re-sort. That is why the setting is off by default: on SMB, MMCE and MX4SIO a large library takes noticeably longer to settle.
+- Folders and the Apps list are not affected. Turning the setting on or off rebuilds the game lists.
 
 <a name="artifact"></a>
 
@@ -66,17 +78,17 @@ Download [**OPL-OFFICIALROLLING** from the PR #917 Actions run](https://github.c
 | Japanese menus work but English menus still show boxes in games | The font in `LNG/` belongs to the Japanese translation. A second font copy belongs in the settings home. |
 | Characters are garbled | The filename may be Shift-JIS or another encoding; font fallback requires valid UTF-8 input. |
 | Only some Kanji display | Check the font's supported character set and the finite glyph texture atlas. |
-| Game-list name ignores a per-game CFG Title field | Tracked in [issue #918](https://github.com/NathanNeurotic/Open-PS2-Loader/issues/918); not the same feature. |
+| Game-list name ignores a per-game CFG Title field | Turn on [Show CFG Titles in Game Lists](#cfg-titles) (off by default). The CFG must contain a `Title=` line in UTF-8. |
 
 **PS2 memory / performance**
 
 The PS2 has 32 MiB of EE RAM. Full Japanese/CJK fonts can consume many megabytes. Use smaller appropriately licensed subsets where possible. The font renderer has four 256×256 glyph atlas pages per font; very large collections of distinct visible glyphs can exceed that budget. The font is loaded only once at startup, not during list scrolling.
 
-Source reference: [full documentation](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Titles-Reference) · [wiki-ready page](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/0e0e9c37381cef6383f504530f6918c8e2674e4e/docs/wiki/Unicode-Game-Titles.md) · [interface languages](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Languages).
+Source reference: [full documentation](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Titles-Reference) · [wiki-ready page](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/dea980ef4549de41dd1ee5e1261238a22da2080b/docs/wiki/Unicode-Game-Titles.md) · [interface languages](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Languages).
 
 **Detailed reference:** [Unicode game titles reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Titles-Reference).
 
 ---
 
-Source: [unicode-titles.html @ 9427006bf8cd](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/9427006bf8cd3aa16d9a0354f168c225aaba43ca/unicode-titles.html).
+Source: [unicode-titles.html @ 2854a1bae2b1](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2854a1bae2b10282faa9e890f0ccf8b13c05e5ce/unicode-titles.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/unicode-titles.html).
