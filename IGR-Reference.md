@@ -180,4 +180,4 @@ in normal play can trigger IGR by accident. Set **Mode 6 — Disable IGR** for t
 
 ---
 
-Source: [docs/IGR.md @ 679582deddf5](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/679582deddf5d0a997ee6ab4c7b786246d3ea00c/docs/IGR.md).
+Source: [docs/IGR.md @ 90566eb863f9](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/90566eb863f9ed3771cdbc9702a5611b55f8ddd9/docs/IGR.md).

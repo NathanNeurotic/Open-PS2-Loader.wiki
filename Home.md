@@ -77,6 +77,7 @@ a guide does not establish hardware compatibility.
 - [Favorites](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Favorites)
 - [Theme engine](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes)
 - [Languages](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Languages)
+- [Japanese / Unicode game titles](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Game-Titles)
 
 ### Help and reference
 
@@ -104,10 +105,9 @@ a guide does not establish hardware compatibility.
 - [PADEMU reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PADEMU-Reference)
 - [RetroAchievements reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/RetroAchievements-Reference)
 - [Theme engine: full authoring reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Theme-Engine-Reference)
+- [Unicode game titles reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Titles-Reference)
 - [PS1/VCD reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Reference)
 - [HTTP server conformance tools](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/HTTP-Conformance)
 - [APA recovery tool](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/APA-Recovery-Tool)
 
 For documentation corrections and rebuilding this wiki, see [Wiki maintenance](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Wiki-Maintenance).
-
-[Japanese / Unicode Game Titles](Unicode-Game-Titles) — optional CJK font activation with English menus.

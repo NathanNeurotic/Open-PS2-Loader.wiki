@@ -1,3 +1,9 @@
+<a name="ra-release-channel"></a>
+
+**RetroAchievements downloads**
+
+The [single experimental RetroAchievements release](https://github.com/NathanNeurotic/Open-PS2-Loader/releases/tag/rolling-ra) offers both **inceBtion** and **Korium** themes. Choose one complete theme kit. Both use the same RiptOPL source revision and pinned ORBIT runtime. Standard Rolling and Korium downloads contain standard builds only. Installing the other RA theme replaces the same `APP_RIPTOPL-RA` app. See the [RA setup guide and compatibility limits](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/RetroAchievements).
+
 ![RiptOPL](https://nathanneurotic.github.io/Open-PS2-Loader/assets/riptopl.png)
 
 # RiptOPL Documentation
@@ -135,6 +141,10 @@ Jump straight in, or use the search box up top to find any device, setting, or t
 
 
 
+- [Japanese / Unicode Titles English menus with Japanese names](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Game-Titles)
+
+
+
 - [PADEMU DualShock 3/4 emulation](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PADEMU)
 
 
@@ -181,6 +191,7 @@ Jump straight in, or use the search box up top to find any device, setting, or t
 **[Ember](https://github.com/Gageformer/Ember)** by **[Gageformer](https://github.com/Gageformer)** — a PS1 emulator running natively on the PS2, used as RiptOPL's second PS1 core alongside POPSTARTER. Ships as an `EMBER/` folder inside the release package, bundled unmodified under the Ember Public Beta Testing Licence (`EMBER/LICENSE-BETA.txt`); [releases](https://github.com/Gageformer/Ember/releases).\
 **[BDM-UDPFS Assault](https://github.com/Okeanos86/BDMAssault/releases)** by **[Okeanos](https://github.com/Okeanos86)** — POPSTARTER-specific BDMA drivers with read-only UDPFS fallback for VCDs, based on israpps' BDM Assault.\
 **[POPStarter](https://www.psx-place.com/resources/popstarter.683/)** by **krHACKen** — a PS1 launcher built around Sony's native **POPS** emulator for the PS2, used as RiptOPL's primary PS1 core alongside Ember. POPStarter provides the compatibility and launch layer for running PS1 VCDs from USB, MX4SIO, MMCE, iLink, internal HDD, and SMB; RiptOPL's iLink handoff is wired but still awaiting a passing hardware retest. The official POPStarter r13 package contains no Sony emulator binaries, libraries, or BIOS files; those components must be supplied separately by the user. Official download, documentation, compatibility information, and releases are maintained on [PSX-Place](https://www.psx-place.com/resources/popstarter.683/).\
+**[ORBIT Neutrino RA runtime](https://github.com/danielnuld/ps2-launcher/releases/tag/v1.0.2)** by **[Daniel (danielnuld)](https://github.com/danielnuld)** — the existing RA-capable Neutrino runtime, bundled only in the RetroAchievements kit. Based on Neutrino by Maximus32 and xeRAbora protocol work by hacan359; AFL-3.0. Exact release, archive digest and source commit ship in `neutrino/ORBIT-RA.json`. Standard kits retain ordinary upstream Neutrino.\
 **[Neutrino](https://github.com/rickgaiser/neutrino)** by **[rickgaiser](https://github.com/rickgaiser)** — a small, fast, modular PS2 device emulator, and RiptOPL's second PS2 loader core alongside OPL's own. Ships as a ready-to-use `neutrino/` folder inside each installable ZIP (drag-and-drop to `mc?:/neutrino/`), under the **AFL-3.0** licence; [releases](https://github.com/rickgaiser/neutrino/releases).\
 **[PSUManager](https://git.techwritescode.dev/techwritescode/PSUManager)** by **techwritescode** — the CC0 PS2 save-container implementation used by RiptOPL release tooling to independently validate `APP_RIPTOPL.psu` and `APP_RIPTOPL-RA.psu`. The exact upstream core and license used by CI are preserved in `third_party/PSUManager/`.
 
@@ -198,5 +209,5 @@ canonical project.
 
 ---
 
-Source: [index.html @ 0a6143cd8956](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/0a6143cd89562c78e4daf88c171f5166e10478c6/index.html).
+Source: [index.html @ 48f37dc2c83d](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/48f37dc2c83dbfd221004cc10576e961da4cf43f/index.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/index.html).

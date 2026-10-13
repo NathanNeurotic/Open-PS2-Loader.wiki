@@ -382,6 +382,20 @@ effect** (OPL shows the usual restart-to-apply notice).
 > **Hardware note:** the UDPRDMA path (both Files and Image) is validated on emulator only so far —
 > real-PS2 confirmation is pending.
 
+### When the network game list stays empty
+
+- **Server restarted or connection dropped:** UDPFS reconnects on its own and starts a fresh
+  session, so the list returns without rebooting the PS2.
+- **Another device using the PS2's IP:** before each discovery the PS2 announces its IP. If another
+  device answers for that same address, the server's replies go to it and the list stays empty;
+  RiptOPL then shows a notice with the IP and the other device's MAC address. Pick a free PS2 IP in
+  **Network Settings** (an address outside your router's DHCP range is safest).
+- **RetroAchievements build:** while UDPFS or UDPBD is the selected protocol, RA menu actions (support
+  check, achievements browser, link test) report the network as busy instead of starting SMB, which
+  would otherwise take the network adapter until the next boot.
+- **Network adapter not detected:** if DEV9 fails to start, RiptOPL loads no network driver and
+  tries again the next time the page refreshes.
+
 ## 5. Core-aware per-game settings
 
 The per-game settings adapt to the **Loader Core** chosen for that title, so you only see
@@ -489,8 +503,14 @@ Rules that follow from Neutrino's design (verified against `rickgaiser/neutrino`
   rather than read from the card file. Both are Neutrino-side behaviors, not OPL's; prefer slot 1
   and 8 MB cards for predictable results.
 
+## RetroAchievements edition runtime
+
+Both theme kits in the [dedicated RetroAchievements release](https://github.com/NathanNeurotic/Open-PS2-Loader/releases/tag/rolling-ra) bundle the pinned ORBIT v1.0.2 Neutrino runtime by Daniel / danielnuld (AFL-3.0), based on Neutrino by Maximus32 and xeRAbora protocol work by hacan359. Standard kits keep ordinary upstream Neutrino. Copy the complete runtime folder, including its license and ORBIT-RA provenance files, to your chosen supported device. An RA ELF update alone does not install it.
+
+The adapter supports both RA modes (Xerabora, and Caduceus through its engine), watch lists whose direct values fit 1,216 bytes (pointer-chain achievements excluded, as in ORBIT), and writable configuration storage. UDP storage reuses its existing network stack and currently needs static addressing, a saved watch list and a companion profile that already knows the image. Console unlock notices are not supplied by this runtime. See the [RA setup and validation limits](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/RetroAchievements-Reference#neutrino-in-the-ra-edition).
+
 **Related guide:** [Neutrino](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino).
 
 ---
 
-Source: [docs/NEUTRINO.md @ 679582deddf5](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/679582deddf5d0a997ee6ab4c7b786246d3ea00c/docs/NEUTRINO.md).
+Source: [docs/NEUTRINO.md @ 90566eb863f9](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/90566eb863f9ed3771cdbc9702a5611b55f8ddd9/docs/NEUTRINO.md).

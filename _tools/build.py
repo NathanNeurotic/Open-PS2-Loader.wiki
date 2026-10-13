@@ -61,6 +61,7 @@ SITE_GROUPS = {
         ("favourites", "Favorites", "Favorites"),
         ("themes", "Themes", "Theme engine"),
         ("languages", "Languages", "Languages"),
+        ("unicode-titles", "Unicode-Game-Titles", "Japanese / Unicode game titles"),
     ],
     "Help and reference": [
         ("troubleshooting", "Troubleshooting", "Troubleshooting"),
@@ -87,6 +88,7 @@ DOCS = {
     "docs/PADEMU.md": ("PADEMU-Reference", "PADEMU reference"),
     "docs/RETROACHIEVEMENTS.md": ("RetroAchievements-Reference", "RetroAchievements reference"),
     "docs/THEME_ENGINE.md": ("Theme-Engine-Reference", "Theme engine: full authoring reference"),
+    "docs/UNICODE-GAME-TITLES.md": ("Unicode-Titles-Reference", "Unicode game titles reference"),
     "docs/VCD.md": ("PS1-Reference", "PS1/VCD reference"),
     "pc/http/README.md": ("HTTP-Conformance", "HTTP server conformance tools"),
     "pc/apa-recovery/README.md": ("APA-Recovery-Tool", "APA recovery tool"),
@@ -99,6 +101,7 @@ PAIRS = {
     "Themes": "docs/THEME_ENGINE.md", "PS1-Games": "docs/VCD.md",
     "Settings": "docs/INTERFACE.md", "Releases": "ROLLING_RELEASE.md",
     "Project-Overview": "README.md", "Internal-HDD": "docs/APA-SAFETY.md",
+    "Unicode-Game-Titles": "docs/UNICODE-GAME-TITLES.md",
 }
 SITE_MAP = {name + ".html": page for group in SITE_GROUPS.values() for name, page, _ in group}
 

@@ -55,6 +55,12 @@ to the built-in font when you switch back to English. The `RIPTOPL-LANGS` pack a
 fonts. Serbian's is the Croatian font, because the built-in font has no `č`, `ć` or
 `đ` and Serbian Latin uses the same letters as Croatian.
 
+<a name="unicode-titles"></a>
+
+## Japanese game titles with English menus
+
+RiptOPL supports [Unicode/CJK glyph fallback](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Game-Titles) while leaving the interface language in English. Put `font_CJK.ttf` next to the active `settings_riptopl.cfg` and restart — *not merely in LNG/*. No toggle is needed. See the [activation guide](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Game-Titles).
+
 <a name="selecting"></a>
 
 ## Choosing a language
@@ -103,5 +109,5 @@ download the language pack that goes with your build.
 
 ---
 
-Source: [languages.html @ 0a6143cd8956](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/0a6143cd89562c78e4daf88c171f5166e10478c6/languages.html).
+Source: [languages.html @ 48f37dc2c83d](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/48f37dc2c83dbfd221004cc10576e961da4cf43f/languages.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/languages.html).

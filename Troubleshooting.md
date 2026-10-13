@@ -252,6 +252,12 @@ Press L3 on Favorites to cycle **PS2 → PS1 → ELF → All in One**. This inde
 pinned or disabled by PS2/PS1 Game Display. The page opens on PS2 and then comes back to whichever
 shelf you last left it on.
 
+<a name="unicode-titles"></a>
+
+## Japanese game names show squares or garbled characters
+
+Install an appropriate `font_CJK.ttf` beside the active `settings_riptopl.cfg`, not just the `LNG/` directory, and fully restart. Fonts don't convert Shift-JIS filenames to UTF-8. See [Unicode title troubleshooting](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Game-Titles).
+
 <a name="quick-reference"></a>
 
 ## Quick-reference button combos
@@ -386,5 +392,5 @@ Neutrino is a game-loading core; RiptOPL can launch it or use OPL's native core.
 
 ---
 
-Source: [troubleshooting.html @ 0a6143cd8956](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/0a6143cd89562c78e4daf88c171f5166e10478c6/troubleshooting.html).
+Source: [troubleshooting.html @ 48f37dc2c83d](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/48f37dc2c83dbfd221004cc10576e961da4cf43f/troubleshooting.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/troubleshooting.html).

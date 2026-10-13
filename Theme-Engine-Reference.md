@@ -644,4 +644,4 @@ For a complete, working reference, open the bundled `<OPL>` and `<Coverflow>` th
 
 ---
 
-Source: [docs/THEME_ENGINE.md @ 679582deddf5](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/679582deddf5d0a997ee6ab4c7b786246d3ea00c/docs/THEME_ENGINE.md).
+Source: [docs/THEME_ENGINE.md @ 90566eb863f9](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/90566eb863f9ed3771cdbc9702a5611b55f8ddd9/docs/THEME_ENGINE.md).

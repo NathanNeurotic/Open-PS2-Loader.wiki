@@ -106,6 +106,12 @@ For the **APA/PFS internal HDD**, a usable configured data partition takes prior
 
 When you enable a device mode in OPL settings and exit back to the game list, OPL automatically creates any missing folders on that device. Nothing is created on a fresh first boot, because every device ships off. You do not need to pre-create `DVD/`, `ART/`, etc. manually — just enable the device, save settings, and the directories will appear.
 
+<a name="unicode-titles"></a>
+
+## Optional: Unicode/Japanese game titles
+
+For Japanese UTF-8 game titles with English menus, a compatible RiptOPL build can load `font_CJK.ttf` from the same directory as `settings_riptopl.cfg`. Restart to enable. The font is user-supplied; read [the installation guide](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Game-Titles) for naming, builds and memory limits.
+
 <a name="first-boot"></a>
 
 ## First boot walkthrough
@@ -245,5 +251,5 @@ On a slow device a folder of loose images costs one file open per cover. **Cover
 
 ---
 
-Source: [install.html @ 0a6143cd8956](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/0a6143cd89562c78e4daf88c171f5166e10478c6/install.html).
+Source: [install.html @ 48f37dc2c83d](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/48f37dc2c83dbfd221004cc10576e961da4cf43f/install.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/install.html).

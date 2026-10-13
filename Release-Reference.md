@@ -17,13 +17,11 @@ archives by purpose (RA, DEBUG and language packs are listed when produced):
 | Asset | What it is |
 |---|---|
 | `RIPTOPL-<version>.zip` | **Complete standard install kit.** `APPS/APP_RIPTOPL/` contains a real `RIPTOPL.ELF`, app metadata, icons and music; `ART/RIPTOPL.ELF_*.png` supplies matching artwork. `APP_RIPTOPL.psu` is the same app as a single memory-card save. The app uses `-OFFICIALROLLING` when available, with a named fallback recorded in its metadata. Four separately labelled SDK ELF folders remain for comparisons, subject to best-effort build availability. The ZIP also includes the complete `POPS/`, `EMBER/` and `neutrino/` folders and five companion-tool shortcuts, including `android-udpfs-server.url`. |
-| `RIPTOPL.ELF` | **The loader on its own, for updating an install you already have.** Download it and overwrite your existing `RIPTOPL.ELF` — no archive to unpack, nothing else to copy. Its name never changes (the same goes for `RIPTOPL-RA.ELF` below), so <https://github.com/NathanNeurotic/Open-PS2-Loader/releases/download/rolling/RIPTOPL.ELF> is a permanent link. It is the **`-OFFICIALROLLING`** flavour; there is only one of these because four would put the "which do I pick?" question back in front of the people this file exists for. It is not a first install: the bare loader does not bring `POPS/`, `EMBER/`, `neutrino/` or the language files, so PS1 and Neutrino launches need the package above. If you want a reproducible build to quote in a bug report, take a pinned folder from the package instead — see [Which build should I use?](#which-build-should-i-use). Best-effort, like the flavour it is copied from: if that build fails the release simply ships without it. |
-| `RIPTOPL-RA.ELF` | **The RetroAchievements loader on its own**, for updating an RA install: replace `APPS/APP_RIPTOPL-RA/RIPTOPL-RA.ELF` with it. Its link never changes: <https://github.com/NathanNeurotic/Open-PS2-Loader/releases/download/rolling/RIPTOPL-RA.ELF>. It is the `-OFFICIALROLLING` `PADEMU=1` RA build, the same one the RA kit's ready app uses. Best-effort: if that build fails, the release ships without it. |
-| `APP_RIPTOPL.psu`, `APP_RIPTOPL-RA.psu` | The two kits' ready apps as standalone memory-card saves, for installing the app straight onto a card with a PS2 save manager. Each holds only its app folder's direct files. `APP_RIPTOPL-RA.psu` is published whenever the RA kit is. |
+| `RIPTOPL.ELF` | **The loader on its own, for updating an install you already have.** Download it and overwrite your existing `RIPTOPL.ELF` — no archive to unpack, nothing else to copy. Its name never changes, so <https://github.com/NathanNeurotic/Open-PS2-Loader/releases/download/rolling/RIPTOPL.ELF> is a permanent link. It is the **`-OFFICIALROLLING`** flavour; there is only one of these because four would put the "which do I pick?" question back in front of the people this file exists for. It is not a first install: the bare loader does not bring `POPS/`, `EMBER/`, `neutrino/` or the language files, so PS1 and Neutrino launches need the package above. If you want a reproducible build to quote in a bug report, take a pinned folder from the package instead — see [Which build should I use?](#which-build-should-i-use). Best-effort, like the flavour it is copied from: if that build fails the release simply ships without it. |
+| `APP_RIPTOPL.psu` | Standard app-only memory-card save. Copy shared folders from the full standard kit separately. |
 | `RIPTOPL-<version>-src.zip` | Source snapshot to rebuild this exact commit. |
 | `RIPTOPL-LANGS-*.zip` | Extra UI language files (`.lng` + non-Latin fonts) — copy into your OPL folder. |
 | `RIPTOPL-VARIANTS-*.zip` | Alternate build configs across the moving and pinned ps2dev flavours; the normalizer also adds one ready-made DualSense (`DUALSENSE=1`) loader for each available official flavour. |
-| `RIPTOPL-RetroAchievements-*.zip` | **Complete RetroAchievements install kit.** `APPS/APP_RIPTOPL-RA/RIPTOPL-RA.ELF`, `ART/RIPTOPL-RA.ELF_*.png`, and `APP_RIPTOPL-RA.psu` mirror the standard layout with distinct RA names. The PSU contains only the direct files in `APP_RIPTOPL-RA`. The installable app prefers the `-OFFICIALROLLING` `PADEMU=1` build (the same loader as `RIPTOPL-RA.ELF`), then falls back to the ps2dev builds in this order: pinned `PADEMU=1`, `ps2dev:latest` `PADEMU=1`, pinned `PADEMU=0`, `ps2dev:latest` `PADEMU=0`; labelled RA ELF folders remain for comparisons. It also contains `POPS/`, `EMBER/`, `neutrino/`, the five standard shortcuts and `xeRAbora.url`. PC client: [xeRAbora GitHub](https://github.com/hacan359/xerabora) · [required v0.1.0-alpha.15 download](https://github.com/hacan359/xerabora/releases/tag/v0.1.0-alpha.15). RA telemetry has run on one console from MMCE and USB, but most launch paths still need hardware validation; see [docs/RETROACHIEVEMENTS.md](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/RetroAchievements-Reference). |
 | `RIPTOPL-DEBUG-*.zip` | Diagnostic builds across the moving and pinned ps2dev flavours, when produced. |
 
 To install on a memory card, import the matching `.psu` with a PS2 save manager. For other
@@ -43,7 +41,7 @@ runtime write.
 
 The `.psu` format and independent package check use the CC0
 [PSUManager core by techwritescode](https://git.techwritescode.dev/techwritescode/PSUManager),
-preserved with its license in [third_party/PSUManager](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/679582deddf5d0a997ee6ab4c7b786246d3ea00c/third_party/PSUManager/README.md).
+preserved with its license in [third_party/PSUManager](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/90566eb863f9ed3771cdbc9702a5611b55f8ddd9/third_party/PSUManager/README.md).
 The core is release-host tooling and does not enter the installable packages.
 
 Apart from the single stable-named `RIPTOPL.ELF` above, the final GitHub release intentionally has
@@ -141,7 +139,7 @@ whether the bleeding-edge build succeeded.
 
 ## How it updates
 
-[`.github/workflows/rolling-release.yml`](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/679582deddf5d0a997ee6ab4c7b786246d3ea00c/.github/workflows/rolling-release.yml):
+[`.github/workflows/rolling-release.yml`](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/90566eb863f9ed3771cdbc9702a5611b55f8ddd9/.github/workflows/rolling-release.yml):
 
 - Triggers on every push to `rebuild/main` (updates `rolling`), on every `v*` **tag** push (cuts a
   curated per-version release with identical packaging), and on manual **Run workflow** (workflow_dispatch).
@@ -184,8 +182,31 @@ cancelling each other.
 
 Both installable ZIPs require a usable `neutrino/` bundle; a failed download or incomplete extraction fails release packaging. MEGA uploads depend on successful publishing and configured credentials. Superseded or failed runs may have no archived package.
 
+## Dedicated RetroAchievements release
+
+[RetroAchievements rolling](https://github.com/NathanNeurotic/Open-PS2-Loader/releases/tag/rolling-ra)
+is one experimental release containing both **inceBtion** and **Korium**. Standard Rolling and
+standard Korium contain standard builds only; RA never replaces Rolling as GitHub Latest.
+
+| Theme | Full kit | ELF update | App-only memory-card save |
+| --- | --- | --- | --- |
+| inceBtion | `RIPTOPL-RetroAchievements-inceBtion-<version>.zip` | `RIPTOPL-RA-inceBtion.ELF` | `APP_RIPTOPL-RA-inceBtion.psu` |
+| Korium | `RIPTOPL-RetroAchievements-Korium-<version>.zip` | `RIPTOPL-RA-Korium.ELF` | `APP_RIPTOPL-RA-Korium.psu` |
+
+Both kits use the same code revision and pinned ORBIT runtime. Their common internal app path is
+`APPS/APP_RIPTOPL-RA/RIPTOPL-RA.ELF`, so switching themes replaces that app. Rename a loose
+theme-labelled update to `RIPTOPL-RA.ELF` when installing it. Each kit retains the ps2dev pinned/moving
+comparison apps with PADEMU on and off, beside its official moving ready app. Both themes and all
+required builds must pass before publication. Failure retains the previous RA release and does not
+block standard publication. Historical tagged downloads are retained. See the
+[RA guide](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/RetroAchievements-Reference) for setup and current validation limits.
+
+`RA-RELEASE.json` and `SHA256SUMS.txt` record the exact source, theme, runtime and download digests.
+The source archive contains the common source and `RA-Korium-theme.patch`. RA uses its own publication
+workflow and bypasses the standard asset normalizer, which would remove theme-labelled ELFs.
+
 **Related guide:** [Releases](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Releases).
 
 ---
 
-Source: [ROLLING_RELEASE.md @ 679582deddf5](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/679582deddf5d0a997ee6ab4c7b786246d3ea00c/ROLLING_RELEASE.md).
+Source: [ROLLING_RELEASE.md @ 90566eb863f9](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/90566eb863f9ed3771cdbc9702a5611b55f8ddd9/ROLLING_RELEASE.md).

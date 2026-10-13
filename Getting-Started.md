@@ -127,6 +127,8 @@ format to `favourites.bin`, which those loaders cannot read back. Keep an origin
 you use them too. The settings home follows boot-directory discovery or **Custom Settings Path**;
 do not assume it is always `mc0:/OPL/`.
 
+Japanese game titles with English menus? See [Unicode game title activation](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Game-Titles).
+
 <a name="next-steps"></a>
 
 ## Where to go next
@@ -187,5 +189,5 @@ First confirm the game files are in the correct folder on the device: `DVD/` for
 
 ---
 
-Source: [getting-started.html @ 0a6143cd8956](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/0a6143cd89562c78e4daf88c171f5166e10478c6/getting-started.html).
+Source: [getting-started.html @ 48f37dc2c83d](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/48f37dc2c83dbfd221004cc10576e961da4cf43f/getting-started.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/getting-started.html).
