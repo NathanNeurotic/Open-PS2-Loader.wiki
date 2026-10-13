@@ -41,7 +41,7 @@ runtime write.
 
 The `.psu` format and independent package check use the CC0
 [PSUManager core by techwritescode](https://git.techwritescode.dev/techwritescode/PSUManager),
-preserved with its license in [third_party/PSUManager](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/90566eb863f9ed3771cdbc9702a5611b55f8ddd9/third_party/PSUManager/README.md).
+preserved with its license in [third_party/PSUManager](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/0e0e9c37381cef6383f504530f6918c8e2674e4e/third_party/PSUManager/README.md).
 The core is release-host tooling and does not enter the installable packages.
 
 Apart from the single stable-named `RIPTOPL.ELF` above, the final GitHub release intentionally has
@@ -139,7 +139,7 @@ whether the bleeding-edge build succeeded.
 
 ## How it updates
 
-[`.github/workflows/rolling-release.yml`](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/90566eb863f9ed3771cdbc9702a5611b55f8ddd9/.github/workflows/rolling-release.yml):
+[`.github/workflows/rolling-release.yml`](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/0e0e9c37381cef6383f504530f6918c8e2674e4e/.github/workflows/rolling-release.yml):
 
 - Triggers on every push to `rebuild/main` (updates `rolling`), on every `v*` **tag** push (cuts a
   curated per-version release with identical packaging), and on manual **Run workflow** (workflow_dispatch).
@@ -209,4 +209,4 @@ workflow and bypasses the standard asset normalizer, which would remove theme-la
 
 ---
 
-Source: [ROLLING_RELEASE.md @ 90566eb863f9](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/90566eb863f9ed3771cdbc9702a5611b55f8ddd9/ROLLING_RELEASE.md).
+Source: [ROLLING_RELEASE.md @ 0e0e9c37381c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/0e0e9c37381cef6383f504530f6918c8e2674e4e/ROLLING_RELEASE.md).

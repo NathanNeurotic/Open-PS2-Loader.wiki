@@ -161,4 +161,4 @@ so nothing needs deleting; remove the file only to test a true first run.
 
 ---
 
-Source: [docs/AUTOLAUNCH-GLOBAL-SETTINGS.md @ 90566eb863f9](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/90566eb863f9ed3771cdbc9702a5611b55f8ddd9/docs/AUTOLAUNCH-GLOBAL-SETTINGS.md).
+Source: [docs/AUTOLAUNCH-GLOBAL-SETTINGS.md @ 0e0e9c37381c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/0e0e9c37381cef6383f504530f6918c8e2674e4e/docs/AUTOLAUNCH-GLOBAL-SETTINGS.md).

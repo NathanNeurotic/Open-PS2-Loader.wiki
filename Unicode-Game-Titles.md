@@ -72,11 +72,11 @@ Download [**OPL-OFFICIALROLLING** from the PR #917 Actions run](https://github.c
 
 The PS2 has 32 MiB of EE RAM. Full Japanese/CJK fonts can consume many megabytes. Use smaller appropriately licensed subsets where possible. The font renderer has four 256×256 glyph atlas pages per font; very large collections of distinct visible glyphs can exceed that budget. The font is loaded only once at startup, not during list scrolling.
 
-Source reference: [full documentation](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Titles-Reference) · [wiki-ready page](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/90566eb863f9ed3771cdbc9702a5611b55f8ddd9/docs/wiki/Unicode-Game-Titles.md) · [interface languages](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Languages).
+Source reference: [full documentation](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Titles-Reference) · [wiki-ready page](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/0e0e9c37381cef6383f504530f6918c8e2674e4e/docs/wiki/Unicode-Game-Titles.md) · [interface languages](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Languages).
 
 **Detailed reference:** [Unicode game titles reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Titles-Reference).
 
 ---
 
-Source: [unicode-titles.html @ 48f37dc2c83d](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/48f37dc2c83dbfd221004cc10576e961da4cf43f/unicode-titles.html).
+Source: [unicode-titles.html @ 9427006bf8cd](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/9427006bf8cd3aa16d9a0354f168c225aaba43ca/unicode-titles.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/unicode-titles.html).
