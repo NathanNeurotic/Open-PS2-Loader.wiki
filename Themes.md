@@ -32,9 +32,13 @@ THM/
 ```
 
 RiptOPL also ships two **built-in** themes you can study as references without copying any files:
-the classic `<OPL>` theme and this fork's default `<Coverflow>` theme.
+the default `<OPL>` theme and the optional `<Coverflow>` carousel.
 Their sources are `misc/conf_theme_OPL.cfg` and `misc/theme_coverflow.cfg` in the
 repository — both are reproduced and annotated lower down.
+
+Fresh configurations use a 4:3 menu and Auto video mode. Select `<Coverflow>`
+and, if wanted, Widescreen under **Settings → Interface**, then apply and save.
+An ELF update retains saved theme and display choices. See [Fresh-start defaults](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Installation#opinionated-defaults).
 
 `conf_theme.cfg` is a plain key/value file with exactly two kinds of line:
 
@@ -952,5 +956,5 @@ This resolves the directory spelling, not every filename's case. Match the game 
 
 ---
 
-Source: [themes.html @ 2854a1bae2b1](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2854a1bae2b10282faa9e890f0ccf8b13c05e5ce/themes.html).
+Source: [themes.html @ f3bb337b56e0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3bb337b56e09b8205ee389a2cff85ecb8cf6515/themes.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/themes.html).

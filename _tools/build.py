@@ -73,6 +73,7 @@ SITE_GROUPS = {
     ],
 }
 DOCS = {
+    "docs/DEFAULTS.md": ("Fresh-Start-Defaults", "Fresh-start defaults and saved settings"),
     "README.md": ("Repository-Guide", "Complete repository guide"),
     "ROLLING_RELEASE.md": ("Release-Reference", "Rolling release reference"),
     "docs/APA-SAFETY.md": ("APA-Safety", "APA hard disk safety and code 402"),

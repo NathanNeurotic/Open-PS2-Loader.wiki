@@ -278,7 +278,7 @@ How the menu looks: game display, theme, artwork, colours, language, and screen 
 | Show \[PS1\]/\[PS2\] Labels | Off / On | Starts each disc-game row with `[PS1]` or `[PS2]`, which helps in the *Mixed* view. Off by default. Display only: names, sorting, renames and favourites are unchanged, and app and folder rows are never labelled. |
 | Show CFG Titles in Game Lists | Off / On | Shows the `Title=` line from each game's CFG instead of its file name, and sorts by it. Off by default: every list refresh then reads every game's CFG, so large SMB, MMCE and MX4SIO libraries load slower. Display only: renames, favourites, art and launching keep the file name. See [Unicode game titles](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Game-Titles#cfg-titles). |
 | Video Mode | Auto / PAL / NTSC / … | Output mode for the **menu**. *Auto* follows the console. The two *FLICKER-FREE* entries at the end of the list send the same 480i/576i signal but read both fields from the same lines, so thin lines and font edges stop strobing on a CRT — at the cost of half the vertical detail. After a change, **hold** Accept to keep the new mode; a tap does nothing, and Back or 10 seconds restores the old one (see [Keeping a new video mode](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Controls#keep-video-mode)). Games use GSM instead; see [GSM Video Modes](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/GSM). |
-| Theme | *installed themes* | Active theme. The default is *Coverflow*. Themes are read from `THM/` on each device. See [Theme Engine](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes). |
+| Theme | *built-in and installed themes* | A fresh configuration starts with `<OPL>`. Select the optional `<Coverflow>` carousel here, then apply and save. Saved theme choices override the default. External themes are read from `THM/` on each device. See [Theme Engine](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes). |
 | Coverflow Settings | \[sub-screen\] | See [Coverflow Settings](#coverflow-settings). |
 | Artwork Settings | \[sub-screen\] | See [Artwork Settings](#artwork-settings). |
 | Colors | \[sub-screen\] | See [Colors](#colors-settings). |
@@ -287,7 +287,7 @@ How the menu looks: game display, theme, artwork, colours, language, and screen 
 | Notifications | Off / On | Brief on-screen notices when a config, theme or language file loads, or a partition mounts. On by default. |
 | Sort Games Alphabetically | Off / On | Sorts game lists by title. Off lists games in the order they are found. On by default. |
 | Automatic Refresh | Off / On | Re-scans for newly connected devices and adds their games without a manual refresh. Off by default. |
-| Widescreen | Off / On | Draws the menu for a 16:9 screen. On by default in RiptOPL. |
+| Widescreen | Off / On | Draws the menu for a 16:9 screen when On. Fresh configurations start Off (4:3); saved choices override this. Selecting Coverflow does not enable widescreen. |
 | H-POS | −300–300 | Horizontal screen offset. |
 | V-POS | −300–300 | Vertical screen offset. |
 | Overscan | 0–100 | Shrinks the drawn area inward to compensate for overscan. |
@@ -535,5 +535,5 @@ of core. See [Per-game Settings](https://github.com/NathanNeurotic/Open-PS2-Load
 
 ---
 
-Source: [settings.html @ 2854a1bae2b1](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2854a1bae2b10282faa9e890f0ccf8b13c05e5ce/settings.html).
+Source: [settings.html @ f3bb337b56e0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3bb337b56e09b8205ee389a2cff85ecb8cf6515/settings.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/settings.html).

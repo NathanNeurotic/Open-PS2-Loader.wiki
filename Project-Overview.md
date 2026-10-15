@@ -65,7 +65,7 @@ A **ps2build C\+\+ edition** is planned in collaboration with
 
 ## What RiptOPL adds on top of OPL
 
-- **Coverflow theme (default)** — a centered cover-art carousel with reflection, animated scrolling, a
+- **Optional Coverflow theme** — a centered cover-art carousel with reflection, animated scrolling, a
   configurable cover count, and aspect-correct covers in 4:3 and widescreen. Tunable live under **Coverflow Settings**.
 - **Favorites tab** — press **R3** to star any game; a virtual Favorites page gathers starred games from
   every device. Imports an existing uOPL / wOPL `favourites.bin`.
@@ -77,7 +77,7 @@ A **ps2build C\+\+ edition** is planned in collaboration with
   separate L3 views, a combined Mixed list with filters, or a locked PS2/PS1 list. UDPFS and UDPBD
   currently enumerate Ember; [POPS UDPFS](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games#pops-udpfs) uses Okeanos’s separate USB-first BDMA driver; APA HDD supports `__.EMBER` and `__.EMBER0`–`9`.
 - **Category settings layout** — organised category pages (Game Sources, General \& System, Network, Interface, Game Launching, PS Emulation Settings, Controller Settings, Audio Settings) instead of one flat list.
-- **Ready-to-use defaults** — widescreen, cover art, notifications and the PS2 logo are on out of the box, while sound effects, boot sound and music start off; storage devices ship off by default until enabled under Game Sources.
+- **Fresh-start defaults** — the built-in `<OPL>` theme, a 4:3 menu and Auto video mode. Cover art, notifications and the PS2 logo start on; sound effects, boot sound and music start off. Select Coverflow and 16:9 under Interface if wanted, then apply and save. Storage devices ship off until enabled under Game Sources, with a boot-device exception for finding the loader's own files. Saved settings override these defaults. See [the defaults table](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Installation#opinionated-defaults).
 
 <a name="sections"></a>
 
@@ -117,7 +117,7 @@ Jump straight in, or use the search box up top to find any device, setting, or t
 
 
 
-- [Coverflow The default theme](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow)
+- [Coverflow The optional cover-art carousel](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow)
 
 
 
@@ -209,5 +209,5 @@ canonical project.
 
 ---
 
-Source: [index.html @ 2854a1bae2b1](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2854a1bae2b10282faa9e890f0ccf8b13c05e5ce/index.html).
+Source: [index.html @ f3bb337b56e0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3bb337b56e09b8205ee389a2cff85ecb8cf6515/index.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/index.html).

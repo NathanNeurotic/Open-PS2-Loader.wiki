@@ -50,6 +50,7 @@
 
 **Detailed references**
 
+- [Fresh-start defaults and saved settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Fresh-Start-Defaults)
 - [Complete repository guide](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Repository-Guide)
 - [Rolling release reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Release-Reference)
 - [APA hard disk safety and code 402](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/APA-Safety)

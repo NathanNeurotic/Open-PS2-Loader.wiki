@@ -63,10 +63,10 @@ The `RIPTOPL-LANGS` ZIP contains translated `.lng` files and matching fonts such
 
 ### Development and testing
 
-See [Languages](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Language-Maintenance), [Interface](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Interface-Behaviors) and [Testing a PR artifact](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/dea980ef4549de41dd1ee5e1261238a22da2080b/docs/TEST-BUILDS.md). The optional glyph fallback is implemented in `src/fntsys.c` and loaded by `src/lang.c`; `.github/scripts/test_cjk_font_fallback.py` tests the face-selection logic. [PR #917](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/917) provides the implementation history and verified build matrix. For a test build, use the artifact from the PR's matching GitHub Actions run, not an unrelated rolling release.
+See [Languages](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Language-Maintenance), [Interface](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Interface-Behaviors) and [Testing a PR artifact](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/bda9de23adf8948a2ed2b332dbb93db7e911c613/docs/TEST-BUILDS.md). The optional glyph fallback is implemented in `src/fntsys.c` and loaded by `src/lang.c`; `.github/scripts/test_cjk_font_fallback.py` tests the face-selection logic. [PR #917](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/917) provides the implementation history and verified build matrix. For a test build, use the artifact from the PR's matching GitHub Actions run, not an unrelated rolling release.
 
 **Related guide:** [Unicode Game Titles](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Game-Titles).
 
 ---
 
-Source: [docs/UNICODE-GAME-TITLES.md @ dea980ef4549](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/dea980ef4549de41dd1ee5e1261238a22da2080b/docs/UNICODE-GAME-TITLES.md).
+Source: [docs/UNICODE-GAME-TITLES.md @ bda9de23adf8](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/bda9de23adf8948a2ed2b332dbb93db7e911c613/docs/UNICODE-GAME-TITLES.md).

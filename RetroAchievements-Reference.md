@@ -541,4 +541,4 @@ report. A permanently failing driver still needs a new refresh/device event.
 
 ---
 
-Source: [docs/RETROACHIEVEMENTS.md @ dea980ef4549](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/dea980ef4549de41dd1ee5e1261238a22da2080b/docs/RETROACHIEVEMENTS.md).
+Source: [docs/RETROACHIEVEMENTS.md @ bda9de23adf8](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/bda9de23adf8948a2ed2b332dbb93db7e911c613/docs/RETROACHIEVEMENTS.md).

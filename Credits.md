@@ -177,7 +177,7 @@ For dedicated **testing, bug reports, and real-hardware feedback** that has repe
 caught issues and shaped fixes across this fork. Hands-on QA on real PS2 hardware is what turns
 a build that compiles into a build that actually works. Credited in the OPL CREDITS file:
 **eliminator1403**, **lucaslmgv**, **AndrewBento**, **AcidReach**, **bodvenomz**,
-**nuno6573**, **Blade1984**, **zackcage6**, **Vapor**, and **Aislinn🏳️‍⚧️**.
+**nuno6573**, **Blade1984**, **zackcage6**, **Vapor**, **V3ditata**, and **Aislinn🏳️‍⚧️**.
 
 **AdityaKumar7209 — Modulo-R1 (folder browsing idea)**
 
@@ -317,7 +317,7 @@ core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games#ember).
 
 Open PS2 Loader, and this fork, are licensed under the
 **Academic Free License version 3.0**. Review the
-[LICENSE](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/dea980ef4549de41dd1ee5e1261238a22da2080b/LICENSE)
+[LICENSE](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/bda9de23adf8948a2ed2b332dbb93db7e911c613/LICENSE)
 file in the repository for the full terms.
 
 **Why a fork at all, rather than contributing upstream?**
@@ -333,5 +333,5 @@ is where the community's energy should go for long-term development.
 
 ---
 
-Source: [credits.html @ 2854a1bae2b1](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2854a1bae2b10282faa9e890f0ccf8b13c05e5ce/credits.html).
+Source: [credits.html @ f3bb337b56e0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3bb337b56e09b8205ee389a2cff85ecb8cf6515/credits.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/credits.html).

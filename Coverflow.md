@@ -1,6 +1,6 @@
 # Coverflow
 
-RiptOPL's default theme — a centered cover-art carousel with an alpha-faded
+RiptOPL's optional built-in carousel theme — centered cover art with an alpha-faded
 reflection, animated scrolling between titles, and aspect-correct cover frames in both 4:3
 and widescreen. It is a **built-in theme**: no files to copy, active out of the box.
 
@@ -10,6 +10,9 @@ and widescreen. It is a **built-in theme**: no files to copy, active out of the 
 any custom `THM/` themes you add. You can switch to a different theme in
 **Interface → Theme** and switch back at any time. The **Coverflow Settings**
 button only appears in **Interface** while a Coverflow-based theme is active.
+Fresh configurations start with `<OPL>`, a 4:3 menu and Auto video mode.
+Choose `<Coverflow>` under **Settings → Interface → Theme**, apply and save.
+Widescreen is a separate choice; Coverflow also works in 4:3. Existing saved settings take precedence.
 
 <a name="how-it-works"></a>
 
@@ -135,5 +138,5 @@ not appear in the Coverflow Settings menu.
 
 ---
 
-Source: [coverflow.html @ 2854a1bae2b1](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2854a1bae2b10282faa9e890f0ccf8b13c05e5ce/coverflow.html).
+Source: [coverflow.html @ f3bb337b56e0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3bb337b56e09b8205ee389a2cff85ecb8cf6515/coverflow.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/coverflow.html).

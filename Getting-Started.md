@@ -103,13 +103,18 @@ On a fresh install, enable your storage options under **Game Sources**:
 
 1. Press **Start**, choose **Settings**, then open **Game Sources**.
 2. Turn **USB** on, and set **BDM Devices Start Mode** to **Auto** (or **Manual**).
-3. Press **OK** to return to the Settings screen, then choose **Save Changes** (on Japanese consoles, Circle confirms — the confirm button follows the console's regional convention).
+3. Press **OK** to return to the Settings screen, then choose **Save Changes**. Fresh settings use **Circle** to confirm; the button is configurable, so follow the on-screen prompt.
 
-The game list refreshes and your title should now appear in the Coverflow carousel.
+The game list refreshes and your title should now appear in the active theme. Fresh settings use
+`<OPL>`, 4:3 and Auto menu video mode. For the optional carousel, choose
+`<Coverflow>` under **Settings → Interface → Theme**, apply and save.
+Enable Widescreen separately if you want 16:9. Existing saved settings override these defaults.
 
 ### 4\. Launch a test game
 
-Scroll to your game in the Coverflow list (left / right on the D-pad or left stick), then press **Cross** to launch it. OPL loads the game using its built-in OPL core by default. If the game boots successfully, you are done.
+Select your game using the D-pad or left stick: up/down in the built-in OPL list, or left/right
+in Coverflow. Press the on-screen confirm button to launch it (**Circle** with fresh settings).
+OPL loads the game using its built-in OPL core by default. If the game boots successfully, you are done.
 
 If the game freezes or does not boot, open **Game Settings** for that title (highlight it, press **Triangle**) and try enabling compatibility modes one at a time. See [Per-game Settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Per-Game-Settings) for a full explanation of the compatibility flags.
 
@@ -155,7 +160,7 @@ You have a working game. Here are the most common things to set up next:
 
 
 
-- [Coverflow Tune the default cover-art theme](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow)
+- [Coverflow Choose and tune the optional carousel](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow)
 
 
 
@@ -189,5 +194,5 @@ First confirm the game files are in the correct folder on the device: `DVD/` for
 
 ---
 
-Source: [getting-started.html @ 2854a1bae2b1](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2854a1bae2b10282faa9e890f0ccf8b13c05e5ce/getting-started.html).
+Source: [getting-started.html @ f3bb337b56e0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3bb337b56e09b8205ee389a2cff85ecb8cf6515/getting-started.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/getting-started.html).

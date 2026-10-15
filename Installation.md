@@ -118,7 +118,7 @@ For Japanese UTF-8 game titles with English menus, a compatible RiptOPL build ca
 
 ### Launch RIPTOPL.ELF
 
-Boot through FMCB, FHDB, or your chosen launcher. On a fresh install you land on the **start menu** — no game-list tabs exist yet, because every device ships off. Enable a device and its tab appears, rendered by the Coverflow theme (RiptOPL's built-in cover-art carousel) once you have games in the right folders.
+Boot through FMCB, FHDB, or your chosen launcher. Fresh settings use the built-in `<OPL>` theme, a **4:3** menu and **Auto** video mode. Device start modes begin Off; enable a source and its tab appears once games are found. Boot-device discovery can enable access to the loader's own files. Existing settings can also be discovered outside the new installation folder.
 
 ### Enable your device
 
@@ -130,17 +130,21 @@ Go to **Settings → Save Changes** (or the equivalent save action in the settin
 
 ### Launch a game
 
-Back on the main list, your games appear under the device tabs. Highlight a title and press **Cross** (or **Circle** for Japanese-layout controllers — the confirm button follows standard OPL behavior and is configurable). The game boots via OPL's built-in core by default. To use Neutrino instead, open **Game Settings → Loader Core → Neutrino** for that title. See [Per-game Settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Per-Game-Settings).
+Back on the main list, your games appear under the device tabs. Highlight a title and use the on-screen confirm button (**Circle** with fresh settings; configurable). The game boots via OPL's built-in core by default. To use Neutrino instead, open **Game Settings → Loader Core → Neutrino** for that title. See [Per-game Settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Per-Game-Settings).
 
 <a name="opinionated-defaults"></a>
 
-## Opinionated defaults
+## Fresh-start defaults
 
-Unlike upstream OPL — which ships with most features off and expects you to enable them — RiptOPL boots with a set of opinionated defaults that are on from the very first launch, before you have saved any settings. You can change any of them under **Settings** at any time.
+These values apply when no saved master configuration is loaded. An ELF update preserves saved choices,
+and a clean installation folder can still discover a configuration on another device. RiptOPL reads
+`settings_riptopl.cfg` and can migrate `conf_riptopl.cfg`. You do not need to delete
+settings or saves to change the presentation: select **Widescreen: On** and **Theme: \<Coverflow\>**
+under **Settings → Interface** if wanted, apply, then save. These choices are independent; Coverflow works in 4:3 too.
 
 | Setting | Default | Where to change |
 | --- | --- | --- |
-| Widescreen (16:9) | ON | Interface |
+| Widescreen (16:9) | OFF (4:3 menu) | Interface |
 | Cover Art | ON | Interface → Artwork Settings |
 | Notifications (popups) | ON | Interface |
 | PS2 Logo | ON | Game Launching |
@@ -150,9 +154,10 @@ Unlike upstream OPL — which ships with most features off and expects you to en
 | USB, iLink, MX4SIO, Internal HDD (exFAT) | OFF | Game Sources |
 | Every start mode (HDD, MMCE, BDM devices, network, Apps, Favorites) | Off | Game Sources |
 | Video mode | Auto (0) | Interface (menu only) |
-| Theme | \<Coverflow\> (built-in) | Interface |
+| Theme | \<OPL\> (built-in); Coverflow optional | Interface |
+| Confirm button | Circle (configurable) | General \& System |
 | Write Operations (rename, delete, VMC creation) | ON | General \& System |
-| Show GameID Barcode (Pixel FX) | On (POPSTARTER only) | Interface |
+| Show GameID Barcode (Pixel FX) | OFF | Interface |
 | Network Connectivity | Off | Game Sources |
 
 **Start modes**
@@ -215,7 +220,7 @@ Only the **key** — the part before the suffix — changes with the kind of ite
 The suffix says which image it is — `_COV` is the cover, `_SCR` and
 `_SCR2` are screenshots, `_BG` a background, `_ICO` an icon. Which of them a
 given theme actually draws is up to that theme; see [Theme Engine](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes) for authoring, and
-[Coverflow](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow) for what the default theme uses.
+[Coverflow](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow) for the optional built-in carousel.
 
 **Many small files can be slow to open**
 
@@ -251,5 +256,5 @@ On a slow device a folder of loose images costs one file open per cover. **Cover
 
 ---
 
-Source: [install.html @ 2854a1bae2b1](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2854a1bae2b10282faa9e890f0ccf8b13c05e5ce/install.html).
+Source: [install.html @ f3bb337b56e0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3bb337b56e09b8205ee389a2cff85ecb8cf6515/install.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/install.html).
