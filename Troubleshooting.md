@@ -242,9 +242,9 @@ POPSTARTER's built-in path handles ordinary USB FAT32; the other supported block
 - If the PS1 list still appears empty, confirm the `*.VCD` files are in a `POPS/` folder at the device root (USB / MMCE / MX4SIO / iLink / SMB) or, for the internal APA HDD, inside the correct `__.POPS` / `__.POPS0`–`__.POPS9` partitions. Files in any other location are not scanned.
 - For exFAT HDD, confirm **Internal HDD (exFAT)** is enabled in **Game Sources** and that the HDD has mounted — the game list should show an **HDD Games** entry. VCDs on the exFAT HDD live in `massN:/POPS/`.
 
-**i UDPFS / UDPBD are Ember-only PS1 pages**
+**PS1 over UDPFS versus UDPBD**
 
-The network-page scanner currently enumerates Ember. For POPSTARTER VCD reads over UDPFS, use [Okeanos’s BDM-UDPFS Assault setup](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games#pops-udpfs): install the matching memory-card pair, keep other POPS files and configs on USB, and check uppercase `.VCD` paths and the server subnet. This pair does not support UDPBD. Automatic network VCD enumeration/equip is a separate integration step.
+UDPFS Files lists uppercase `POPS/*.VCD` alongside Ember. POPSTARTER needs Okeanos's matching `.udpfs` memory-card pair and valid matching USB runtime configs; its VCD handoff is awaiting console validation. UDPBD and UDPFS IMG remain Ember-only for PS1. See [POPS UDPFS setup](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games#pops-udpfs).
 
 **i Favorites always has four views**
 
@@ -317,7 +317,7 @@ Boot combos only. For every button RiptOPL responds to — the game list, menus,
 1. Back up any existing card. Record the exact error text and whether it appears during creation, after progress finishes, or during launch.
 2. Check that the game's device has a writable `VMC/` directory and enough space. For network cards, verify the server/share allows writes.
 3. Use the current rolling release before comparing MMCE behavior; its unsupported-query fix does not prove that a USB card is contiguous.
-4. Record the core (OPL or Neutrino), transport and filesystem. Native BDM VMC needs contiguous storage; Neutrino's game and card mappings share a fragment budget. See [VMC layout checks](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Virtual-Memory-Cards#fragmentation).
+4. Record the core (OPL or Neutrino), transport and filesystem. New native BDM cards request a contiguous reservation before formatting; existing cards still need a valid single extent. Neutrino's game and card mappings instead share a 64-fragment budget, and its prompt can skip the named VMC for a physical card. See [VMC layout checks](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Virtual-Memory-Cards#fragmentation).
 5. If retrying changes the result, include the before/after error, card filename and whether reboot brings it back. Avoid recreating a card containing the only copy of your saves.
 
 <a name="report-details"></a>
@@ -392,5 +392,5 @@ Neutrino is a game-loading core; RiptOPL can launch it or use OPL's native core.
 
 ---
 
-Source: [troubleshooting.html @ f3bb337b56e0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3bb337b56e09b8205ee389a2cff85ecb8cf6515/troubleshooting.html).
+Source: [troubleshooting.html @ fb0759215e81](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fb0759215e813ef743fd3b6b42a6081b361e1a7e/troubleshooting.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/troubleshooting.html).

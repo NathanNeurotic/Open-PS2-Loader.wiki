@@ -39,7 +39,7 @@ contributed code, ideas, or directly-ported features:
 | **rickgaiser's OPL** | rickgaiser | Various enhancements and modernisations used as a base | [GitHub](https://github.com/rickgaiser/Open-PS2-Loader) |
 | **Neutrino** | rickgaiser | **Launched, not derived from** — see [Special Thanks](#special-thanks). The external EE/IOP game-loader core RiptOPL hands games to per game, and the core behind the UDPBD block-device transport and the UDPFS network transports (a loose-ISO filesystem device plus a UDPFSBD block device), with its own IRX chain. Bundled in the release package. | [GitHub](https://github.com/rickgaiser/neutrino) |
 | **sOPL** (Stable OPL) | mystyq | Stability fixes and polish fed into the shared lineage | [GitHub](https://github.com/mystyq/Stable-Open-PS2-Loader) |
-| **uOPL** / **wOPL** | KrahJohlito | The single biggest influence on this fork: KrahJohlito's uOPL (Unofficial Open PS2 Loader) and its continuation wOPL, where the modern OPL experience was invented. The Neutrino external-core launcher and per-game Neutrino args; the Coverflow cover-art carousel; the Favorites tab and `favourites.bin` format; the PS2RD cheat-image loader | [GitHub](https://github.com/KrahJohlito/wOPL) |
+| **uOPL** / **wOPL** | KrahJohlito | The single biggest influence on this fork: KrahJohlito's uOPL (Unofficial Open PS2 Loader) and its continuation wOPL, where the modern OPL experience was invented. The Neutrino external-core launcher and per-game Neutrino args; the Coverflow cover-art carousel; the Favorites tab and `favourites.bin` format; the PS2RD cheat-image loader | Historical project; public repository unavailable at the October 2026 audit |
 | **uOPL fork** | Wolf3s | An independent uOPL fork that kept unique features and unmerged upstream work alive; contributions across the wOPL effort and the wider OPL scene | [GitHub](https://github.com/Wolf3s) |
 | **OPL Daily Builds (OPL DB)** | Jay-Jay-OPL / community | Build-pipeline patterns and 10th-Anniversary extras | [GitHub](https://github.com/Jay-Jay-OPL/OPL-Daily-Builds) |
 | **POPSLoader** | NathanNeurotic \& contributors | PS1/POPSTARTER launch chain; VCD listing; cover-art and GameID metadata integration | [GitHub](https://github.com/NathanNeurotic/POPSLoader) |
@@ -151,8 +151,10 @@ and four switchable library views. LUNA is **our #1 recommended alternative to R
 lightweight, customized Neutrino gameplay: if RiptOPL is more loader than you need, start there.
 
 He also contributes to RiptOPL directly: his
-[#733](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/733) brings LUNA's Collection
-cover-art screen to RiptOPL's renderer. Thank you for sharing your work with us.
+[#733](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/733) contributed LUNA's Collection display.
+[#977](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/977) supersedes that PR by adapting
+the display as the native [PSBBN Flow](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow#psbbn-flow) theme, retaining his
+perspective geometry and animation while preserving the normal R3 Favorite action. Thank you for sharing your work with us.
 
 **Okeanos — POPS UDPFS / BDM-UDPFS Assault**
 
@@ -311,13 +313,21 @@ PS2. It does not use POPS and does not depend on your console's firmware — but
 are distributed with Ember or with RiptOPL. See [Ember — the second PS1
 core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games#ember).
 
+<a name="dvr-tool"></a>
+
+## PSX DVR / DTL TOOL: developers and technical references
+
+The experimental [PSX DESR DVR ISO support](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PSX-DVR) builds upon [**pcm720**](https://github.com/pcm720/neutrino/tree/bsd-dvr)'s external DVR-enabled Neutrino backend; DVRP modules from [**ps2dev / PS2SDK contributors**](https://github.com/ps2dev/ps2sdk); and DVR initialization precedent in [**wLaunchELF\_R3Z**](https://github.com/saildot4k/wLaunchELF_R3Z) and the LaunchELF family. [PR #947](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/947) tracks RiptOPL's own integration.
+
+Credit also belongs to the PS2 community members who support Sony's **DTL-T10000 development TOOL** systems, including maintainers of [wOPL](https://github.com/ps2homebrew/wOPL) and upstream OPL's `DTL_T10000` build variants. These are **different** consoles from Sony's PSX DESR DVR; support for one does not prove compatibility with the other. Early PC CARD CompactFlash work independently credits [**mihhru / PS2CF**](https://github.com/mihhru/PS2CF) on the [CompactFlash page](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PC-CARD-CompactFlash).
+
 <a name="license"></a>
 
 ## License
 
 Open PS2 Loader, and this fork, are licensed under the
 **Academic Free License version 3.0**. Review the
-[LICENSE](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/bda9de23adf8948a2ed2b332dbb93db7e911c613/LICENSE)
+[LICENSE](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/be7b991d9bfeb37cba05cd3c506739bc20e274f5/LICENSE)
 file in the repository for the full terms.
 
 **Why a fork at all, rather than contributing upstream?**
@@ -333,5 +343,5 @@ is where the community's energy should go for long-term development.
 
 ---
 
-Source: [credits.html @ f3bb337b56e0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3bb337b56e09b8205ee389a2cff85ecb8cf6515/credits.html).
+Source: [credits.html @ fb0759215e81](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fb0759215e813ef743fd3b6b42a6081b361e1a7e/credits.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/credits.html).

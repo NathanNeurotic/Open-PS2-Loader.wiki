@@ -1,9 +1,25 @@
 # Interface behaviours
 
 Menu behaviours that are configured from *Settings* but need more than a one-line description:
-folder browsing, the parental lock, and the audio system.
+theme selection, folder browsing, the parental lock, and the audio system.
 
 For the button map, see [CONTROLS.md](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Controls-Reference). For UTF-8 Japanese and other Unicode game names with English menus, see [Unicode Game Titles](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Titles-Reference): place an optional `font_CJK.ttf` alongside `settings_riptopl.cfg` and restart; there is no UI toggle.
+
+---
+
+## Theme selection
+
+**Settings → Interface → Theme.** Choose `<OPL>` for the list, `<Coverflow>` for the centered
+carousel, or `<PSBBN Flow>` for the Collection-style perspective fan. Apply and save to retain
+the choice. Fresh configurations start with `<OPL>`, 4:3 and Auto video mode; theme and aspect
+are separate settings.
+
+Both flow themes rotate navigation on the main game list: Left/Right browse covers and Up/Down
+change sources. R3 remains Favorite, and info/settings screens keep their normal controls.
+**Coverflow Settings** tunes the `Coverflow` renderer; PSBBN Flow uses its fixed layout and
+25-frame glide. All three built-ins share the editable palette, artwork and audio settings.
+See [Controls](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Controls-Reference), [Fresh-start defaults](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Fresh-Start-Defaults), and the
+[Theme Engine reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Theme-Engine-Reference#psbbn-flow).
 
 ---
 
@@ -22,7 +38,7 @@ the loader flattening everything into one long list.
 
 ### Supported devices only
 
-Folder browsing works on **BDM devices** (USB, MX4SIO, iLink, exFAT HDD), **MMCE**, and **UDPFS in
+Folder browsing works on **BDM devices** (USB, MX4SIO, iLink, exFAT HDD and network-backed BDM slots), **MMCE**, and **UDPFS in
 Files mode**.
 
 It does **not** apply to:
@@ -31,7 +47,6 @@ It does **not** apply to:
 |---|---|
 | APA/PFS HDD | Stores games as HDLoader partitions; there is no `CD`/`DVD` directory tree to scan |
 | PS1 / VCD list | Same — the VCD view is not a directory scan |
-| UDPFS block device | Block transport, not a file tree |
 | SMB / ETH | **Deferred, not yet supported.** SMB paths use a different separator (`\`) from the loose-file scanners |
 
 Turning the setting on simply has no effect on those pages.
@@ -40,20 +55,22 @@ Turning the setting on simply has no effect on those pages.
 
 ## Parental lock
 
-**Parental Lock Password**, on **Settings → General & System**. Sets a password that must be entered
+**Parental Lock Password**, under **Settings → General & System → Security**. Sets a password that must be entered
 before configuration can be changed. Leave it blank to disable the lock.
 
 ### What it actually gates
 
-The parental lock guards **configuration and destructive actions, not game launching**. Anyone can
-still start any game on the list. Behind the password:
+The master password guards **configuration and destructive actions**. Individual PS2 games can
+additionally require it at launch. The configuration gate protects:
 
 * **Settings**, and the per-game / per-app settings screens (Triangle on a title)
 * **Rename** and **Delete** on a game entry
 * **Network compatibility update** and **Start NBD Server**
 
-> It is not a content filter. If your aim is to stop a particular game being played, the parental
-> lock will not do it — it stops the library being *changed*, not played.
+> To lock an individual PS2 game, enable **Parental Lock** in its Compatibility settings and save.
+> Each launch requires fresh authorization, including Favorites and remembered launches. This is
+> separate from unlocking settings for the session; unmarked games remain launchable. See
+> [Per-game parental lock](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Parental-Lock) for Test Changes, saved-lock removal and recovery.
 
 ### Setting, using and clearing it
 
@@ -86,8 +103,8 @@ track costs no extra RAM. It looks in this order and takes the first that works:
 
 1. `<theme>/sound/bgm.ogg` — a disk theme's own music.
 2. The **Default Theme Music** path from Audio Settings.
-3. `THM/bgm.ogg` under the active settings home — **built-in themes only** (`<OPL>` and
-   `<Coverflow>`). A disk theme never falls through to this.
+3. `THM/bgm.ogg` under the active settings home — **built-in themes only** (`<OPL>`,
+   `<Coverflow>` and `<PSBBN Flow>`). A disk theme never falls through to this.
 
 That order is why a disk theme with its own `sound/bgm.ogg` ignores your Default Theme Music setting:
 the theme wins. To use your own track everywhere, pick a theme that ships no music of its own.
@@ -113,7 +130,7 @@ eight:
 | `bd_connect.adp` | A block device is connected |
 | `bd_disconnect.adp` | A block device is removed |
 
-The two built-in themes use effects embedded in the ELF and read nothing from the card. A disk theme
+All three built-in themes use effects embedded in the ELF and read nothing from the card. A disk theme
 supplying only some of the eight falls back to the built-in sound for the rest.
 
 Sound effects, the boot sound, and background music each have their own on/off switch and their own
@@ -130,4 +147,4 @@ volume. See [THEME_ENGINE.md](https://github.com/NathanNeurotic/Open-PS2-Loader/
 
 ---
 
-Source: [docs/INTERFACE.md @ bda9de23adf8](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/bda9de23adf8948a2ed2b332dbb93db7e911c613/docs/INTERFACE.md).
+Source: [docs/INTERFACE.md @ be7b991d9bfe](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/be7b991d9bfeb37cba05cd3c506739bc20e274f5/docs/INTERFACE.md).

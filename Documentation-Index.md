@@ -1,0 +1,58 @@
+# RiptOPL documentation
+
+Start with [installation and first boot](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Installation)
+and [your first game](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Getting-Started).
+The [website](https://nathanneurotic.github.io/Open-PS2-Loader/) provides searchable task guides;
+the [wiki](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki) offers the same guides in GitHub.
+Use the references below for implementation details, exact limits and contributor workflows.
+
+## Installation and troubleshooting
+
+| Task | Reference |
+| --- | --- |
+| Choose a release, SDK flavour or package | [Release reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Release-Reference) |
+| Test a PR artifact or collect freeze diagnostics | [Test builds](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Test-Builds) |
+| Understand defaults and saved settings | [Fresh-start defaults](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Fresh-Start-Defaults) |
+| Diagnose setup or a failed launch | [Setup questions](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/be7b991d9bfeb37cba05cd3c506739bc20e274f5/docs/SETUP-QUESTIONS.md) · [Troubleshooting](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Troubleshooting) |
+| Recover a failed VMC creation | [VMC creation and recovery](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/VMC-Recovery) |
+| Diagnose an APA disk without formatting it | [APA safety](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/APA-Safety) · [Recovery tool](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/APA-Recovery-Tool) |
+
+## Sources and game cores
+
+| Topic | Reference |
+| --- | --- |
+| USB, MX4SIO and iLink | [Device setup](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/USB-MX4SIO-and-iLink) · [MX4SIO launch notes](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/MX4SIO-Reference) |
+| MMCE | [MMCE setup](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/MMCE) |
+| Internal HDD | [APA/exFAT guide](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Internal-HDD) · [exFAT and APA-Jail](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/EXFAT-Reference) |
+| SMB / UDPFS / UDPBD | [SMB](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/SMB) · [Network boot](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot) |
+| HTTP | [HTTP profile and limits](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/HTTP-Reference) · [Host conformance tools](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/HTTP-Conformance) |
+| Neutrino | [Installation, core selection, arguments, cheats and VMC](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino-Reference) |
+| PS1 | [POPSTARTER and Ember](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Reference), including POPS UDPFS and device/core restrictions |
+| RetroAchievements | [RA setup and runtime limits](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/RetroAchievements-Reference); requires its separate kit |
+| Experimental hardware | [PC CARD CF](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PC-CARD-CF-Reference) · [PSX DESR DVR](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/DESR-DVR-Reference) |
+
+## Settings and customization
+
+- [Controls](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Controls-Reference), [in-game reset](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/IGR-Reference), [GSM video](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/GSM-Reference) and [PADEMU](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PADEMU-Reference).
+- [Interface, folders and audio](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Interface-Behaviors), [theme authoring](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Theme-Engine-Reference), [languages](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Language-Maintenance) and [Unicode game titles](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Titles-Reference).
+- [Per-game parental locks](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Parental-Lock) and [autolaunch/global settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Autolaunch).
+- [SIO2MAN compatibility](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/SIO2MAN-Compatibility) for contributors investigating VMC/pad hooks.
+
+## Documentation maintenance and history
+
+[Maintenance](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/be7b991d9bfeb37cba05cd3c506739bc20e274f5/docs/MAINTAINING-DOCS.md) explains which source owns each surface, how to validate
+changes, and how to regenerate search and wiki content. The [October audit](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/be7b991d9bfeb37cba05cd3c506739bc20e274f5/docs/DOCUMENTATION-AUDIT-2026-10.md)
+records the reviewed revisions, corrections, link evidence and remaining validation limits.
+
+Integration plans, dated audits, community-report handoffs and `docs/superpowers/` are engineering
+history. Their old DONE/pending states, branches and package names describe that baseline;
+they are not current installation instructions. Start with the current reference above.
+Historical records remain available for provenance: [gap ledger](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/be7b991d9bfeb37cba05cd3c506739bc20e274f5/docs/DOCUMENTATION-GAPS.md),
+[community reports](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/be7b991d9bfeb37cba05cd3c506739bc20e274f5/docs/COMMUNITY_REPORTS_HANDOFF_2026-10-02.md), [contributor roadmap](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/be7b991d9bfeb37cba05cd3c506739bc20e274f5/docs/TECH_CONTRIBUTOR_ROADMAP_2026-10-03.md),
+[VMC audit](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/be7b991d9bfeb37cba05cd3c506739bc20e274f5/docs/VMC-AUDIT-2026-10-08.md), [Ember plan](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/be7b991d9bfeb37cba05cd3c506739bc20e274f5/docs/EMBER-INTEGRATION-PLAN.md),
+[HTTP plan](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/be7b991d9bfeb37cba05cd3c506739bc20e274f5/docs/HTTP-INTEGRATION-PLAN.md), [RA plan](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/be7b991d9bfeb37cba05cd3c506739bc20e274f5/docs/RETROACHIEVEMENTS-INTEGRATION-PLAN.md) and
+[legacy changelog](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/be7b991d9bfeb37cba05cd3c506739bc20e274f5/docs/OLD_DETAILED_CHANGELOG).
+
+---
+
+Source: [docs/README.md @ be7b991d9bfe](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/be7b991d9bfeb37cba05cd3c506739bc20e274f5/docs/README.md).

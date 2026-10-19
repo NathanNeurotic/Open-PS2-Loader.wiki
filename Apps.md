@@ -118,8 +118,8 @@ asks **REBOOT IOP?**:
 
 | Button | Result |
 | --- | --- |
-| **Cross** (YES) | Reset the IOP before the app starts, so it begins with a freshly reset I/O processor. |
-| **Circle** (NO) | Start the app on the IOP as RiptOPL left it, with its drivers still loaded. |
+| **Configured confirm button** (YES) | Reset the IOP before the app starts, so it begins with a freshly reset I/O processor. |
+| **Configured back button** (NO) | Start the app on the IOP as RiptOPL left it, with its drivers still loaded. |
 | **Triangle** | Cancel and stay in the list. |
 
 To answer it once for good, add `REBOOTIOP=YES` or `REBOOTIOP=NO` to the app's
@@ -140,8 +140,7 @@ gets the HDD cleanup before it starts, whichever answer you give.
 ## Cover art for apps
 
 Apps use the same `ART/` folder as games, on the device the app itself lives on. The lookup key
-is the app's **ELF filename** rather than a game ID, so an app booting `MYAPP.ELF` looks for
-`MYAPP`-keyed art. The suffix convention is unchanged — see [Coverflow](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow)
+is the app's **ELF filename** rather than a game ID, so an app booting `MYAPP.ELF` looks for `MYAPP.ELF`-keyed art (for example `MYAPP.ELF_COV.png`). The suffix convention is unchanged — see [Coverflow \& PSBBN Flow](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow)
 for the naming.
 
 An app box is **square**, where a PS2 case is portrait — 184×184 against 184×256 on the built-in theme —
@@ -173,5 +172,5 @@ positions the other entries rely on. Remove the extra line yourself if you do no
 
 ---
 
-Source: [apps.html @ f3bb337b56e0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3bb337b56e09b8205ee389a2cff85ecb8cf6515/apps.html).
+Source: [apps.html @ fb0759215e81](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fb0759215e813ef743fd3b6b42a6081b361e1a7e/apps.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/apps.html).

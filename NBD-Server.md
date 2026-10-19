@@ -25,7 +25,7 @@ The NBD server exports the drive as **read-only** when the **Write Operations** 
 
 ### Open the main menu
 
-From any game list, press **Triangle** to open the main menu.
+From any game list, press **Start** to open the main menu.
 
 ### Select "Start NBD Server"
 
@@ -134,7 +134,7 @@ wnbd-client.exe unmap hdd0
 
 ## macOS
 
-macOS is **not supported**. There is no NBD client available for macOS that is compatible with the lwNBD server.
+macOS is **not supported**. This project does not document or validate a macOS NBD client. Use one of the tested client environments above.
 
 <a name="hdl-dump-workflow"></a>
 
@@ -200,5 +200,5 @@ The lwNBD source is vendored from [github.com/bignaux/lwNBD](https://github.com/
 
 ---
 
-Source: [nbd.html @ f3bb337b56e0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3bb337b56e09b8205ee389a2cff85ecb8cf6515/nbd.html).
+Source: [nbd.html @ fb0759215e81](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fb0759215e813ef743fd3b6b42a6081b361e1a7e/nbd.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/nbd.html).

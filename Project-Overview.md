@@ -70,13 +70,14 @@ A **ps2build C\+\+ edition** is planned in collaboration with
 - **Favorites tab** — press **R3** to star any game; a virtual Favorites page gathers starred games from
   every device. Imports an existing uOPL / wOPL `favourites.bin`.
 - **Neutrino external core (per-game)** — hand a game to an external `neutrino.elf` instead of OPL's
-  built-in core, with a **Device** picker and a structured **Launch Args** screen.
+  built-in core, with a full **Neutrino Path** setting and a structured **Launch Args** screen.
 - **Network boot** — stream games from a PC over the LAN as their own list via **UDPBD** or **UDPFS** (Neutrino).
 - **PS1 games — two cores, flexible display** — **POPSTARTER** (`*.VCD`) and
   **Ember** (`*.cue`) share one PS1 library, while **PS2/PS1 Game Display** offers
   separate L3 views, a combined Mixed list with filters, or a locked PS2/PS1 list. UDPFS and UDPBD
   currently enumerate Ember; [POPS UDPFS](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games#pops-udpfs) uses Okeanos’s separate USB-first BDMA driver; APA HDD supports `__.EMBER` and `__.EMBER0`–`9`.
 - **Category settings layout** — organised category pages (Game Sources, General \& System, Network, Interface, Game Launching, PS Emulation Settings, Controller Settings, Audio Settings) instead of one flat list.
+- **[Optional PSBBN Flow theme](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow#psbbn-flow)** — dnunezx's Collection-style perspective fan, with a large focal cover on the right and a diminishing tail on the left. Select it in the Theme picker; native sources, artwork and launch actions are shared, and R3 remains Favorite. See the guide for build availability.
 - **Fresh-start defaults** — the built-in `<OPL>` theme, a 4:3 menu and Auto video mode. Cover art, notifications and the PS2 logo start on; sound effects, boot sound and music start off. Select Coverflow and 16:9 under Interface if wanted, then apply and save. Storage devices ship off until enabled under Game Sources, with a boot-device exception for finding the loader's own files. Saved settings override these defaults. See [the defaults table](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Installation#opinionated-defaults).
 
 <a name="sections"></a>
@@ -105,6 +106,14 @@ Jump straight in, or use the search box up top to find any device, setting, or t
 
 
 
+- [PSX DVR (DESR) Experimental read-only DVR ISO loading; special Neutrino required](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PSX-DVR)
+
+
+
+- [PC CARD CompactFlash Early Japanese PS2 models; experimental native core; hardware testing pending](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PC-CARD-CompactFlash)
+
+
+
 - [Network Boot UDPBD \& UDPFS](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot)
 
 
@@ -113,11 +122,11 @@ Jump straight in, or use the search box up top to find any device, setting, or t
 
 
 
-- [Neutrino Core Device \+ Args pickers](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino)
+- [Neutrino Core Runtime path and launch arguments](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino)
 
 
 
-- [Coverflow The optional cover-art carousel](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow)
+- [Coverflow \& PSBBN Flow Choose a cover-art theme and learn its controls](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow)
 
 
 
@@ -182,8 +191,8 @@ Jump straight in, or use the search box up top to find any device, setting, or t
 **[PS2-Servers](https://github.com/NathanNeurotic/PS2-Servers)** by **[Ripto](https://github.com/NathanNeurotic)** — all-in-one PC server launcher for **SMB, UDPFS, UDPBD and HTTP**.\
 **[udpfs-server](https://github.com/YouKnow-sys/udpfs-server)** by **[YouKnow-sys](https://github.com/YouKnow-sys)** — the same idea from a phone: an **Android** app that shares folders and disk images to the PS2 over **UDPFS**, found by broadcast so there is no server address to type in on the console. Built on [udpfsd](https://github.com/pcm720/udpfsd) by pcm720; MIT licensed.\
 **[OrbitPS2 Manager](https://github.com/Luden02/OrbitPS2-Manager)** by **[Luden](https://github.com/Luden02)** — cross-platform PC library manager for importing discs, artwork/screenshots, ZSO compression, per-game settings and VMC management.\
-**[LUNA](https://github.com/dnunezx/LUNA)** by **[darkladark](https://github.com/dnunezx)** — *Lightweight Unified Neutrino Access*, a visual PS2 loader built on NHDDL and Neutrino, and our **#1 recommended alternative** if RiptOPL is more loader than you need. darkladark also contributes to RiptOPL: its Collection cover-art screen came from LUNA (#733).\
-**[RIPPS2](https://github.com/akilluminati47/RIPPS2)** by **Akilluminati47** — our daughter project: a PS2-inspired front end with a **web-theme beta** at **[akilluminati47.github.io/RIPPS2](https://akilluminati47.github.io/RIPPS2/)**. A custom OPL theme and `RIPPS2.elf` are planned next; the project is still alpha, but we recommend it as an alternative with features intended to be on par with RiptOPL.\
+**[LUNA](https://github.com/dnunezx/LUNA)** by **[darkladark](https://github.com/dnunezx)** — *Lightweight Unified Neutrino Access*, a visual PS2 loader built on NHDDL and Neutrino, and our **#1 recommended alternative** if RiptOPL is more loader than you need. darkladark also contributes to RiptOPL: the PSBBN Flow theme adapts LUNA's Collection display (#733, superseded by #977), preserving the normal R3 favorite action.\
+**[RIPPS2](https://github.com/akilluminati47/RIPPS2)** by **Akilluminati47** — our daughter project: a PS2-inspired front end with a **web-theme beta** at **[akilluminati47.github.io/RIPPS2](https://akilluminati47.github.io/RIPPS2/)**. It now offers a downloadable PS2 ELF; consult its own releases and compatibility notes for current builds.\
 **[OPL PS1 AIO Converter GUI](https://github.com/shaanhomebrew-cloud/OPL-PS1-AIO-Converter-GUI)** by **[shaan](https://github.com/shaanhomebrew-cloud)** — Windows all-in-one PS1/POPStarter preparation tool for BIN/CUE → VCD conversion and installation to USB, MX4SIO, MMCE, iLink, exFAT HDD, SMB and APA internal HDD.\
 **[xeRAbora](https://github.com/hacan359/xerabora)** by **[hacan359](https://github.com/hacan359)** — the PC client for **RetroAchievements** on real PS2 hardware. Recommended client: **[v0.1.0-alpha.17](https://github.com/hacan359/xerabora/releases/tag/v0.1.0-alpha.17)**. RiptOPL's RA build supports **xeRAbora v0.1.0-alpha.17** and its snapshot-only Mode 6 behavior. xeRAbora runs rcheevos, talks to the RetroAchievements servers, unlocks achievements and builds the per-game watch list. Shipped as a shortcut inside `RIPTOPL-RetroAchievements-*.zip`; MIT licensed. RiptOPL’s RA stabilization on real hardware was driven by **[oMrRexD](https://github.com/oMrRexD)**, whose PRs #702–#705 fixed the ee\_core stack squeeze, MMCE DEV9 path, cold-launch networking and settings placement.\
 **[OPL HTTP PC server](https://github.com/Docmine17/Open-PS2-Loader-HTTP)** by **[Docmine17](https://github.com/Docmine17)** — the PC side of RiptOPL’s **HTTP** protocol: a small static HTTP server with byte-range support that serves your `games.csv` catalog and streams the ISOs. RiptOPL works with it **unmodified** — no new API, no catalog conversion, no changed layout — with host conformance checks against the upstream server; PS2 hardware validation is still pending.\
@@ -209,5 +218,5 @@ canonical project.
 
 ---
 
-Source: [index.html @ f3bb337b56e0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3bb337b56e09b8205ee389a2cff85ecb8cf6515/index.html).
+Source: [index.html @ fb0759215e81](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fb0759215e813ef743fd3b6b42a6081b361e1a7e/index.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/index.html).

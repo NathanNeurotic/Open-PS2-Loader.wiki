@@ -66,7 +66,7 @@ If you have a suitable Japanese font in the [language pack](https://github.com/N
 
 ## Compatible build / test artifact
 
-Download [**OPL-OFFICIALROLLING** from the PR #917 Actions run](https://github.com/NathanNeurotic/Open-PS2-Loader/actions/runs/38251591567/artifacts/11747219931) (GitHub sign-in may be required). This is a compiled ELF ZIP with a build manifest, **not a CJK-font bundle**. Artifacts expire. You can also check [Releases](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Releases) for builds containing the merged implementation. Hardware verification remains separate from successful CI. Back up your known-good ELF, settings and saves before updating.
+Use a current [release](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Releases) whose source contains merged PR #917. The optional `font_CJK.ttf` is user-provided, not bundled with a loader artifact. For a specifically requested preview, follow [the Actions test-build instructions](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Releases#test-artifacts); artifacts require sign-in and expire. A successful compile is separate from font/display hardware testing.
 
 <a name="troubleshoot"></a>
 
@@ -84,11 +84,11 @@ Download [**OPL-OFFICIALROLLING** from the PR #917 Actions run](https://github.c
 
 The PS2 has 32 MiB of EE RAM. Full Japanese/CJK fonts can consume many megabytes. Use smaller appropriately licensed subsets where possible. The font renderer has four 256×256 glyph atlas pages per font; very large collections of distinct visible glyphs can exceed that budget. The font is loaded only once at startup, not during list scrolling.
 
-Source reference: [full documentation](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Titles-Reference) · [wiki-ready page](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/bda9de23adf8948a2ed2b332dbb93db7e911c613/docs/wiki/Unicode-Game-Titles.md) · [interface languages](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Languages).
+Source reference: [full documentation](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Titles-Reference) · [wiki-ready page](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Game-Titles) · [interface languages](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Languages).
 
 **Detailed reference:** [Unicode game titles reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Titles-Reference).
 
 ---
 
-Source: [unicode-titles.html @ f3bb337b56e0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3bb337b56e09b8205ee389a2cff85ecb8cf6515/unicode-titles.html).
+Source: [unicode-titles.html @ fb0759215e81](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fb0759215e813ef743fd3b6b42a6081b361e1a7e/unicode-titles.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/unicode-titles.html).

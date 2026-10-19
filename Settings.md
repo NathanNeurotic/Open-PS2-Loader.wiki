@@ -1,3 +1,7 @@
+**Experimental hardware features**
+
+The [PSX DVR ISO reader](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PSX-DVR) is implemented on `rebuild/main` with DESR hardware gating; a separate opt-in DVR switch is proposed in [PR #955](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/955). That PR also introduces [PC CARD CompactFlash](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PC-CARD-CompactFlash) for early Japanese PS2 consoles. Neither switch should be assumed to exist in the current standard release.
+
 # Settings Reference
 
 Every settings screen in RiptOPL, in the order the loader shows them. Each table lists the
@@ -142,9 +146,9 @@ the list as browsable entries instead of the loader flattening everything into o
 
 **Supported devices only**
 
-Folder browsing works on **BDM devices** (USB, MX4SIO, iLink, exFAT HDD), **MMCE**, and
+Folder browsing works on **BDM devices** (USB, MX4SIO, iLink, exFAT HDD and network-backed BDM slots), **MMCE**, and
 **UDPFS in Files mode**. It does **not** apply to the APA/PFS HDD or the PS1/VCD list, which do not scan
-a `CD`/`DVD` directory tree at all, nor to the UDPFS block device. **SMB is not
+a `CD`/`DVD` directory tree at all, **SMB is not
 supported yet** — its paths use a different separator and it is deliberately deferred. Turning the setting
 on simply has no effect on those pages.
 
@@ -159,17 +163,15 @@ invalid password, such as the master override itself, is rejected.
 
 ### What the lock actually gates
 
-The parental lock guards **configuration and destructive actions**, not game launching. Anyone can
-still start any game on the list. What is behind the password:
+The master password guards **configuration and destructive actions**. Individual PS2 games can additionally require it at launch. The configuration gate protects:
 
 - **Settings** and the per-game / per-app settings screens (Triangle on a title)
 - **Rename** and **Delete** on a game entry
 - **Network compatibility update** and **Start NBD Server**
 
-**It is not a content filter**
+**Lock an individual PS2 game**
 
-If your aim is to stop a particular game being played, the parental lock will not do it — it stops the
-library being *changed*, not played.
+Enable **Parental Lock** in that game's Compatibility settings and save. Each launch requires a fresh password, including Favorites and remembered launches. Unmarked games remain launchable. Test Changes and saving/removing a stored game lock also enforce authorization. See [per-game locks](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Per-Game-Settings#parental-lock).
 
 <a name="parental-lock-usage"></a>
 
@@ -278,7 +280,7 @@ How the menu looks: game display, theme, artwork, colours, language, and screen 
 | Show \[PS1\]/\[PS2\] Labels | Off / On | Starts each disc-game row with `[PS1]` or `[PS2]`, which helps in the *Mixed* view. Off by default. Display only: names, sorting, renames and favourites are unchanged, and app and folder rows are never labelled. |
 | Show CFG Titles in Game Lists | Off / On | Shows the `Title=` line from each game's CFG instead of its file name, and sorts by it. Off by default: every list refresh then reads every game's CFG, so large SMB, MMCE and MX4SIO libraries load slower. Display only: renames, favourites, art and launching keep the file name. See [Unicode game titles](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Game-Titles#cfg-titles). |
 | Video Mode | Auto / PAL / NTSC / … | Output mode for the **menu**. *Auto* follows the console. The two *FLICKER-FREE* entries at the end of the list send the same 480i/576i signal but read both fields from the same lines, so thin lines and font edges stop strobing on a CRT — at the cost of half the vertical detail. After a change, **hold** Accept to keep the new mode; a tap does nothing, and Back or 10 seconds restores the old one (see [Keeping a new video mode](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Controls#keep-video-mode)). Games use GSM instead; see [GSM Video Modes](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/GSM). |
-| Theme | *built-in and installed themes* | A fresh configuration starts with `<OPL>`. Select the optional `<Coverflow>` carousel here, then apply and save. Saved theme choices override the default. External themes are read from `THM/` on each device. See [Theme Engine](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes). |
+| Theme | *built-in and installed themes* | A fresh configuration starts with `<OPL>`. Select the optional `<Coverflow>` carousel or `<PSBBN Flow>` perspective fan here, then apply and save. Both use Left/Right to browse covers and keep R3 as Favorite. See [PSBBN Flow and build availability](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow#psbbn-flow). Saved theme choices override the default. External themes are read from `THM/` on each device. See [Theme Engine](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes). |
 | Coverflow Settings | \[sub-screen\] | See [Coverflow Settings](#coverflow-settings). |
 | Artwork Settings | \[sub-screen\] | See [Artwork Settings](#artwork-settings). |
 | Colors | \[sub-screen\] | See [Colors](#colors-settings). |
@@ -287,7 +289,7 @@ How the menu looks: game display, theme, artwork, colours, language, and screen 
 | Notifications | Off / On | Brief on-screen notices when a config, theme or language file loads, or a partition mounts. On by default. |
 | Sort Games Alphabetically | Off / On | Sorts game lists by title. Off lists games in the order they are found. On by default. |
 | Automatic Refresh | Off / On | Re-scans for newly connected devices and adds their games without a manual refresh. Off by default. |
-| Widescreen | Off / On | Draws the menu for a 16:9 screen when On. Fresh configurations start Off (4:3); saved choices override this. Selecting Coverflow does not enable widescreen. |
+| Widescreen | Off / On | Draws the menu for a 16:9 screen when On. Fresh configurations start Off (4:3); saved choices override this. Selecting either flow theme does not enable widescreen. |
 | H-POS | −300–300 | Horizontal screen offset. |
 | V-POS | −300–300 | Vertical screen offset. |
 | Overscan | 0–100 | Shrinks the drawn area inward to compensate for overscan. |
@@ -308,7 +310,7 @@ the display pickers above no longer allow is discarded, not forced.
 
 ### Coverflow Settings
 
-Tunable live while the Coverflow theme is active. See [Coverflow](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow) for full detail.
+These options tune `Coverflow` elements, including custom themes, and can be edited before selecting a theme. PSBBN Flow retains its fixed perspective layout, distance shading and 25-frame animation. See [Coverflow \& PSBBN Flow](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow) for full detail.
 
 | Option | Values | Description |
 | --- | --- | --- |
@@ -324,9 +326,10 @@ Tunable live while the Coverflow theme is active. See [Coverflow](https://github
 | Option | Values | Description |
 | --- | --- | --- |
 | Cover Art | Off / On | Loads cover art. When off, no art images are loaded even if present. On by default. |
+| Logo Artwork | Off / On | Shows LGO images such as `<ID>_LGO.png`, including theme placeholders and LGO list decorators. Independent of ICO disc art and the game-launch PS2 Logo. On by default. |
 | Disc Artwork | Off / On | Shows the theme's disc art: every image keyed on the `ICO` suffix (`<ID>_ICO` in `ART/`), including the theme's own placeholder for it. Turn it off to hide the disc while keeping covers and backgrounds. On by default. |
 | Background Art | Off / On | Shows a game's background image (`<ID>_BG` in `ART/`) when the theme uses one. On by default. |
-| 3D Save Icons | Off / On | Shows a save icon where the theme has a spot for it (both built-in themes do). PS2 titles use the assigned VMC first, then memory cards. PS1 titles read the 2D save icon from POPSTARTER's SLOT0.VMC/SLOT1.VMC or Ember's MC1.vmc/MC2.vmc in the game's save folder; those cards appear after the emulator creates them. Off by default. Themes place it with the [SaveIcon element](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes#saveicon). |
+| 3D Save Icons | Off / On | Shows a save icon where the theme has a spot for it (`<OPL>` and `<Coverflow>` do; `<PSBBN Flow>` does not place one by default). PS2 titles use the assigned VMC first, then memory cards. PS1 titles read the 2D save icon from POPSTARTER's SLOT0.VMC/SLOT1.VMC or Ember's MC1.vmc/MC2.vmc in the game's save folder; those cards appear after the emulator creates them. Off by default. Themes place it with the [SaveIcon element](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes#saveicon). |
 | Cover Art .tar Archive | Off / On | Also reads art from an `ART/art.tar` archive alongside the loose image files. Off by default. |
 | Art Delay | 0 (Instant) / 2 (Fast) / 5 (Medium) / 8 (Standard) | How many frames the cursor must rest on a title before its art starts loading. *0*, the default, loads straight away; a higher value skips art for titles you scroll past. |
 
@@ -410,7 +413,7 @@ PS1 games: both cores (POPSTARTER and Ember), the PS1 list, and the BDMA driver 
 | Option | Values | Description |
 | --- | --- | --- |
 | POPSTARTER.ELF Path | text (full path) | Where `POPSTARTER.ELF` is. *\<not set\>* (the default) looks in the VCD's own `POPS` folder, then `mc0:`/`mc1:`; APA HDD VCDs use `__common/POPS`. A path you set is tried first, on any device, and falls back the same way when it is unavailable. The editor takes the whole path. Replaces the old *POPSTARTER.ELF Device* picker, whose device choice becomes the matching path when you upgrade. SMB PS1 VCDs also use an `SB.<name>.ELF` selector. |
-| RetroGEM Game ID | Off / On | Draws the game-ID barcode read by Pixel FX / RetroGEM / PS2Digital when a PS1 VCD launches. On by default. |
+| RetroGEM Game ID | Off / On | Controls the PS1 half of Show GameID Barcode (Pixel FX). Fresh settings leave the barcode Off; use the combined Interface picker to select PS1, PS2 or both. |
 | Ember Display Mode | Default / 240p / 480i / 480p | Output mode Ember uses, written to `settings.txt` in the launching device's `EMBER` folder. *480p* needs component or HDMI (composite shows no picture), so choosing it asks first. RiptOPL used to label 480i as "480p"; it has always written 480i. |
 | Ember Timing | Default / Auto / NTSC / PAL | Ember's timing standard, written to the same `settings.txt`. |
 | Ember Dithering | Default / On / Off | Ember's dithering, written to the same `settings.txt`. |
@@ -442,7 +445,7 @@ Opened from PS Emulation Settings or Interface.
 | Option | Values | Description |
 | --- | --- | --- |
 | Scrolling Speed | Slow / Medium / Fast | List scrolling speed. Default Medium. |
-| Select Button | Circle / Cross | Which face button confirms. The default follows the console: Circle on Japanese consoles, Cross elsewhere. |
+| Select Button | Circle / Cross | Which face button confirms. Fresh RiptOPL settings use Circle. Saved preferences override it; follow the on-screen hints. |
 | Analog X-Axis Sensitivity | Off / Low / Medium / High | How readily the left stick moves the cursor horizontally. *Off* stops the stick navigating on that axis. Default Low. |
 | Analog Y-Axis Sensitivity | Off / Low / Medium / High | The same for the vertical axis. |
 | Controller Vibration in Menus | Off / On | A short vibration when moving the cursor, confirming or going back. Needs a DualShock in analog mode. On by default. |
@@ -473,7 +476,7 @@ memory, so a long track costs no extra RAM. It looks in this order and takes the
 1. `<theme>/sound/bgm.ogg` — a disk theme's own music.
 2. The **Default Theme Music** path set above.
 3. `THM/bgm.ogg` under the active settings home — **built-in themes only**
-   (`<OPL>` and `<Coverflow>`). A disk theme never falls through to this.
+   (`<OPL>`, `<Coverflow>` and `<PSBBN Flow>`). A disk theme never falls through to this.
 
 That order is why a disk theme with its own `sound/bgm.ogg` ignores your Default Theme Music
 setting: the theme wins. To use your own track everywhere, pick a theme that ships no music of its own.
@@ -497,7 +500,7 @@ other rate, such as 16 kHz, plays no music at all; the menu carries on silently
 | `bd_connect.adp` | A block device is connected |
 | `bd_disconnect.adp` | A block device is removed |
 
-The two built-in themes use effects embedded in the ELF and read nothing from the card. A disk theme
+All three built-in themes use effects embedded in the ELF and read nothing from the card. A disk theme
 supplying only some of the eight falls back to the built-in sound for the rest. See
 [Theme Engine](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes).
 
@@ -535,5 +538,5 @@ of core. See [Per-game Settings](https://github.com/NathanNeurotic/Open-PS2-Load
 
 ---
 
-Source: [settings.html @ f3bb337b56e0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3bb337b56e09b8205ee389a2cff85ecb8cf6515/settings.html).
+Source: [settings.html @ fb0759215e81](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fb0759215e813ef743fd3b6b42a6081b361e1a7e/settings.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/settings.html).

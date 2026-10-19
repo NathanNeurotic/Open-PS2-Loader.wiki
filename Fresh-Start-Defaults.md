@@ -11,6 +11,7 @@ another device.
 | Menu video mode | Auto; regional interlaced output | Settings → Interface |
 | Theme | Built-in `<OPL>` | Settings → Interface → Theme |
 | Coverflow | Available as the optional built-in `<Coverflow>` theme | Settings → Interface → Theme |
+| PSBBN Flow | Available as the optional built-in `<PSBBN Flow>` theme | Settings → Interface → Theme |
 | Cover and disc artwork | On | Settings → Interface → Artwork Settings |
 | Notifications | On | Settings → Interface |
 | PS2 logo | On | Settings → Game Launching |
@@ -32,6 +33,11 @@ and **Theme: `<Coverflow>`** under **Settings → Interface**, apply the changes
 then save. Coverflow works in both 4:3 and 16:9; selecting it does not enable
 widescreen. A theme supplied with a separate package may have a different name.
 
+For the Collection-style perspective fan, choose **Theme: `<PSBBN Flow>`** in the same picker,
+then apply and save. It also supports 4:3 and 16:9 without changing the aspect setting.
+Both flow themes use Left/Right to browse covers and Up/Down to change sources; R3 remains Favorite.
+See [PSBBN Flow](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Theme-Engine-Reference#psbbn-flow) for artwork and authoring details.
+
 Existing `settings_riptopl.cfg` values override these defaults. The legacy
 `conf_riptopl.cfg` can also be migrated. If the menu looks different after an
 upgrade, inspect the active settings and configuration location rather than
@@ -43,11 +49,14 @@ at boot is an explicit 480p menu-recovery override, not the fresh default;
 for the connected display.
 
 Implementation references: `setDefaults()` and saved-setting loading in
-[src/opl.c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/bda9de23adf8948a2ed2b332dbb93db7e911c613/src/opl.c), and the initial built-in theme and saved theme selection
-in [src/themes.c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/bda9de23adf8948a2ed2b332dbb93db7e911c613/src/themes.c). Coverflow tuning defaults are three covers,
+[src/opl.c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/be7b991d9bfeb37cba05cd3c506739bc20e274f5/src/opl.c), and the initial built-in theme and saved theme selection
+in [src/themes.c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/be7b991d9bfeb37cba05cd3c506739bc20e274f5/src/themes.c). Coverflow tuning defaults are three covers,
 Large center scale (45), 200 ms animation, and side-cover dimming off; they take
-effect when a theme uses the Coverflow renderer.
+effect when a theme uses the `Coverflow` renderer. PSBBN Flow keeps its own fixed perspective
+layout, six-cover tail and 25-frame cubic animation; these tuning values do not change it.
+
+Experimental PC CARD CF and DESR DVR ISO discovery both default to **Off**. Enable them explicitly in Game Sources; hardware checks still apply. See [PC CARD CF](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PC-CARD-CF-Reference) and [DESR DVR](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/DESR-DVR-Reference).
 
 ---
 
-Source: [docs/DEFAULTS.md @ bda9de23adf8](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/bda9de23adf8948a2ed2b332dbb93db7e911c613/docs/DEFAULTS.md).
+Source: [docs/DEFAULTS.md @ be7b991d9bfe](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/be7b991d9bfeb37cba05cd3c506739bc20e274f5/docs/DEFAULTS.md).

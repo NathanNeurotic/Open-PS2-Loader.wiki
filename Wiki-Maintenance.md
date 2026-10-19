@@ -9,9 +9,9 @@ edit the source checkouts, run `docs-sync.yml`, change translations, or deploy t
 - **Task guides:** edit the corresponding `gh-pages` HTML page through the project's normal review process.
 - **Detailed references:** edit the corresponding Markdown document on `rebuild/main`.
 - **Generated external-tools sections:** edit the templates in `.github/workflows/docs-sync.yml`; direct edits to their generated source output will be overwritten by the existing workflow.
-- **Wiki homepage, navigation, source mappings and conversion:** edit `_tools/build.py` in this wiki repository.
+- **Wiki homepage, navigation, source mappings and conversion:** edit `.github/scripts/wiki_sync.py` on `rebuild/main` through a normal PR.
 
-Every imported page has an exact source-commit link at the bottom. Correct its source,
+Every imported page or source index has an exact source-commit link at the bottom. Correct its source,
 then regenerate the wiki. Direct edits to imported wiki pages are overwritten on the
 next rebuild. Integration plans and the internal documentation gap checklist are not
 published as user guides; links to those files remain links to the source repository.
@@ -25,6 +25,10 @@ site checkouts must be clean. Existing working copies are also accepted by the b
 git clone --depth 1 --single-branch --branch rebuild/main https://github.com/NathanNeurotic/Open-PS2-Loader.git source
 git clone --depth 1 --single-branch --branch gh-pages https://github.com/NathanNeurotic/Open-PS2-Loader.git site
 git clone https://github.com/NathanNeurotic/Open-PS2-Loader.wiki.git wiki
+git -C source fetch origin be7b991d9bfeb37cba05cd3c506739bc20e274f5
+git -C source checkout --detach FETCH_HEAD
+git -C site fetch origin fb0759215e813ef743fd3b6b42a6081b361e1a7e
+git -C site checkout --detach FETCH_HEAD
 cd wiki
 python -m venv .venv
 ```
@@ -33,8 +37,8 @@ Activate the environment with `.venv\Scripts\activate` on Windows or
 `source .venv/bin/activate` on Linux/macOS, then run:
 
 ```sh
-python -m pip install -r _tools/requirements.txt
-python _tools/build.py --source ../source --site ../site
+python -m pip install -r ../source/.github/requirements-docs.txt
+python ../source/.github/scripts/wiki_sync.py --source ../source --site ../site --wiki .
 git diff --check
 git diff --stat
 git diff
@@ -52,14 +56,13 @@ publication job or additional credential configured by this setup.
 
 ## Coverage and source revisions
 
-- Source: [bda9de23adf8](https://github.com/NathanNeurotic/Open-PS2-Loader/commit/bda9de23adf8948a2ed2b332dbb93db7e911c613)
-- Website: [f3bb337b56e0](https://github.com/NathanNeurotic/Open-PS2-Loader/commit/f3bb337b56e09b8205ee389a2cff85ecb8cf6515)
+- Source: [be7b991d9bfe](https://github.com/NathanNeurotic/Open-PS2-Loader/commit/be7b991d9bfeb37cba05cd3c506739bc20e274f5)
+- Website: [fb0759215e81](https://github.com/NathanNeurotic/Open-PS2-Loader/commit/fb0759215e813ef743fd3b6b42a6081b361e1a7e)
 - All website HTML pages are included, with explicit source-to-wiki mappings.
-- The complete README, release reference and selected user/developer Markdown guides are included.
+- Current user/developer references are included. Overlapping references keep their old URLs and anchors as short indexes pointing to the current guide and pinned source sections.
 - `_tools/manifest.json` records source revisions, per-page origins, output hashes and validation counts.
 
 Website search, styling and JavaScript controls belong to the website. In the wiki,
 tables are static and expandable explanations are shown in full. Content, code examples,
-and section destinations are preserved. Site and source guides may overlap; paired pages
-link to one another and retain their source provenance rather than silently combining
-potentially different instructions.
+and section destinations are preserved. Overlapping guides use one wiki reading page plus a short source-section index.
+Unique source references remain complete. Legacy page names and heading anchors are preserved.

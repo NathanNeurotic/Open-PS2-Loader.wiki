@@ -4,14 +4,9 @@ RiptOPL ships the full PS2RD cheat engine. Drop a `.cht` file in the `CHT`
 folder, enable cheats in **Game Settings**, and choose whether OPL applies them automatically or
 shows you a selection menu before the game boots.
 
-**Neutrino and cheats**
+**Cheats depend on the runtime**
 
-The PS2RD cheat engine is an **OPL core feature**. When a game's Loader Core is set to
-**Neutrino**, opening **Cheat Settings** shows a notice that the feature is not used with the
-Neutrino core, and no cheat options are presented; the cheat engine does not run
-— Neutrino manages the game environment itself. If you need cheats for a title, leave its Loader
-Core on **OPL** (the default). See [Neutrino Core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino) and
-[Per-game Settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Per-Game-Settings) for details.
+Native OPL runs PS2RD itself. Standard kits bundle a post-v1.8.0 Neutrino development runtime with text-cheat support; standalone Neutrino v1.8.0 and the RA kit's pinned ORBIT v1.0.2 do not provide that support. A valid `90xxxxxx` mastercode is required. See [Neutrino cheat setup](#neutrino).
 
 <a name="cht-files"></a>
 
@@ -296,7 +291,7 @@ if the source is set to Global). The relevant config keys are:
 
 
 
-- [Neutrino Core Why cheats are greyed under Neutrino](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino)
+- [Neutrino Core Runtime, path and launch-argument requirements](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino)
 
 
 
@@ -304,5 +299,5 @@ if the source is set to Global). The relevant config keys are:
 
 ---
 
-Source: [cheats.html @ f3bb337b56e0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3bb337b56e09b8205ee389a2cff85ecb8cf6515/cheats.html).
+Source: [cheats.html @ fb0759215e81](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fb0759215e813ef743fd3b6b42a6081b361e1a7e/cheats.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/cheats.html).

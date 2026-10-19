@@ -12,7 +12,8 @@ settings and troubleshooting guides close by.
 
 The [documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/), [repository documentation](https://github.com/NathanNeurotic/Open-PS2-Loader/tree/rebuild/main/docs),
 and this wiki offer complementary ways to read the project guides. The wiki includes
-the website's task guides and the repository's detailed references. Language support
+the website's task guides and unique repository references. Overlapping source references are linked
+as section indexes, so each subject has one main wiki reading page. Language support
 and translation maintenance are covered under [Languages](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Languages).
 
 ## Choose a starting point
@@ -22,6 +23,8 @@ and translation maintenance are covered under [Languages](https://github.com/Nat
 | Run my first PS2 game | [Getting started](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Getting-Started) |
 | Use USB, MX4SIO or iLink storage | [USB, MX4SIO and iLink](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/USB-MX4SIO-and-iLink) |
 | Use an SD2PSX or compatible MMCE device | [MMCE](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/MMCE) |
+| Test a supplied preview or diagnose a failed save card | [Test builds](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Test-Builds) · [VMC recovery](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/VMC-Recovery) |
+| Use experimental special hardware | [DESR DVR](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PSX-DVR) · [PC CARD CF](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PC-CARD-CompactFlash) |
 | Use an internal HDD | [APA and exFAT HDD](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Internal-HDD) · [Disk safety and code 402](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/APA-Safety) |
 | Share games from a PC or NAS | [SMB](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/SMB) · [UDPFS / UDPBD](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot) · [HTTP](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/HTTP) |
 | Choose between OPL and Neutrino | [Neutrino](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino) · [Per-game settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Per-Game-Settings) |
@@ -51,6 +54,8 @@ a guide does not establish hardware compatibility.
 - [USB, MX4SIO and iLink](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/USB-MX4SIO-and-iLink)
 - [MMCE](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/MMCE)
 - [Internal HDD: APA and exFAT](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Internal-HDD)
+- [PSX DESR DVR (experimental)](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PSX-DVR)
+- [PC CARD CompactFlash (experimental)](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PC-CARD-CompactFlash)
 - [SMB shares](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/SMB)
 - [Network boot: UDPFS and UDPBD](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot)
 - [HTTP](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/HTTP)
@@ -90,24 +95,18 @@ a guide does not establish hardware compatibility.
 
 ### Detailed repository references
 
+- [Documentation index](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Documentation-Index)
+- [Test builds and diagnostics](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Test-Builds)
+- [VMC creation and recovery](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/VMC-Recovery)
+- [PC CARD CF implementation reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PC-CARD-CF-Reference)
+- [DESR DVR implementation reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/DESR-DVR-Reference)
+- [Per-game parental lock](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Parental-Lock)
+- [SIO2MAN hook compatibility](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/SIO2MAN-Compatibility)
 - [Fresh-start defaults and saved settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Fresh-Start-Defaults)
-- [Complete repository guide](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Repository-Guide)
-- [Rolling release reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Release-Reference)
 - [APA hard disk safety and code 402](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/APA-Safety)
 - [Autolaunch and global settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Autolaunch)
-- [Controls reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Controls-Reference)
-- [GSM reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/GSM-Reference)
-- [HTTP reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/HTTP-Reference)
-- [In-game reset reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/IGR-Reference)
 - [Folders, parental lock and audio](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Interface-Behaviors)
 - [Language maintenance](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Language-Maintenance)
-- [MX4SIO launch reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/MX4SIO-Reference)
-- [Neutrino reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino-Reference)
-- [PADEMU reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PADEMU-Reference)
-- [RetroAchievements reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/RetroAchievements-Reference)
-- [Theme engine: full authoring reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Theme-Engine-Reference)
-- [Unicode game titles reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Titles-Reference)
-- [PS1/VCD reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Reference)
 - [HTTP server conformance tools](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/HTTP-Conformance)
 - [APA recovery tool](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/APA-Recovery-Tool)
 

@@ -2,7 +2,7 @@
 
 ZSO is a compressed variant of the standard ISO disc image. OPL decompresses each sector
 on the fly using LZ4, so the PS2 sees a normal disc — but your storage device holds a smaller file.
-Support was added in OPL 1.2.0 and works across all storage backends that use OPL's built-in core.
+Support was added in OPL 1.2.0 and works on native OPL backends that implement ZSO; HTTP is ISO-only.
 
 **Neutrino does not support ZSO**
 
@@ -83,7 +83,7 @@ ZSO files follow the same naming conventions as ISO files. A game named
 
 ### Internal HDD (APA)
 
-Use the latest version of [HDL-Dump](https://github.com/APA-OPL/hdl-dump)
+Use the latest version of [HDL-Dump](https://github.com/ps2homebrew/hdl-dump)
 to install a ZSO image to the internal HDD in the same way you would install a plain ISO. The APA
 partition will contain the compressed data; OPL reads the ZSO magic from the partition header and
 initialises the decompressor before any sector reads.
@@ -145,5 +145,5 @@ entry.
 
 ---
 
-Source: [zso.html @ f3bb337b56e0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3bb337b56e09b8205ee389a2cff85ecb8cf6515/zso.html).
+Source: [zso.html @ fb0759215e81](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fb0759215e813ef743fd3b6b42a6081b361e1a7e/zso.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/zso.html).

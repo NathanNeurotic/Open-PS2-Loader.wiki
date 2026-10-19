@@ -66,8 +66,7 @@ already hardware-proven.
 
 **You do not have to build it yourself**
 
-CI produces a ready-made DualSense loader as a separate named asset for each SDK flavour — look for the
-`-ds5.ELF` downloads on the release. They are built best-effort: if that build fails for a given
+Available DualSense loaders ship inside `RIPTOPL-VARIANTS-*.zip`, with a `-ds5` filename component identifying each SDK flavour. They are built best-effort: if that build fails for a given
 run, the asset is skipped for that run rather than holding up the release, so it will not always be present.
 See [Releases](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Releases).
 
@@ -97,5 +96,5 @@ Emulation itself is on.
 
 ---
 
-Source: [pademu.html @ f3bb337b56e0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3bb337b56e09b8205ee389a2cff85ecb8cf6515/pademu.html).
+Source: [pademu.html @ fb0759215e81](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fb0759215e813ef743fd3b6b42a6081b361e1a7e/pademu.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/pademu.html).

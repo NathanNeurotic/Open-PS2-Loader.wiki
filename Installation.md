@@ -56,7 +56,7 @@ The `RIPTOPL-<version>.zip` package contains:
 - `neutrino/` — the bundled Neutrino external core, shipped extracted as a drag-and-drop folder (`neutrino.elf` \+ `config/` \+ `modules/`) used by per-game Neutrino launching and **network boot (UDPBD/UDPFS)** (pre-populated with the UDPFS config). Copy the **whole folder** to a resolver location. Ordinary non-MMCE setups may use `mc0:/neutrino/` or `mc1:/neutrino/`; for MMCE games using GameID card switching, use the MMCE game device instead (`mmceN:/neutrino/`, or under its Prefix Path). No separate download is needed.
 - Five `.url` shortcuts — [PS2-Servers](https://github.com/NathanNeurotic/PS2-Servers), [udpfs-server](https://github.com/YouKnow-sys/udpfs-server), [OrbitPS2 Manager](https://github.com/Luden02/OrbitPS2-Manager), [OPL PS1 AIO Converter GUI](https://github.com/shaanhomebrew-cloud/OPL-PS1-AIO-Converter-GUI), and [PS2RD CHT Manager](https://github.com/TheRealNextria/PS2RD-CHT-Manager). These are links to the maintained external tools; the tools themselves are not embedded in the RiptOPL package.
 
-The final GitHub asset set contains archives by purpose (including the separate experimental RA package): the unified package, exact source snapshot, variants, and the language/debug packs when those optional jobs produce them. Besides the archives, the release publishes up to two stable-name update loaders, `RIPTOPL.ELF` and `RIPTOPL-RA.ELF`, each only when its `-OFFICIALROLLING` build succeeded, and the ready apps as standalone saves: `APP_RIPTOPL.psu`, plus `APP_RIPTOPL-RA.psu` whenever the RA package is published. Other bare loader ELFs and build/checksum manifests are not separate public assets; the labelled standard loaders are inside the unified package, and DualSense loaders are inside `RIPTOPL-VARIANTS-*.zip`.
+Standard channels publish `RIPTOPL.ELF` and `APP_RIPTOPL.psu` alongside purpose-specific archives. The separate [RA channel](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/RetroAchievements) publishes theme-labelled updates and saves for both inceBtion and Korium. Its installed app is `APP_RIPTOPL-RA`; choosing the other RA theme replaces that app. See [the current asset table](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Releases#rolling-assets). DualSense loaders are inside `RIPTOPL-VARIANTS-*.zip`.
 
 
 
@@ -140,7 +140,7 @@ These values apply when no saved master configuration is loaded. An ELF update p
 and a clean installation folder can still discover a configuration on another device. RiptOPL reads
 `settings_riptopl.cfg` and can migrate `conf_riptopl.cfg`. You do not need to delete
 settings or saves to change the presentation: select **Widescreen: On** and **Theme: \<Coverflow\>**
-under **Settings → Interface** if wanted, apply, then save. These choices are independent; Coverflow works in 4:3 too.
+under **Settings → Interface** if wanted, apply, then save. These choices are independent; both flow themes work in 4:3 too. For the Collection-style perspective fan, select `<PSBBN Flow>` in the same picker, then apply and save. See [PSBBN Flow and build availability](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow#psbbn-flow).
 
 | Setting | Default | Where to change |
 | --- | --- | --- |
@@ -154,7 +154,7 @@ under **Settings → Interface** if wanted, apply, then save. These choices are 
 | USB, iLink, MX4SIO, Internal HDD (exFAT) | OFF | Game Sources |
 | Every start mode (HDD, MMCE, BDM devices, network, Apps, Favorites) | Off | Game Sources |
 | Video mode | Auto (0) | Interface (menu only) |
-| Theme | \<OPL\> (built-in); Coverflow optional | Interface |
+| Theme | \<OPL\> (built-in); Coverflow and PSBBN Flow optional | Interface |
 | Confirm button | Circle (configurable) | General \& System |
 | Write Operations (rename, delete, VMC creation) | ON | General \& System |
 | Show GameID Barcode (Pixel FX) | OFF | Interface |
@@ -220,7 +220,7 @@ Only the **key** — the part before the suffix — changes with the kind of ite
 The suffix says which image it is — `_COV` is the cover, `_SCR` and
 `_SCR2` are screenshots, `_BG` a background, `_ICO` an icon. Which of them a
 given theme actually draws is up to that theme; see [Theme Engine](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes) for authoring, and
-[Coverflow](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow) for the optional built-in carousel.
+[Coverflow](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow) for both optional built-in cover-art themes.
 
 **Many small files can be slow to open**
 
@@ -256,5 +256,5 @@ On a slow device a folder of loose images costs one file open per cover. **Cover
 
 ---
 
-Source: [install.html @ f3bb337b56e0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3bb337b56e09b8205ee389a2cff85ecb8cf6515/install.html).
+Source: [install.html @ fb0759215e81](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fb0759215e813ef743fd3b6b42a6081b361e1a7e/install.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/install.html).

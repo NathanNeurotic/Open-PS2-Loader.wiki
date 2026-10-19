@@ -99,7 +99,7 @@ If you change the **Size** of an existing VMC image and press **Modify**, RiptOP
 
 ## How image creation works
 
-When you create a new image, OPL loads the `genvmc` IOP module and hands it the target path and size. The module formats the image in the background, writing a valid PS2 Memory Card superblock and cluster structure. The Progress bar updates live while this happens. Creation of an 8 MB VMC typically takes a few seconds on USB; larger sizes take proportionally longer.
+When you create a new image, OPL loads the `genvmc` IOP module and hands it the target path and size. The module formats the image in the background, writing a valid PS2 Memory Card superblock and cluster structure. The Progress bar updates live while this happens. Duration depends on the device and allocation. Native BDM creation first reserves its allocation, writes every cluster, then synchronizes and verifies the extent and final close. Only the incomplete file created by that job is removed on failure or cancellation. Host/image tests do not establish console save/reboot acceptance. See the [creation and recovery reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/VMC-Recovery).
 
 Once the progress bar reaches 100% the button label changes to **OK**. Pressing OK confirms the new or updated VMC and returns you to the VMC slot picker.
 
@@ -117,9 +117,9 @@ Report the card size, selected game core, filesystem, exact error and stage, and
 
 ## Creation errors and fragmentation warnings
 
-Creating a valid card image and placing it in a layout the launch core can use are separate steps. A newly created 8 MB file can occupy multiple extents even when the drive has plenty of free space. Free space alone does not prove contiguity.
+New native OPL cards on FAT32/exFAT BDM storage request a single contiguous reservation before formatting. A bundled driver without the versioned capability, unsupported sector size or insufficient contiguous space fails explicitly. Other core/source creation paths can allocate incrementally. Existing cards are preserved and never relocated by this request.
 
-For the native OPL core on FAT32/exFAT BDM storage, VMC writes use a contiguous sector range. RiptOPL checks the layout before enabling the card. A fragmentation prompt offers to launch with the physical memory card instead; declining returns to the menu. Do not bypass this check.
+For the native OPL core on FAT32/exFAT BDM storage, VMC writes use a contiguous sector range. RiptOPL checks the layout before enabling the card. Prompts distinguish confirmed fragmentation, out-of-range disk addresses, unavailable mapping queries and native PFS block-table limits. Accepting a rejected-card prompt uses the physical card in the named slot; declining returns to the menu. Do not bypass this check.
 
 ```
 VMC %s file is fragmented. Continue with Memory Card in slot %d?
@@ -129,11 +129,11 @@ On MMCE, unsupported filesystem queries previously produced a false creation-tim
 
 **Preserve your saves**
 
-Back up an existing VMC before changing its allocation or recreating it. Modify/reformat can destroy saves. Copying a backup back to the drive can change its layout, but does not guarantee a contiguous allocation; verify before use. Do not delete your only saved copy to try a different allocation.
+Back up an existing VMC before changing its allocation or recreating it. Changing the size of an existing image is refused without modifying it. Use an explicit confirmed Delete only after backing up its saves. Copying a backup back to the drive can change its layout, but does not guarantee a contiguous allocation; verify before use. Do not delete your only saved copy to try a different allocation.
 
 **APA/PFS HDD:** the native HDD VMC driver has its own bounded inode/block mapping. It can also display a fragmentation warning when that mapping cannot be obtained; APA is not exempt from allocation limits. Internal exFAT HDD uses the BDM path instead.
 
-**Neutrino:** its BDM mapping can use multiple extents, with a shared 64-fragment budget across the game and memory-card files in the bundled runtime. A native OPL contiguity warning and a Neutrino fragment-budget failure are different checks. Record the selected core and the exact point where the error appears.
+**Neutrino:** its BDM mapping can use multiple extents, with a shared 64-fragment budget across the game and memory-card files in the bundled runtime. If the combined count exceeds 64, RiptOPL reports that count and offers to skip the named VMC for the physical card. Even a contiguous card may exceed a budget already consumed by the game. A native OPL contiguity warning and a Neutrino fragment-budget failure are different checks. Record the selected core and the exact point where the error appears.
 
 For a creation failure, record the error text/code, whether progress completed, whether the file remains, PS2 model, RiptOPL version, loader/device, FAT32/exFAT/APA filesystem, changed settings, VMC and PADEMU state. Include whether the same card works after a retry or only until reboot. See [VMC troubleshooting](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Troubleshooting#vmc-errors).
 
@@ -185,7 +185,7 @@ You are free to rename the VMC to anything you prefer. The suggestion is just a 
 
 ## Sharing VMCs across devices and builds
 
-VMC image files are plain binary files and are not tied to any particular OPL build. A VMC created in RiptOPL can be read by stock OPL, wOPL, or uOPL — and vice versa — as long as the image is stored at the path those builds expect. Artwork, themes, VMCs, and favorites are shared between RiptOPL and other OPL variants on the same drive.
+VMC image files are plain binary files and are not tied to any particular OPL build. A VMC created in RiptOPL can be read by stock OPL, wOPL, or uOPL — and vice versa — as long as the image is stored at the path those builds expect. Artwork, themes and compatible VMCs can be shared when their paths agree. Favorites import from uOPL/wOPL is one-way: RiptOPL writes its own OFAV format on the next save. Back up the original favorites file if you use other loaders.
 
 **Can I use a real Memory Card dump as a VMC?**
 
@@ -197,7 +197,9 @@ In principle, a raw Memory Card dump in the correct PS2 format (valid superblock
 
 Yes. Because the Name field is free-form, you can type the same filename for multiple games — they will all read and write the same `.bin` file. This is equivalent to plugging the same physical Memory Card into the slot for every game. Useful if you want a shared pool of saves, but be aware that all games will see each other's save data and could potentially overwrite it if they use the same directory name on the card.
 
+**Detailed reference:** [VMC creation and recovery](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/VMC-Recovery).
+
 ---
 
-Source: [vmc.html @ f3bb337b56e0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3bb337b56e09b8205ee389a2cff85ecb8cf6515/vmc.html).
+Source: [vmc.html @ fb0759215e81](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fb0759215e813ef743fd3b6b42a6081b361e1a7e/vmc.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/vmc.html).

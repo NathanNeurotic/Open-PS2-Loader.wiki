@@ -1,22 +1,25 @@
-# Coverflow
+<a name="coverflow"></a>
 
-RiptOPL's optional built-in carousel theme — centered cover art with an alpha-faded
+# Coverflow \& PSBBN Flow
+
+Coverflow is RiptOPL's optional built-in centered carousel theme — centered cover art with an alpha-faded
 reflection, animated scrolling between titles, and aspect-correct cover frames in both 4:3
-and widescreen. It is a **built-in theme**: no files to copy, active out of the box.
+and widescreen. It is a **built-in theme**: no theme files to copy. Choose it in the Theme picker; fresh settings use `<OPL>`.
+For the Collection-style perspective fan, see [PSBBN Flow](#psbbn-flow) below.
 
 **Built-in, not a THM folder theme**
 
 `<Coverflow>` is compiled into RiptOPL and appears in the theme list alongside
 any custom `THM/` themes you add. You can switch to a different theme in
 **Interface → Theme** and switch back at any time. The **Coverflow Settings**
-button only appears in **Interface** while a Coverflow-based theme is active.
+button in **Interface** tunes `Coverflow` elements; PSBBN Flow has its own fixed presentation.
 Fresh configurations start with `<OPL>`, a 4:3 menu and Auto video mode.
 Choose `<Coverflow>` under **Settings → Interface → Theme**, apply and save.
 Widescreen is a separate choice; Coverflow also works in 4:3. Existing saved settings take precedence.
 
 <a name="how-it-works"></a>
 
-## How it works
+## How Coverflow works
 
 When the `<Coverflow>` theme is active, the game list view shows a row of
 cover-art images centred on the screen. The currently selected title sits at the centre; side
@@ -51,12 +54,45 @@ follows each row's aspect, and every cover stands on a common bottom edge, so po
 share one baseline and their reflections start together. See
 [Block families](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes#block-families) for the full resolution rules.
 
+<a name="psbbn-flow"></a>
+
+## PSBBN Flow
+
+**Build availability**
+
+PSBBN Flow is added by [PR #977](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/977).
+These instructions require a build containing that change. Older builds list only
+`<OPL>` and `<Coverflow>` as built-ins.
+
+Select **Settings → Interface → Theme → `<PSBBN Flow>`**, apply and save.
+The theme adapts **dnunezx / darkladark**'s LUNA Collection display from
+[#733](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/733), which #977 supersedes:
+a large focal cover on the right, a diminishing tail of up to six neighbors on the left,
+an outgoing foreground cover, a blue frame/footer and a 25-frame cubic glide.
+
+It uses the same native sources, selected rows, folders, Favorites, per-game settings and
+launch actions as Coverflow. **Left/Right browse covers; Up/Down change sources; R3 toggles Favorite.**
+Choose the display through the Theme picker. There is no R3 display switch or separate Collection screen.
+
+Artwork comes through the normal `ART/<startup>_COV` loaders and shared asynchronous
+cache, including the existing archive and per-kind fallback handling. No `ART/PSBBN`
+folder is needed. Portrait and square covers retain their proportions; missing covers use native
+placeholders. See [artwork naming](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Installation#cover-art) for PS2, PS1 and app keys.
+
+Theme and widescreen choices are independent, and the selection persists by name when disk themes
+are discovered or removed. The built-in shares editable palette and audio settings with the other
+built-ins. Coverflow's count, scale, duration and dimming settings tune the centered carousel;
+PSBBN Flow retains its fixed perspective, distance shading and 25-frame animation.
+
+Theme authors can use `type=PSBBNFlow` alongside a native `ItemsList`.
+See [PSBBNFlow authoring](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes#psbbn-flow) for sizing, overlay and family rules.
+
 <a name="coverflow-settings"></a>
 
 ## Coverflow Settings
 
-Open **Interface** and press the **Coverflow Settings** button (it appears only
-when a Coverflow theme is active). Four options are available:
+Open **Interface** and press the **Coverflow Settings** button. These options affect `Coverflow` elements,
+including those in custom themes. PSBBN Flow uses its fixed layout and animation. Four options are available:
 
 | Setting | Options | What it does |
 | --- | --- | --- |
@@ -79,7 +115,7 @@ The carousel pulls cover art from the `ART/` folder on the active storage device
 
 ```
 ART/
-  SLUS_012.34_COV.png   ← cover art (used by Coverflow)
+  SLUS_012.34_COV.png   ← cover art (used by Coverflow and PSBBN Flow)
   SLUS_012.34_SCR.png   ← screenshot 1 (shown on the info page)
   SLUS_012.34_SCR2.png  ← screenshot 2
 ```
@@ -91,7 +127,7 @@ built-in carousel uses a fixed slot count) and is not user-configurable.
 **Art is shared across OPL builds**
 
 Because all OPL-family builds use the same `ART/` folder layout, artwork you already
-have for stock OPL, uOPL, or wOPL works with RiptOPL's Coverflow carousel without any changes.
+have for stock OPL, uOPL, or wOPL works with both RiptOPL flow themes without any changes.
 
 <a name="theme-authoring"></a>
 
@@ -138,5 +174,5 @@ not appear in the Coverflow Settings menu.
 
 ---
 
-Source: [coverflow.html @ f3bb337b56e0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3bb337b56e09b8205ee389a2cff85ecb8cf6515/coverflow.html).
+Source: [coverflow.html @ fb0759215e81](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fb0759215e813ef743fd3b6b42a6081b361e1a7e/coverflow.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/coverflow.html).

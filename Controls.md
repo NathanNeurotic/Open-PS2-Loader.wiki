@@ -6,11 +6,8 @@ game, and at boot.
 **Two settings change what you read below**
 
 **Select Button** (*Settings → Controller Settings*) swaps which face button confirms. The tables use
-**Cross \= confirm, Circle \= back**, which is the default everywhere except **Japanese consoles**, where
-RiptOPL starts with Circle as confirm to match the regional convention. If Circle is your select button, swap
-those two everywhere *except* the Settings screens (see the note under [Settings
-screens](#settings-screens)).\
-**Coverflow** (*Settings → Interface*) rotates the navigation axis on the game list. Both layouts
+**Cross \= confirm, Circle \= back** as a reference layout. Fresh RiptOPL settings use **Circle to confirm**; saved preferences override that. Swap the two in these tables when Circle is selected, including on Settings screens, and follow the on-screen hints.\
+**Coverflow and PSBBN Flow** (*Settings → Interface → Theme*) rotate the navigation axis on the game list. Both layouts
 are given below.
 
 <a name="game-list"></a>
@@ -33,19 +30,23 @@ are given below.
 | **Start** | Open the main menu |
 | **Select** | Refresh the current device list |
 
+<a name="with-coverflow-enabled"></a>
+
+
+
 <a name="coverflow-axis"></a>
 
-### With Coverflow enabled
+### With Coverflow or PSBBN Flow selected
 
-Coverflow rotates the two navigation axes on the game list — **and only there**. The info screen and
+Both flow themes rotate the two navigation axes on the game list — **and only there**. The info screen and
 every menu keep the standard layout.
 
-| Button | Coverflow off | Coverflow on |
+| Button | List theme, such as \<OPL\> | Coverflow / PSBBN Flow |
 | --- | --- | --- |
 | **Up / Down** | Move through the list | Switch device page |
 | **Left / Right** | Switch device page | Move through the carousel |
 
-Every other button is unchanged. See [Coverflow](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow).
+Every other button is unchanged, including **R3 \= toggle Favorite**. Choose PSBBN Flow in the Theme picker; R3 does not switch displays. See [Coverflow](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow).
 
 <a name="button-notes"></a>
 
@@ -238,5 +239,5 @@ This is menu rumble only, and is independent of in-game vibration, which is the 
 
 ---
 
-Source: [controls.html @ f3bb337b56e0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3bb337b56e09b8205ee389a2cff85ecb8cf6515/controls.html).
+Source: [controls.html @ fb0759215e81](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fb0759215e813ef743fd3b6b42a6081b361e1a7e/controls.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/controls.html).

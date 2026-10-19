@@ -1,3 +1,9 @@
+<a name="specialized-storage"></a>
+
+**Specialized Sony hardware**
+
+[**PSX DESR DVR support**](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PSX-DVR) is a separate experimental read-only ISO path, merged in PR #947 but awaiting real DVR tests. [**PC CARD CompactFlash**](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PC-CARD-CompactFlash) for Japanese SCPH-10000/15000/18000 consoles was merged in PR #955 and awaits hardware testing. Neither feature changes the standard APA/exFAT workflows documented below.
+
 # Internal HDD (APA \& exFAT)
 
 RiptOPL supports two completely different ways to use the PS2's internal ATA/IDE hard drive: the traditional
@@ -336,7 +342,7 @@ hardware power-cut test yet.
 | PS2 game format | HDLoader partitions | ISO / ZSO in `DVD/` or `CD/` |
 | OPL data location | Standard folders at the OPL partition root (`pfs0:`) | Standard folders at drive root |
 | PS1 support | `__.POPS*` (POPSTARTER) and `__.EMBER*` (Ember) APA partitions | `POPS/` \+ BDMA equip, and/or `EMBER/` |
-| Fragmentation risk | None (partition-based) | Yes — add files one at a time |
+| Fragmentation risk | HDLoader game partitions use their own layout; PFS support files and VMCs have separate mapping limits | Yes — add files one at a time |
 | Tool ecosystem | HDL-Dump, pfs-shell, uLaunchELF | Any PC file manager |
 | Enable in RiptOPL | Game Sources → HDD (APA) Start Mode | Game Sources → Internal HDD (exFAT) |
 
@@ -458,5 +464,5 @@ The fixes in [PR #894](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/89
 
 ---
 
-Source: [hdd.html @ f3bb337b56e0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/f3bb337b56e09b8205ee389a2cff85ecb8cf6515/hdd.html).
+Source: [hdd.html @ fb0759215e81](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fb0759215e813ef743fd3b6b42a6081b361e1a7e/hdd.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/hdd.html).
