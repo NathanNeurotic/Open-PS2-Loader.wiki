@@ -239,5 +239,5 @@ This is menu rumble only, and is independent of in-game vibration, which is the 
 
 ---
 
-Source: [controls.html @ fb0759215e81](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fb0759215e813ef743fd3b6b42a6081b361e1a7e/controls.html).
+Source: [controls.html @ 00e273e37093](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/00e273e37093e5f7ea6b525ff71eb970d5aefe5a/controls.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/controls.html).

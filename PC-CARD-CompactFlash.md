@@ -43,5 +43,5 @@ Read the [technical notes](https://github.com/NathanNeurotic/Open-PS2-Loader/blo
 
 ---
 
-Source: [pc-card-cf.html @ fb0759215e81](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fb0759215e813ef743fd3b6b42a6081b361e1a7e/pc-card-cf.html).
+Source: [pc-card-cf.html @ 00e273e37093](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/00e273e37093e5f7ea6b525ff71eb970d5aefe5a/pc-card-cf.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/pc-card-cf.html).

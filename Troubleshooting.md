@@ -392,5 +392,5 @@ Neutrino is a game-loading core; RiptOPL can launch it or use OPL's native core.
 
 ---
 
-Source: [troubleshooting.html @ fb0759215e81](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fb0759215e813ef743fd3b6b42a6081b361e1a7e/troubleshooting.html).
+Source: [troubleshooting.html @ 00e273e37093](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/00e273e37093e5f7ea6b525ff71eb970d5aefe5a/troubleshooting.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/troubleshooting.html).

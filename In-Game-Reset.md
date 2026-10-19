@@ -34,13 +34,16 @@ The power button on the front of the console is hooked too, and does not need a 
 | Press **once** | Power off |
 | Press **twice** | Reset — the same as Start \+ Select |
 
-The second press has to land within **about a second** — RiptOPL waits \~50 vertical blanks after the
-first press to see whether another arrives, then acts on the count.
+The second press has to land within **about a second** — RiptOPL waits \~50 polling frames after the
+first press to see whether another arrives, then acts on the count. A hardware status held across
+several frames counts as one press.
 
 **Worth remembering**
 
-This is the fallback when a game has stopped responding to the pad entirely — it does not depend on the
-pad hook having attached.
+This does not depend on the pad buffer, but a short tap is not guaranteed on every console and
+transport. On setups with active DEV9/network or HDD access, Mechacon/CDVD event handling can miss
+the tap even while controller IGR works. The console's normal press-and-hold standby action remains
+the hardware fallback; avoid cutting AC power during disk activity.
 
 <a name="where-reset-goes"></a>
 
@@ -65,6 +68,11 @@ files that are already there. Games started by **Auto Loading** skip the offer, 
 answer it: launch a game on the OPL core from the menu once, or copy the two files yourself, before relying on a USB
 IGR Path there.
 
+This limits the **return ELF's location**, not the game's source. OPL-core PS2 games on internal
+exFAT use the same IGR hook as other OPL transports. The reset loader does not restore internal exFAT
+for an `ata:` return path. Test with a blank IGR Path (PS2 browser) or a memory-card ELF to
+distinguish a failed return target from a combination that is not detected.
+
 If you use MMCE cards, **IGR Bootcard Slot(s)** (*Settings → Game Sources → MMCE Settings*) additionally sends a
 "switch to bootcard" command to slot 0, slot 1, both, or neither as the reset happens, so the card is already
 back on its boot image by the time the next thing loads. See [MMCE](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/MMCE).
@@ -80,7 +88,8 @@ not spend time hunting a fault that is not there.
 
 The hook attaches by patching the game's own `scePadPortOpen` / `scePad2CreateSocket`
 call. Until the game asks for a pad, there is nothing hooked — so IGR does not respond during very early boot
-logos on some titles. The console power button still works.
+logos on some titles. The console power button is independent of the pad buffer, subject to the
+hardware limits above.
 
 ### When the game is incompatible
 
@@ -91,10 +100,18 @@ RiptOPL, this is the mode to try — at the cost of losing IGR for that game. Se
 
 Fewer games should need it now. IGR used to watch the pad from a **VBLANK interrupt handler**, and merely
 registering one black-screened some games (Fatal Fury: Battle Archives Volume 2), whatever the handler did. It now
-polls the pad from its own low-priority thread, woken by a timer about once a frame, and registers nothing on VBLANK
-(official OPL #1762, ported here). The **RetroAchievements** loader is the exception: its per-frame memory snapshots
-and unlock notice must run inside that interrupt, so it keeps the handler, and the games it upsets still need Mode 6
-there.
+samples pad and power inputs directly from a short EE timer alarm about once a frame, and registers nothing on
+VBLANK (official OPL #1762, adapted here). A separate worker handles shutdown; high-priority game threads cannot
+starve the input sample. Standard builds retain a detected request in a semaphore until the worker consumes it.
+
+The **RetroAchievements** loader needs a VBLANK interrupt for its memory snapshots and unlock notice.
+With IGR enabled it uses the combined RA/IGR handler. Mode 6 instead permits a snapshot-only handler when
+telemetry is active, without an IGR worker or pad hooks; client-triggered reset is unavailable. Games that
+reject any VBLANK handler may still be affected.
+
+If initial alarm registration or rearming fails, standard-build IGR stops monitoring controller and
+power-button inputs until a later pad-open successfully registers an alarm. It does not spin a recovery
+thread; without another pad-open, IGR remains unavailable for the session.
 
 ### Under the Neutrino core
 
@@ -104,8 +121,8 @@ This is a property of that loader, not a RiptOPL limitation, and it is why **Mod
 whenever the Loader Core is set to Neutrino — there is no hook there to disable. To leave a Neutrino-launched
 game, use the console's power or reset button. See [Neutrino Core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino).
 
-PS1 titles are a separate case again: they run under POPSTARTER or Ember, each of which has its own
-independent IGR behaviour built into that binary. RiptOPL's hook is not involved. See
+PS1 titles do not use RiptOPL's PS2 IGR hook. POPSTARTER supplies its own reset behavior;
+**Ember does not provide IGR**. See
 [PS1 Games](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games) and the sister
 [POPStarter docs](https://nathanneurotic.github.io/POPSLoader/).
 
@@ -147,12 +164,15 @@ the early boot logos); the Loader Core is OPL rather than Neutrino; Mode 6 is no
 the power-off combination specifically — the controller is in analog mode, since L3 and R3 are the stick
 clicks. The screenshot combination uses **Up**, so it needs no analog mode.
 
-Try the console power button as a cross-check: if that resets and the pad combination does not, the hook is
-fine and the problem is in the pad half.
+Try the console power button as a cross-check: if that resets and the pad combination does not, the sampler is
+active; check the pad hook and controller behavior.
 
-**IGR stopped answering in a game that worked on an older build.** Report the title. IGR now polls the pad
-from a low-priority thread (see [When IGR is not available](#limitations)), and a game that never lets
-such a thread run would starve it. The power button does not depend on the pad and is the quickest cross-check.
+**IGR stopped answering in a game that worked on an older build.** Report the title, exact version/flavour
+and SHA. [Issue #984](https://github.com/NathanNeurotic/Open-PS2-Loader/issues/984) records
+internal-exFAT failures including Beta-4032. Current main includes
+[#990's repair for a reproduced lost notification](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/990).
+Passing that regression does not prove every console report resolved. The power button is an additional
+cross-check independent of the pad buffer, subject to the hardware limits above.
 
 **Reset takes me somewhere unexpected.** Check **IGR Path** in *Settings → General \& System*. A stale
 path left over from an earlier setup will boot that ELF instead of exiting to the PS2 browser. A USB path that lands
@@ -166,7 +186,7 @@ normal play can trigger IGR by accident. Set **Mode 6 — Disable IGR** for that
 
 | File | Role |
 | --- | --- |
-| `ee_core/src/padhook.c` | The hook itself: pad pattern matching, the polling IGR thread and its one-frame alarm (the VBLANK interrupt handler in RetroAchievements builds only), combo dispatch |
+| `ee_core/src/padhook.c` | Pad pattern matching, one-frame EE alarm sampler and shutdown worker; combined RA/IGR or snapshot-only VBLANK handler in RA builds |
 | `ee_core/include/padhook.h` | The combo constants (`IGR_COMBO_R1_L1_R2_L2`, `IGR_COMBO_START_SELECT`, `IGR_COMBO_R3_L3`, `IGR_COMBO_UP`) |
 | `ee_core/src/cd_igr_rpc.c` | IOP-side reset RPC |
 | `ee_core/src/igs_api.c` | Screenshot capture and BMP writing |
@@ -176,5 +196,5 @@ normal play can trigger IGR by accident. Set **Mode 6 — Disable IGR** for that
 
 ---
 
-Source: [igr.html @ fb0759215e81](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fb0759215e813ef743fd3b6b42a6081b361e1a7e/igr.html).
+Source: [igr.html @ 00e273e37093](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/00e273e37093e5f7ea6b525ff71eb970d5aefe5a/igr.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/igr.html).

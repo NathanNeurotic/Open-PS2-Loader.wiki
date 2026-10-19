@@ -182,20 +182,21 @@ Ember reads an optional `settings.txt`. RiptOPL can write it for you from five r
 
 **RiptOPL only touches a setting you have changed in RiptOPL.** A row left on **Default**
 leaves that key alone in every file, so a `settings.txt` written by hand keeps working
-exactly as written. A row you change is written when you launch an Ember title, on that device
-only — creating the file if it is not there, updating it in place if it is. Changing a row back to
+exactly as written. Changed per-game rows are saved on OK; global rows are applied when you launch
+an Ember title on that device, creating the file if needed and updating it in place. Changing a row back to
 **Default** removes the key again (and the file, if that key was all it held), so Ember's own
 default — or, for a game, the global row — applies. Every other line in the file is kept.
 
-Controller is the only per-game setting, on Ember's author's advice: per-game settings are meant
-for the controller, and 24-bit shading can cause issues. Earlier builds labelled Ember's
+Timing, Dithering, Shading and Controller can be overridden per game; Display Mode stays global.
+24-bit shading can cause issues in some titles. Earlier builds labelled Ember's
 `480` as "480p"; it has always been 480i, and the 480i / 480p rows now say so.
 
 ### Device support
 
 Ember titles are supported on **USB, MX4SIO, iLink, exFAT-ATA, MMCE, SMB, APA/PFS HDD,
-UDPFS and UDPBD**. Ordinary device pages merge Ember folders with their POPSTARTER rows; the two
-UDP network pages are Ember-only. A device with no `EMBER/` library simply contributes no
+UDPFS and UDPBD**. Ordinary device pages merge Ember folders with their POPSTARTER rows.
+UDPFS Files also lists uppercase `POPS/*.VCD`; UDPBD and UDPFS IMG remain Ember-only.
+A device with no `EMBER/` library simply contributes no
 Ember rows, and every ordinary device's POPSTARTER library lists exactly as before.
 
 <a name="file-layout"></a>
@@ -403,6 +404,14 @@ For the full HDD setup guide, including the APA/exFAT layout and how to enable B
 
 ## Notes \& limitations
 
+**Ember list empty on internal exFAT or another BDM drive?** A reproduced scanner defect lets a
+loose file such as `EMBER/games/readme.txt` or `.DS_Store` abort the Ember scan
+on FAT32 and exFAT. Move loose files out of `EMBER/games/`, leaving the individual game
+directories there. [PR #999 proposes the fix](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/999);
+this does not require reformatting the disk or changing the PS2 BDM Prefix.
+
+- Ember does not provide IGR. POPSTARTER supplies its own reset behavior; neither uses
+  [RiptOPL's PS2 IGR hook](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/In-Game-Reset).
 - The PS1 view reuses the normal device pipeline, so covers, favorites, and the theme all work
   exactly as they do for disc games.
 - POPSTARTER, every loose BDMA pair (including `.ilink`), and the POPS patch file
@@ -445,11 +454,11 @@ re-documented here:
 
 ## PS1 save icons
 
-**Artwork Settings ? 3D Save Icons** also displays PS1 save artwork, using the card's 2D icon. POPSTARTER cards are `SLOT0.VMC`/`SLOT1.VMC` in the VCD's accompanying save folder; Ember cards are `MC1.vmc`/`MC2.vmc` inside the listed game folder. Launch the game and create a save first. These emulator cards are separate from the PS2 `VMC/<name>.bin` assignments.
+**Artwork Settings → 3D Save Icons** also displays PS1 save artwork, using the card's 2D icon. POPSTARTER cards are `SLOT0.VMC`/`SLOT1.VMC` in the VCD's accompanying save folder; Ember cards are `MC1.vmc`/`MC2.vmc` inside the listed game folder. Launch the game and create a save first. These emulator cards are separate from the PS2 `VMC/<name>.bin` assignments.
 
 **Detailed reference:** [PS1/VCD reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Reference).
 
 ---
 
-Source: [ps1-vcd.html @ fb0759215e81](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fb0759215e813ef743fd3b6b42a6081b361e1a7e/ps1-vcd.html).
+Source: [ps1-vcd.html @ 00e273e37093](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/00e273e37093e5f7ea6b525ff71eb970d5aefe5a/ps1-vcd.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/ps1-vcd.html).
