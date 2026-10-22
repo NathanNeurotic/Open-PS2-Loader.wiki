@@ -21,6 +21,7 @@ and translation maintenance are covered under [Languages](https://github.com/Nat
 | I want to… | Start here |
 | --- | --- |
 | Run my first PS2 game | [Getting started](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Getting-Started) |
+| Use ISO, ZSO, CHD or CSO game images | [Game image formats](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Game-Formats) · [ZSO](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/ZSO) |
 | Use USB, MX4SIO or iLink storage | [USB, MX4SIO and iLink](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/USB-MX4SIO-and-iLink) |
 | Use an SD2PSX or compatible MMCE device | [MMCE](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/MMCE) |
 | Test a supplied preview or diagnose a failed save card | [Test builds](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Test-Builds) · [VMC recovery](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/VMC-Recovery) |
