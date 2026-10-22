@@ -10,7 +10,7 @@ For the button map, see [CONTROLS.md](https://github.com/NathanNeurotic/Open-PS2
 ## Theme selection
 
 **Settings → Interface → Theme.** Choose `<OPL>` for the list, `<Coverflow>` for the centered
-carousel, or `<PSBBN Flow>` for the Collection-style perspective fan. Apply and save to retain
+carousel, or `<PSBBN Flow>` for the PSBBN Definitive Project Game Collection look. Apply and save to retain
 the choice. Fresh configurations start with `<OPL>`, 4:3 and Auto video mode; theme and aspect
 are separate settings.
 
@@ -133,6 +133,11 @@ eight:
 All three built-in themes use effects embedded in the ELF and read nothing from the card. A disk theme
 supplying only some of the eight falls back to the built-in sound for the rest.
 
+Confirm, cancel, message and transition never wait for each other: a new one stops the one still
+playing, so pressing confirm twice quickly plays confirm twice, and confirm then cancel is heard as
+the cancel. The cursor sound, the boot sound and the device connect/disconnect sounds play alongside
+them instead. A long `transition.adp` or `confirm.adp` in a theme is cut short the same way.
+
 Sound effects, the boot sound, and background music each have their own on/off switch and their own
 volume. See [THEME_ENGINE.md](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Theme-Engine-Reference) for packaging audio with a theme.
 
@@ -147,4 +152,4 @@ volume. See [THEME_ENGINE.md](https://github.com/NathanNeurotic/Open-PS2-Loader/
 
 ---
 
-Source: [docs/INTERFACE.md @ 02ddafcfa212](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/02ddafcfa212db742d58d0de25aec9521be29d01/docs/INTERFACE.md).
+Source: [docs/INTERFACE.md @ 2089b7917a3c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2089b7917a3cc1349d6900aa40d542db0e8c26da/docs/INTERFACE.md).

@@ -8,7 +8,7 @@ Back up VMC/<name>.bin before deleting, resizing or recreating a card. Deletion 
 
 Changing the size of an existing VMC is refused without modifying the image. Back up its saves, then use the explicitly confirmed **Delete** action before creating a card of another size. An existing image with an invalid size is protected too. New card creation and reuse of a card at the requested size keep their existing behavior.
 
-A full console restart can clear a stuck creation session, but does not change a file's disk fragmentation. Existing fragmented cards are not repaired by restarting. The native BDM creation path described below reserves one extent for a new card or reports failure; other creation paths can still allocate incrementally.
+A full console restart can clear a stuck creation session, but does not change a file's disk fragmentation. Existing fragmented cards are not repaired by restarting; use **Rebuild** (below) instead. The native BDM creation path described below reserves one extent for a new card or reports failure; a new HDD (APA/PFS) card requests all of its space up front, and other creation paths still allocate incrementally.
 
 Release builds rebuild the BDM filesystem module with a bounded FAT-chain walker. Failed reads, invalid links, early chain termination and cycles are refused rather than reported as a usable contiguous layout. Local legacy Make builds should run `python3 .github/scripts/install_safe_bdmfs.py` in their SDK build environment first; set `PS2SDKSRC` if SDK sources and installation use separate paths. The installer checks the original walker revision, uses immutable content-verified SDK/FatFs sources when the image omits them, compiles against the installed SDK's BDM/import headers, and checks the resulting IRX marker before replacing the module used by the loader. The guarded walker validates mappings without relocating existing VMCs. The same rebuilt driver also provides the versioned reservation API used for new native BDM cards below.
 
@@ -20,7 +20,7 @@ Neutrino's BDM mapper supports multiple extents and shares a 64-fragment budget 
 
 Report card size/path, PS2 model, exact build, device, filesystem, VMC/PADEMU state, error text, and whether the same unchanged file works after restart. An already expanded Custom ELF path from older config save behavior must be re-entered after updating; repeated save/reload should preserve it after #885.
 
-For historical source defects and validation limits, see [the creation/cancellation audit](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/02ddafcfa212db742d58d0de25aec9521be29d01/docs/VMC-AUDIT-2026-10-08.md). The fixes in [PR #889](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/889) for a semaphore leak and core-aware creation warnings are merged. Console and device-specific validation remains separate from build and host-test results.
+For historical source defects and validation limits, see [the creation/cancellation audit](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2089b7917a3cc1349d6900aa40d542db0e8c26da/docs/VMC-AUDIT-2026-10-08.md). The fixes in [PR #889](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/889) for a semaphore leak and core-aware creation warnings are merged. Console and device-specific validation remains separate from build and host-test results.
 
 ## New native BDM cards: contiguous reservation
 
@@ -32,8 +32,34 @@ This policy applies to native BDM card creation, including Favorites and automat
 
 This allocation path was merged in [PR #994](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/994). Host fault injection, disposable FAT32/exFAT image tests and native builds do not establish real-console save, reboot and load acceptance. The image fixture uses the pinned FatFs, runs the actual genvmc formatter and verifies its superblock/root directory across remount, also writes and reads every byte of a synthetic card, verifies create-new collision refusal, and rejects reservation when fragmented free space has no large enough contiguous run.
 
+## New HDD cards: PFS reservation and map check
+
+Native OPL maps a card on the HDD through a short PFS block table: the file's inode plus at most nine data segments. PFS grows a file one write at a time from small free runs, so on a used OPL partition a new card could land in more pieces than that table holds. A new HDD card (VMC dialog, Favorites, or automatic creation) therefore asks PFS for every zone of the card in one request before formatting, which takes the largest free runs first. The request is best effort: if PFS refuses it, the card is formatted as before. genvmc still writes every cluster; the reservation does not change the card's contents.
+
+When creation finishes, the loader reads the new card's block map exactly as the launch check does. If it has more pieces than the native table holds, the message says so at once instead of at launch; the card is still kept, and Neutrino is unaffected. Free space on the OPL partition and create the card again, or copy a card in.
+
+pfs0: is mounted write-back, so before either check reads a card's inode from the disk the loader commits the PFS cache. The inode must carry PFS's own magic and checksum; a sector PFS has not committed, or any read or sync failure, is reported as a layout that cannot be verified, and the card stays inactive. Nothing in these checks writes to APA; they read the inode and flush PFS metadata only. These checks never relocate a card; only the opt-in **Rebuild** below does, by copying it.
+
+Host tests run the real formatter over a fake PFS file (one whole-card request before the first write, identical card bytes, refusal tolerated), the real inode reader against committed, uncommitted, foreign and edited sectors, and the launch and completion checks together. They do not establish real-console acceptance on a fragmented PFS partition.
+
+## Rebuilding a card the native core cannot map
+
+A card that already holds saves but is too fragmented for the native core (on BDM: more than one extent; on the HDD: a PFS map longer than native mcemu holds) is skipped at launch. The per-game VMC dialog shows such a card as **Too fragmented for the native core** and offers a **Rebuild** button. It appears only for a valid 8/16/32/64 MB card on a BDM (FAT32/exFAT) or HDD source whose game uses the native core, and only when the layout check gives a definite answer; Neutrino maps cards its own way, and other stores cannot say how a card lies.
+
+Rebuild asks for confirmation, then:
+
+1. Refuses to start if `VMC/<name>.bak` or `VMC/<name>.new` already exists (absence is proven by reading the folder). Either may hold saves, so neither is ever overwritten; move it away on a PC and try again.
+2. genvmc creates `VMC/<name>.new` exclusively, with the same reservation a new card gets: on BDM the whole card as one extent through the versioned driver API (no room means the job stops at once); on the HDD every zone in one PIOCALLOC request, and here a refusal also stops the job.
+3. genvmc copies every byte of the card into the copy, then reads both back and compares them byte for byte. On BDM the driver then confirms one extent within the 32-bit sector range.
+4. The loader runs the launch's own layout check on the copy (BDM: one extent covering the card; HDD: the PFS map fits).
+5. Only then two renames swap them: the card becomes `VMC/<name>.bak`, the copy becomes `VMC/<name>.bin`. On the HDD the PFS cache is committed after the renames.
+
+The card itself is only ever opened read-only. On any failure or cancellation before the swap, only the `.new` file this rebuild created is removed, and the card is left as it was. Not enough unbroken free space is reported as such, with nothing changed. If the second rename fails, the first is undone. If a rename cannot be undone, both `.bak` (the old card) and `.new` (the verified copy) are kept and the dialog says so; rename one of them back to `.bin` on a PC. On the HDD, if PFS cannot commit the swap, the dialog says the change was not confirmed instead of reporting success. A copy is removed only while the card is confirmed under its own name. The loader never deletes the card or the backup: delete `VMC/<name>.bak` on a PC once the rebuilt card's saves check out. If power is lost between the two renames, `VMC/<name>.bak` holds the card.
+
+Host tests run genvmc's real request, worker, copy and verify code and the loader's real start, layout check and swap over an in-memory filesystem with a fault at every step: reservation refusal, card read error, short copy write, copy reading back different, failed close, driver layout failure, a copy whose layout fails or cannot be checked, each rename failing or reporting failure after it happened, a `.bak` or `.new` already present or appearing during the job, an unreadable folder, and an abort during the copy and during the verify, on both BDM and PFS. A second test writes a card interleaved with other files on disposable FAT32 and exFAT images (pinned FatFs, the shipped fragment walker and allocation patch), confirms the launch check calls it fragmented, gets "not enough unbroken free space" with nothing changed while no 8 MiB run is free, then rebuilds it to one extent with identical bytes and the old card kept as `.bak` across a remount. None of this establishes real-console behaviour; the rebuild has not been run on hardware.
+
 **Related guide:** [Virtual Memory Cards](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Virtual-Memory-Cards).
 
 ---
 
-Source: [docs/VMC.md @ 02ddafcfa212](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/02ddafcfa212db742d58d0de25aec9521be29d01/docs/VMC.md).
+Source: [docs/VMC.md @ 2089b7917a3c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2089b7917a3cc1349d6900aa40d542db0e8c26da/docs/VMC.md).

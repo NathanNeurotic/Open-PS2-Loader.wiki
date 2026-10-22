@@ -1,5 +1,7 @@
 # ZSO Format
 
+For ISO, CHD, CSO and server-decoded ZSO, see [Game image formats](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Game-Formats).
+
 ZSO is a compressed variant of the standard ISO disc image. OPL decompresses each sector
 on the fly using LZ4, so the PS2 sees a normal disc — but your storage device holds a smaller file.
 Support was added in OPL 1.2.0 and works on native OPL backends that implement ZSO; HTTP is ISO-only.
@@ -11,8 +13,7 @@ If a game is configured to launch via the [Neutrino core](https://github.com/Nat
 SMB, and the internal HDD) it then falls back to its own built-in core and the game still launches —
 just via the OPL core instead of Neutrino. **Exception:** for games sourced from [UDPBD or UDPFS](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot)
 the launch is aborted entirely rather than falling back, because those network transports have no
-built-in OPL core — Neutrino is their only launch path. To use Neutrino for a game on any backend you
-must first decompress the image back to `.iso` (see below).
+built-in OPL core — Neutrino is their only launch path. To use Neutrino, supply ISO data: decompress locally or use PS2-Servers UDPFS virtual ISO decoding (see [Game image formats](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Game-Formats)).
 
 <a name="requirements"></a>
 
@@ -56,8 +57,7 @@ uncompressed inside the ZSO file automatically — no manual tuning needed.
 
 ## Decompressing a ZSO back to ISO
 
-Pass `-c 0` to decompress. This is the only way to use the image with Neutrino or any
-other tool that does not understand the ZSO container.
+Pass `-c 0` to decompress. This produces a local ISO for Neutrino or another tool that does not understand ZSO. PS2-Servers UDPFS can also expose a server-decoded virtual ISO without permanently extracting the image.
 
 ```
 python ziso.py -c 0 "input.zso" "output.iso"
@@ -145,5 +145,5 @@ entry.
 
 ---
 
-Source: [zso.html @ 00e273e37093](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/00e273e37093e5f7ea6b525ff71eb970d5aefe5a/zso.html).
+Source: [zso.html @ 32cd00fba166](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/32cd00fba1662720ea97bf187ec6535f3d3b67f7/zso.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/zso.html).

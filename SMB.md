@@ -299,5 +299,5 @@ The `eth_prefix` key (set via **Settings → Game Sources → ETH Prefix Path**)
 
 ---
 
-Source: [smb.html @ 00e273e37093](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/00e273e37093e5f7ea6b525ff71eb970d5aefe5a/smb.html).
+Source: [smb.html @ 32cd00fba166](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/32cd00fba1662720ea97bf187ec6535f3d3b67f7/smb.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/smb.html).

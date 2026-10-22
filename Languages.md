@@ -16,6 +16,13 @@ switching language.
 
 ## Installing extra languages
 
+**New discovery order starts with PR #1017**
+
+Directly beside the ELF (CWD) and CWD/LNG lookup are introduced by
+[PR #1017](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/1017).
+They work only in builds containing that change. On older releases, use the
+traditional enabled-device `LNG/` folder or memory-card OPL directory.
+
 The language files are published as a **separate release asset**, not inside the main package:
 
 ```
@@ -26,17 +33,49 @@ It contains the `.lng` language files and the non-Latin fonts some of them need.
 
 1. Download `RIPTOPL-LANGS-*.zip` from the [release](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Releases).
 2. Extract it.
-3. Copy the files into the `LNG/` folder on the device you boot RiptOPL from.
+3. For a build with CWD language support, put the selected `lang_<Name>.lng`
+   directly beside the launched RiptOPL ELF, or inside an `LNG/` directory beside it.
+   The legacy device `LNG/` folder is also supported.
+4. If the pack contains a matching `font_<Name>.ttf` or `.otf`,
+   copy that file into **the same directory as the .lng**.
 
-RiptOPL looks for an `LNG/` folder under each enabled source's configured prefix, and on the
-memory card. Any device you have enabled can supply languages — they do not all have to live in one place.
+Once PR #1017 is included in the build, language lookup has a defined
+**priority order**: **launched ELF directory (CWD)** → **CWD/LNG/** →
+**legacy memory-card OPL and enabled-device LNG/ folders**. If the same
+language is installed in multiple places, only one entry is shown, and the
+highest-priority readable copy is selected. Available devices can still
+contribute languages during discovery; the CWD path is retried after boot-path
+resolution when the device was not initially readable.
+
+These are alternatives, not folders to install three copies into:
 
 ```
-LNG/
+mass0:/APPS/APP_RIPTOPL/
+  RIPTOPL.ELF
+  lang_French.lng
+  lang_Japanese.lng
+  font_Japanese.ttf
+
+# OR:
+mass0:/APPS/APP_RIPTOPL/LNG/
+  lang_French.lng
+  lang_Japanese.lng
+  font_Japanese.ttf
+
+# OR, legacy device layout:
+mass0:/LNG/
   lang_French.lng
   lang_Japanese.lng
   font_Japanese.ttf
 ```
+
+The language registry is dynamically sized in PR #1017 rather than capped at
+15 external languages, so multiple installed packs no longer compete for a
+fixed fifteen-entry table.
+
+The `RIPTOPL-LANGS` archive includes separate versioned language
+subfolders. Copy the files *inside* the selected language subfolder;
+do not nest the versioned directory itself under the destination.
 
 <a name="naming"></a>
 
@@ -49,7 +88,7 @@ A language file must be named `lang_<Name>.lng`. RiptOPL takes the text between
 `lang_French.lng` appears as **French**. Renaming the file renames the entry.
 
 A language that needs characters the default font does not carry — Japanese, Chinese, Korean, Russian,
-Greek, Arabic, Thai — can ship its own font beside it, named to match: `font_<Name>.ttf` or
+Greek or Arabic — can ship its own font beside it, named to match: `font_<Name>.ttf` or
 `font_<Name>.otf`. RiptOPL loads it automatically when that language is selected, and returns
 to the built-in font when you switch back to English. The `RIPTOPL-LANGS` pack already includes these
 fonts. Serbian's is the Croatian font, because the built-in font has no `č`, `ć` or
@@ -65,13 +104,16 @@ RiptOPL supports [Unicode/CJK glyph fallback](https://github.com/NathanNeurotic/
 
 ## Choosing a language
 
-*Settings → Interface → Language.* The list contains English plus every `.lng` file
-RiptOPL found. Save settings to keep the choice.
+*Settings → Interface → Language* (also accessible from
+*General \& System* in supported layouts). The list contains English and
+the discovered `lang_*.lng` files. Confirm the choice, then save settings.
 
-**Languages are discovered per device, as devices come up**
+**Discovery happens as devices become available**
 
-A language on a device that was not ready when RiptOPL started will not be in the list yet. If a language is
-missing, make sure that device is enabled and its page has populated, then reopen Settings.
+If a device was not mounted at startup, wait for its source to initialize and
+reopen Settings. In PR #1017, CWD is retried after boot-directory resolution.
+Copying new files into a folder already scanned in this session generally
+requires restarting RiptOPL.
 
 <a name="per-game-osd"></a>
 
@@ -88,16 +130,28 @@ Two different things are called "language" in RiptOPL:
 
 ## Troubleshooting
 
-**The language is not in the list.** Confirm the file is in an `LNG/` folder under an
-*enabled* device's configured prefix, that it is named `lang_<Name>.lng`, and that the
-device page has finished populating.
+**The language is not in the list.** Confirm your build includes the
+new CWD discovery feature if using files beside the ELF. Otherwise move the
+language into a legacy `LNG/` directory. Check the spelling
+`lang_<Name>.lng`, the enabled device/source, and whether the
+source has finished initializing. Restart if files were copied while RiptOPL
+was already running.
 
 **The language appears but the text is boxes or blanks.** The font is missing. Copy the matching
-`font_<Name>.ttf` / `.otf` into the same `LNG/` folder — the language
+`font_<Name>.ttf` / `.otf` beside the matching language file — the language
 pack zip contains the fonts alongside the language files.
 
-**Some strings are still English.** Expected. Untranslated strings fall back to English rather than
-appearing blank, and a language pack from an older build will not have RiptOPL's newest strings.
+**Some strings are still English.** That is an untranslated-entry fallback,
+not proof that your installation is broken. The current build includes
+**33 external language names**, but only **33 fork translation overlays**
+are present, including newly added Galician and Serbian support. Several recently
+added PS1, RetroAchievements, VMC, parental-lock and DVR messages remain
+English in many language packs. The number of selectable languages does
+not mean all menu strings have been translated. Recent translations were backfilled from
+[RIPPS2 by Akilluminati47](https://github.com/akilluminati47/RIPPS2/tree/main/elf/lang);
+community corrections and on-console language checks are still welcome. For contributors, see
+[language maintenance and the coverage audit](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Language-Maintenance).
+A language pack from an older build can also lack the newest entries.
 
 **Match the language pack to the build**
 
@@ -109,5 +163,5 @@ download the language pack that goes with your build.
 
 ---
 
-Source: [languages.html @ 00e273e37093](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/00e273e37093e5f7ea6b525ff71eb970d5aefe5a/languages.html).
+Source: [languages.html @ 32cd00fba166](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/32cd00fba1662720ea97bf187ec6535f3d3b67f7/languages.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/languages.html).

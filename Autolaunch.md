@@ -109,6 +109,15 @@ discovery by itself. Nothing here creates, formats or edits APA partitions, and 
 nothing creates folders in them either. The hybrid probe only reads, and the exFAT side is
 written only when the user saves settings.
 
+### APA HDL games started by sector
+
+OPL-Launcher, HDD-OSD and PSBBN start an APA HDL game with `startup`, `start_sector`, the OPL
+partition and `mini`. That carries no partition name, so RiptOPL reads the APA table (the same
+list the HDD tab shows, read-only) and takes the HDL partition whose game data starts at that
+sector. Both cores then get the partition name and size: Neutrino receives `-dvd=hdl:<partition>`.
+A sector that matches no HDL partition returns to the menu. Between 2026-10-14 (`9cf34fdd`) and
+this fix, every such launch returned to the menu.
+
 ## Source review (not runtime tests)
 
 | Layout/state | Result |
@@ -154,11 +163,22 @@ against the intended source revision.
 | Cheats enabled, no `.cht`: "continue" launches from the menu | Any | Pending hardware |
 | Missing ISO on Auto Loading returns to the menu | Any BDM | Pending hardware |
 | Plain APA and MC launchers unchanged | APA HDD, MC | Pending hardware |
+| APA HDL game from OPL-Launcher / PSBBN starts on both cores | APA HDD, native and Neutrino core | Pending hardware |
 
 A tester who pressed Save in RiptOPL's menu on a hybrid disk with an older build has
 `settings_riptopl.cfg` in `__common/OPL`. Those settings are now carried over to the exFAT home,
 so nothing needs deleting; remove the file only to test a true first run.
 
+## Auto Loading discovery latency (#1000)
+
+Argv Auto Loading skips the menu-only USB (600 ms), MX4SIO (up to 600 ms),
+and iLink (up to 3 s) discovery settles. It still loads the transports and retries
+its mass device through the existing bounded launch path. Skipping a settle does
+not consume its one-shot flag: returning to the menu retains normal discovery.
+The HDD initialization settle and settings-home discovery remain necessary for
+late drives and hybrid APA/exFAT settings; they are unchanged. This is source and
+host-test evidence, without physical-console timing confirmation.
+
 ---
 
-Source: [docs/AUTOLAUNCH-GLOBAL-SETTINGS.md @ 02ddafcfa212](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/02ddafcfa212db742d58d0de25aec9521be29d01/docs/AUTOLAUNCH-GLOBAL-SETTINGS.md).
+Source: [docs/AUTOLAUNCH-GLOBAL-SETTINGS.md @ 2089b7917a3c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2089b7917a3cc1349d6900aa40d542db0e8c26da/docs/AUTOLAUNCH-GLOBAL-SETTINGS.md).

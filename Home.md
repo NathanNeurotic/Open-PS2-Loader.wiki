@@ -63,6 +63,7 @@ a guide does not establish hardware compatibility.
 
 ### Games and features
 
+- [Game image formats: ISO, ZSO, CHD and CSO](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Game-Formats)
 - [Neutrino core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino)
 - [PS1: POPStarter and Ember](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games)
 - [Per-game settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Per-Game-Settings)
