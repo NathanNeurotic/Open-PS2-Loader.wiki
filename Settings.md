@@ -29,16 +29,17 @@ page was disabled or removed.
 
 ## The Settings screen
 
-**Settings** on the Start menu opens a screen titled **Settings** that lists eight pages, then
+**Settings** on the Start menu opens a screen titled **Settings** that lists nine pages, then
 **Save Changes**.
 
 | Page | What is on it |
 | --- | --- |
 | [Game Sources](#game-sources) | Which devices are enabled and how each one starts; MMCE Settings |
 | [General \& System](#general-settings) | Last-played, folders, IGR path, settings home, Write Operations, the parental lock, prefix paths, caches |
+| [Language](#language-settings) | Menu language and the separate OSD defaults handed to games |
 | [Network](#network-settings) | Protocol, the PS2's address, the SMB and HTTP servers, POPSTARTER's network files |
-| [Interface](#display-settings) | Game display, theme, Coverflow, artwork, colours, language, screen position |
-| [Game Launching](#game-launching) | PS2 logo, default core, OSD and GSM defaults, Neutrino defaults |
+| [Interface](#display-settings) | Game display, theme, font size, Coverflow, artwork, colours, screen position |
+| [Game Launching](#game-launching) | PS2 logo, default core, GSM defaults, Neutrino defaults |
 | [PS Emulation Settings](#vcd-settings) | POPSTARTER and Ember, the PS1 list, BDMA driver equip |
 | [Controller Settings](#controller-settings) | Scrolling, confirm button, stick sensitivity, menu vibration, pad emulation |
 | [Audio Settings](#audio-settings) | Sound effects, boot sound, background music |
@@ -109,7 +110,6 @@ cache sizes.
 | Remember Last Played Game | Off / On | Pre-selects the last launched game on the next boot. Off by default. |
 | Auto Start | 0–9 (seconds) | Launches the last played game after this many seconds. Shown only when *Remember Last Played Game* is on; 0 disables the countdown. |
 | Browse Folders in Game List | Off / On | Shows subfolders of `CD/` and `DVD/` as browsable entries. Off by default, and **not supported on every device**; see [Folder browsing](#folder-browsing). |
-| Language | *installed languages* | UI language. The same setting as on [Interface](#display-settings). |
 | IGR Path | text (path) | An ELF to boot after an in-game reset, instead of exiting to the PS2 browser; give it RiptOPL's own ELF to come back to RiptOPL. Keep it on the memory card (`mc0:`/`mc1:`) or a FAT32 USB drive (`mass:/…`): the post-reset loader cannot reach MMCE, so for MMCE chain through a memory-card loader such as PS2BBL. A USB path needs `USBD.IRX` and `USBHDFSD.IRX` in the card's `SYS-CONF` folder; if they are missing, RiptOPL offers to copy them the first time you launch a game on the OPL core from the menu (Auto Loading launches can't ask), and without them the reset drops to the PS2 browser. See [In-Game Reset](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/In-Game-Reset#where-reset-goes). |
 | Custom Settings Path | text (path) | Saves settings to a folder you choose, for example `mass0:/OPL`. Blank uses the folder RiptOPL booted from. The device is loaded on demand, so it need not be mounted when you type the path. |
 | GSM Defaults (All Games) | \[sub-screen\] | The global GSM video settings every game inherits unless it sets its own. Also on Interface and Game Launching. See [GSM Video Modes](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/GSM). |
@@ -189,6 +189,33 @@ Entering the master override at the prompt does not grant one-time access — it
 and writes the config immediately, showing *"Parental lock disabled."* After that there is no lock at
 all until you set a new one. The master password also cannot be chosen as your own: trying to set it is
 rejected with *"Error \- this password cannot be used."*
+
+<a name="language-settings"></a>
+
+## Language
+
+One page for RiptOPL's menu language and the separate game-facing OSD defaults. Back and L1/R1 keep edits active; choose **Save Changes** on the Settings index to retain them after restarting.
+
+| Option | Values | Description |
+| --- | --- | --- |
+| Language | *installed languages* | Changes RiptOPL's menus. English is built in; install extra `lang_*.lng` files and any matching fonts as described in [Languages](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Languages). |
+| OSD Defaults | \[sub-screen\] | Console language, screen size and video output handed to games by the OPL core. Per-game overrides remain in each game's settings. |
+
+<a name="osd-settings"></a>
+
+### OSD Settings
+
+The PS2 system configuration a game sees as it boots: its language, screen size and video mode. Open it
+globally from **Settings → Language → OSD Defaults**, or for one game from **OSD Settings** in the Triangle menu.
+It does not change RiptOPL's menu language or the console's saved OSDSYS settings. This is an OPL core feature. See [Per-game Settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Per-Game-Settings#osd-language).
+
+| Option | Values | Description |
+| --- | --- | --- |
+| Settings Mode | Global / Per Game | Whether this game uses the global OSD settings or its own. Fixed to global when opened from OSD Defaults. |
+| Enable | Off / On | Applies the overrides below. When off, the console's own settings are used. |
+| OSD Language | Japanese / English / French / Spanish / German / Italian / Dutch / Portuguese / System Default | The language written into the system configuration handed to the game. |
+| Screen Size | 4:3 / Full Screen / 16:9 / System Default | The TV aspect ratio handed to the game. |
+| Video Mode | RGB / Y Cb/Pb Cr/Pr / System Default | The video output mode handed to the game. |
 
 <a name="network-settings"></a>
 
@@ -271,7 +298,7 @@ settings or saving the whole configuration.
 
 ## Interface
 
-How the menu looks: game display, theme, artwork, colours, language, and screen position.
+How the menu looks: game display, theme, font size, artwork, colours, and screen position.
 
 | Option | Values | Description |
 | --- | --- | --- |
@@ -281,11 +308,11 @@ How the menu looks: game display, theme, artwork, colours, language, and screen 
 | Show CFG Titles in Game Lists | Off / On | Shows the `Title=` line from each game's CFG instead of its file name, and sorts by it. Off by default: every list refresh then reads every game's CFG, so large SMB, MMCE and MX4SIO libraries load slower. Display only: renames, favourites, art and launching keep the file name. See [Unicode game titles](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Game-Titles#cfg-titles). |
 | Video Mode | Auto / PAL / NTSC / … | Output mode for the **menu**. *Auto* follows the console. The two *FLICKER-FREE* entries at the end of the list send the same 480i/576i signal but read both fields from the same lines, so thin lines and font edges stop strobing on a CRT — at the cost of half the vertical detail. After a change, **hold** Accept to keep the new mode; a tap does nothing, and Back or 10 seconds restores the old one (see [Keeping a new video mode](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Controls#keep-video-mode)). Games use GSM instead; see [GSM Video Modes](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/GSM). |
 | Theme | *built-in and installed themes* | A fresh configuration starts with `<OPL>`. Select the optional `<Coverflow>` carousel or `<PSBBN Flow>` perspective fan here, then apply and save. Both use Left/Right to browse covers and keep R3 as Favorite. See [PSBBN Flow and build availability](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow#psbbn-flow). Saved theme choices override the default. External themes are read from `THM/` on each device. See [Theme Engine](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes). |
+| Font Size | Small / Default / Large | Standard menu text at 15 / 17 / 19 pixels, with matching list and dialog spacing. Theme fonts with other point sizes keep their own size. |
 | Coverflow Settings | \[sub-screen\] | See [Coverflow Settings](#coverflow-settings). |
 | Artwork Settings | \[sub-screen\] | See [Artwork Settings](#artwork-settings). |
 | Colors | \[sub-screen\] | See [Colors](#colors-settings). |
 | VCD Games List Settings | \[sub-screen\] | How the PS1 list is shown. See [VCD Games List Settings](#vcd-list-settings). |
-| Language | *installed languages* | UI language. English is built in. The other 33 ship as `lang_*.lng` files in `RIPTOPL-LANGS-*.zip`; each one placed in an `LNG/` folder is added to the list. See [Languages](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Languages). |
 | Notifications | Off / On | Brief on-screen notices when a config, theme or language file loads, or a partition mounts. On by default. |
 | Sort Games Alphabetically | Off / On | Sorts game lists by title. Off lists games in the order they are found. On by default. |
 | Automatic Refresh | Off / On | Re-scans for newly connected devices and adds their games without a manual refresh. Off by default. |
@@ -359,7 +386,6 @@ What happens as a game starts, and the global defaults per-game settings fall ba
 | Create VMC on First Launch | Off / On | Launching a PS2 game with nothing in VMC slot 1 creates an 8 MB card on the game's own device, named as the VMC screen suggests (every disc of a multi-disc game shares one), assigns it and saves it before the game starts. An existing card of that name is reused; Back during creation cancels the launch. Skips PS1 and app rows, HTTP, and the internal APA HDD under Neutrino. Off by default, because it moves those games' saves off the physical card. See [Virtual Memory Cards](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Virtual-Memory-Cards#assigning). |
 | Default Loader Core | \<OPL\> / Neutrino | Global default only for sources that support both cores. *\<OPL\>* (the default) is the native core; *Neutrino* chains the external `neutrino.elf`. UDPFS / UDPBD always use Neutrino; SMB / HTTP always use \<OPL\>. A per-game choice overrides the global default only where that source supports both. See [Neutrino Core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino). |
 | Neutrino Defaults | \[sub-screen\] | The global Neutrino settings. See [Neutrino Defaults](#neutrino-defaults). |
-| OSD Defaults | \[sub-screen\] | The global [OSD Settings](#osd-settings): the console language, screen size and video mode handed to games that do not set their own. |
 | GSM Defaults (All Games) | \[sub-screen\] | The global GSM settings. See [GSM Video Modes](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/GSM). |
 
 <a name="neutrino-defaults"></a>
@@ -386,22 +412,6 @@ every mounted device of that family; `mass0:/` means exactly that slot. An old
 The full rules are in [Neutrino Core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino#neutrino-device).
 
 
-
-<a name="osd-settings"></a>
-
-### OSD Settings
-
-The PS2 system configuration a game sees as it boots: its language, screen size and video mode. Open it
-globally from **OSD Defaults** above, or for one game from **OSD Settings** in the Triangle menu.
-This is an OPL core feature. See [Per-game Settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Per-Game-Settings#osd-language).
-
-| Option | Values | Description |
-| --- | --- | --- |
-| Settings Mode | Global / Per Game | Whether this game uses the global OSD settings or its own. Fixed to global when opened from OSD Defaults. |
-| Enable | Off / On | Applies the overrides below. When off, the console's own settings are used. |
-| OSD Language | Japanese / English / French / Spanish / German / Italian / Dutch / Portuguese / Russian / Korean / Traditional Chinese / Simplified Chinese | The language written into the system configuration handed to the game. |
-| Screen Size | Full Screen / … | The TV aspect ratio handed to the game. |
-| Video Mode | System Default / … | The video output mode handed to the game. |
 
 <a name="vcd-settings"></a>
 
@@ -538,5 +548,5 @@ of core. See [Per-game Settings](https://github.com/NathanNeurotic/Open-PS2-Load
 
 ---
 
-Source: [settings.html @ 32cd00fba166](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/32cd00fba1662720ea97bf187ec6535f3d3b67f7/settings.html).
+Source: [settings.html @ 20d21131f414](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/20d21131f414080a07d9bd4303ea9a35f8b57a07/settings.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/settings.html).

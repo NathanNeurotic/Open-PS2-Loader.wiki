@@ -104,9 +104,7 @@ RiptOPL supports [Unicode/CJK glyph fallback](https://github.com/NathanNeurotic/
 
 ## Choosing a language
 
-*Settings → Interface → Language* (also accessible from
-*General \& System* in supported layouts). The list contains English and
-the discovered `lang_*.lng` files. Confirm the choice, then save settings.
+**Settings → Language** contains the single menu-language picker and the **OSD Defaults** action. Select a language, then choose **Save Changes** on the Settings index. Earlier builds exposed the same menu-language picker under Interface and General \& System.
 
 **Discovery happens as devices become available**
 
@@ -123,8 +121,8 @@ Two different things are called "language" in RiptOPL:
 
 | Setting | What it changes |
 | --- | --- |
-| **Language** (*Settings → Interface*) | The language of **RiptOPL's own menus**. This page. |
-| **OSD Settings** (Triangle on a game, or Game Launching → OSD Defaults) | The language, TV aspect and video mode **written into EEPROM as a game boots** — it changes what the *game* sees, not what RiptOPL shows. OPL core only; not available under Neutrino. See [Per-game Settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Per-Game-Settings). |
+| **Language** (*Settings → Language*) | The language of **RiptOPL's own menus**. This page. |
+| **OSD Settings** (Triangle on a game, or Settings → Language → OSD Defaults) | The language, TV aspect and video mode **handed to the game at launch** — it changes what the *game* sees, not what RiptOPL shows. It does not change the menu language or the console's saved OSDSYS settings. OPL core only; not available under Neutrino. See [Per-game Settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Per-Game-Settings). |
 
 <a name="troubleshooting"></a>
 
@@ -163,5 +161,5 @@ download the language pack that goes with your build.
 
 ---
 
-Source: [languages.html @ 32cd00fba166](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/32cd00fba1662720ea97bf187ec6535f3d3b67f7/languages.html).
+Source: [languages.html @ 20d21131f414](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/20d21131f414080a07d9bd4303ea9a35f8b57a07/languages.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/languages.html).

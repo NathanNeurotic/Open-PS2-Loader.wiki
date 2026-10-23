@@ -20,6 +20,11 @@ Replacing only RIPTOPL.ELF does not update companion cores or modules. Use the f
 
 A useful result names PS2 model, exact OPL version/commit and flavour, loader/device, filesystem, selected core, changed settings, VMC state, PADEMU state, exact error/stage and reproduction steps. Compare the same setup against a known-good build. Compilation and host tests are not a console pass.
 
+The Settings index and About both show the full running build identifier. For a published
+release, its notes show the build version before download; the ZIP filename omits the source
+hash and SDK suffix. See [Reading the build version](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Release-Reference#reading-the-build-version)
+for the fields and the known Beta-3 identifier error in the standard Beta 4224 pinned build.
+
 See [the release guide](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Releases) and [troubleshooting](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Troubleshooting).
 
 ## In-game freeze report (FREEZEDIAG)
@@ -61,4 +66,4 @@ odd-size Neutrino cards retain their existing handling.
 
 ---
 
-Source: [docs/TEST-BUILDS.md @ 40c52ceb4578](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/40c52ceb457847a3006d640ef302f5a515d4b6c0/docs/TEST-BUILDS.md).
+Source: [docs/TEST-BUILDS.md @ 0bc2352133d2](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/0bc2352133d2010337558b55b843668df3e12355/docs/TEST-BUILDS.md).

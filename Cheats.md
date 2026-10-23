@@ -299,5 +299,5 @@ if the source is set to Global). The relevant config keys are:
 
 ---
 
-Source: [cheats.html @ 32cd00fba166](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/32cd00fba1662720ea97bf187ec6535f3d3b67f7/cheats.html).
+Source: [cheats.html @ 20d21131f414](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/20d21131f414080a07d9bd4303ea9a35f8b57a07/cheats.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/cheats.html).

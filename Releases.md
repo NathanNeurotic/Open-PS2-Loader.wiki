@@ -57,11 +57,15 @@ Successful publishing runs on `rebuild/main` replace the rolling assets. Archive
 | `RIPTOPL-VARIANTS-*.zip` | The full `EXTRA_FEATURES` × `PADEMU` × `DUALSENSE` matrix for the two ps2dev flavours, plus one ready-made DualSense (`DUALSENSE=1`) loader for each available official flavour. |
 | `RIPTOPL-DEBUG-*.zip` | Debug builds for the two ps2dev flavours (`iopcore`, `ingame`, `eesio`, `iopcore_ppctty`, `ingame_ppctty`, and `DTL_T10000`). For diagnostics only. |
 
-`<version>` in a download's name is the build version without its commit, e.g.
-`v1.2.0-Beta-2915` — one authoritative version, taken from the required
-`ps2dev:latest` build and applied to all four flavours. The full version, commit included
-(for example `v1.2.0-Beta-2915-da28622`), is in the release notes header and on the
-loader's About screen.
+<a name="build-version"></a>
+
+## Finding the exact build
+
+The release notes header shows the build version and source commit **before download**. The ZIP filename omits the source hash and SDK suffix because it contains several SDK builds. For example, `v1.2.0-Beta-4224` is the short form of `v1.2.0-Beta-4224-308bc6a-OFFICIALROLLING`. The full running identifier is visible on both the **Settings index** and **About**.
+
+The Beta number is calculated from the full Git commit count plus two. The source hash can precede the release checkout when newer commits touch only excluded paths; the final suffix identifies the SDK. Korium and RA add their edition labels. **Current Fan Favorite Build** is a preserved older snapshot with its own revision.
+
+The standard Beta 4224 kit's `PS2DEVPINNED` comparison loader incorrectly reports `Beta-3` because its build job used a one-commit checkout. [PR #1044](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/1044) fixes history fetching for subsequent builds. A new package is required to replace that executable; renaming an old ZIP does not change it.
 
 **Separate standard and RA downloads**
 
@@ -125,7 +129,7 @@ before memory-card fallbacks. See [Neutrino Core](https://github.com/NathanNeuro
 
 ## How to pull the rolling release
 
-Because filenames embed the version and short SHA, they change on every push. Pull by the
+Versioned archive filenames change when the build revision changes. Pull by the
 `rolling` *tag* rather than a fixed filename so you always get what is currently
 published:
 
@@ -309,5 +313,5 @@ See the [shared companion catalogue](https://github.com/NathanNeurotic/Open-PS2-
 
 ---
 
-Source: [releases.html @ 32cd00fba166](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/32cd00fba1662720ea97bf187ec6535f3d3b67f7/releases.html).
+Source: [releases.html @ 20d21131f414](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/20d21131f414080a07d9bd4303ea9a35f8b57a07/releases.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/releases.html).

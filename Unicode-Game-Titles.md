@@ -37,7 +37,7 @@ The folder above is an example only. Your active settings home may be elsewhere,
 | Font | Purpose |
 | --- | --- |
 | `<settings home>/font_CJK.ttf` | Unicode glyph fallback in game names with English or other menus (also works with custom themes). |
-| `LNG/font_Japanese.ttf` beside `LNG/lang_Japanese.lng` | Japanese *interface language* font, used when Japanese is selected in Settings → Interface → Language. |
+| `LNG/font_Japanese.ttf` beside `LNG/lang_Japanese.lng` | Japanese *interface language* font, used when Japanese is selected in Settings → Language. |
 
 If you have a suitable Japanese font in the [language pack](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Languages), you can copy it into the settings directory under the name `font_CJK.ttf` if the font's license permits. Leave the original language font in `LNG/`.
 
@@ -90,5 +90,5 @@ Source reference: [full documentation](https://github.com/NathanNeurotic/Open-PS
 
 ---
 
-Source: [unicode-titles.html @ 32cd00fba166](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/32cd00fba1662720ea97bf187ec6535f3d3b67f7/unicode-titles.html).
+Source: [unicode-titles.html @ 20d21131f414](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/20d21131f414080a07d9bd4303ea9a35f8b57a07/unicode-titles.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/unicode-titles.html).

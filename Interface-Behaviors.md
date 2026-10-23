@@ -1,9 +1,23 @@
 # Interface behaviours
 
 Menu behaviours that are configured from *Settings* but need more than a one-line description:
-theme selection, folder browsing, the parental lock, and the audio system.
+language and theme selection, folder browsing, the parental lock, and the audio system.
 
 For the button map, see [CONTROLS.md](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Controls-Reference). For UTF-8 Japanese and other Unicode game names with English menus, see [Unicode Game Titles](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Titles-Reference): place an optional `font_CJK.ttf` alongside `settings_riptopl.cfg` and restart; there is no UI toggle.
+
+---
+
+## Language
+
+**Settings → Language** contains the single menu-language picker and the
+**OSD Defaults** action. The picker changes RiptOPL's interface. OSD Defaults
+opens the existing editor for the console language, screen size and video mode
+passed to games by the OPL core; it does not change the menu language or write
+the console's OSDSYS settings. Per-game overrides remain in each game's settings.
+
+Back and L1/R1 keep edits active for the current session. Choose **Save Changes**
+on the Settings index to keep them after restarting. See [Languages](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Language-Maintenance)
+for installing translation files and fonts.
 
 ---
 
@@ -20,6 +34,19 @@ change sources. R3 remains Favorite, and info/settings screens keep their normal
 25-frame glide. All three built-ins share the editable palette, artwork and audio settings.
 See [Controls](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Controls-Reference), [Fresh-start defaults](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Fresh-Start-Defaults), and the
 [Theme Engine reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Theme-Engine-Reference#psbbn-flow).
+
+---
+
+## Menu font size
+
+**Settings → Interface → Font Size.** Choose **Small**, **Default** or **Large**.
+
+The size change applies immediately and is saved with your settings. Standard menu text uses
+15, 17 or 19 pixels, with list rows and dialog spacing adjusted to match. Theme and language fonts
+using the standard 17-pixel size follow this choice. Explicit custom theme point sizes stay unchanged.
+
+For Unicode/Japanese title setups that use `font_CJK.ttf`, the same size setting applies there too.
+See [Unicode Game Titles](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Titles-Reference) for font file placement.
 
 ---
 
@@ -152,4 +179,4 @@ volume. See [THEME_ENGINE.md](https://github.com/NathanNeurotic/Open-PS2-Loader/
 
 ---
 
-Source: [docs/INTERFACE.md @ 40c52ceb4578](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/40c52ceb457847a3006d640ef302f5a515d4b6c0/docs/INTERFACE.md).
+Source: [docs/INTERFACE.md @ 0bc2352133d2](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/0bc2352133d2010337558b55b843668df3e12355/docs/INTERFACE.md).
