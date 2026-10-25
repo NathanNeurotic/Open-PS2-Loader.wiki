@@ -5,6 +5,7 @@
 - [Getting started](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Getting-Started)
 - [Installation and first boot](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Installation)
 - [Releases and packages](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Releases)
+- [Launch diagnostics](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Launch-Diagnostics-Guide)
 
 **Storage and networking**
 
@@ -55,6 +56,8 @@
 
 - [Documentation index](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Documentation-Index)
 - [Test builds and diagnostics](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Test-Builds)
+- [Launch diagnostics by package, core and transport](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Launch-Diagnostics)
+- [Learning across PS2 loader projects](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Fork-Collaboration)
 - [VMC creation and recovery](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/VMC-Recovery)
 - [PC CARD CF implementation reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PC-CARD-CF-Reference)
 - [DESR DVR implementation reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/DESR-DVR-Reference)

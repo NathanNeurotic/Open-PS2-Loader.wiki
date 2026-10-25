@@ -25,6 +25,8 @@ and translation maintenance are covered under [Languages](https://github.com/Nat
 | Use USB, MX4SIO or iLink storage | [USB, MX4SIO and iLink](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/USB-MX4SIO-and-iLink) |
 | Use an SD2PSX or compatible MMCE device | [MMCE](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/MMCE) |
 | Test a supplied preview or diagnose a failed save card | [Test builds](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Test-Builds) · [VMC recovery](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/VMC-Recovery) |
+| Diagnose by package, core and transport | [Launch diagnostics](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Launch-Diagnostics) |
+| Compare and share improvements across projects | [Fork collaboration](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Fork-Collaboration) |
 | Use experimental special hardware | [DESR DVR](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PSX-DVR) · [PC CARD CF](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PC-CARD-CompactFlash) |
 | Use an internal HDD | [APA and exFAT HDD](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Internal-HDD) · [Disk safety and code 402](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/APA-Safety) |
 | Share games from a PC or NAS | [SMB](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/SMB) · [UDPFS / UDPBD](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot) · [HTTP](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/HTTP) |
@@ -49,6 +51,7 @@ a guide does not establish hardware compatibility.
 - [Getting started](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Getting-Started)
 - [Installation and first boot](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Installation)
 - [Releases and packages](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Releases)
+- [Launch diagnostics](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Launch-Diagnostics-Guide)
 
 ### Storage and networking
 
@@ -99,6 +102,8 @@ a guide does not establish hardware compatibility.
 
 - [Documentation index](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Documentation-Index)
 - [Test builds and diagnostics](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Test-Builds)
+- [Launch diagnostics by package, core and transport](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Launch-Diagnostics)
+- [Learning across PS2 loader projects](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Fork-Collaboration)
 - [VMC creation and recovery](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/VMC-Recovery)
 - [PC CARD CF implementation reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PC-CARD-CF-Reference)
 - [DESR DVR implementation reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/DESR-DVR-Reference)

@@ -161,5 +161,5 @@ download the language pack that goes with your build.
 
 ---
 
-Source: [languages.html @ 20d21131f414](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/20d21131f414080a07d9bd4303ea9a35f8b57a07/languages.html).
+Source: [languages.html @ 1020b22b8a1f](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1020b22b8a1f66e70b0ed3e6677a536d6bc32d01/languages.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/languages.html).

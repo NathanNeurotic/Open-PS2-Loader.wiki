@@ -200,5 +200,5 @@ The lwNBD source is vendored from [github.com/bignaux/lwNBD](https://github.com/
 
 ---
 
-Source: [nbd.html @ 20d21131f414](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/20d21131f414080a07d9bd4303ea9a35f8b57a07/nbd.html).
+Source: [nbd.html @ 1020b22b8a1f](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1020b22b8a1f66e70b0ed3e6677a536d6bc32d01/nbd.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/nbd.html).
