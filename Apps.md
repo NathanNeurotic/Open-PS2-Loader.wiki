@@ -172,5 +172,5 @@ positions the other entries rely on. Remove the extra line yourself if you do no
 
 ---
 
-Source: [apps.html @ 1020b22b8a1f](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1020b22b8a1f66e70b0ed3e6677a536d6bc32d01/apps.html).
+Source: [apps.html @ df9b249ae231](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/df9b249ae231a67a408ba98dccec6b57ccdac6c8/apps.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/apps.html).

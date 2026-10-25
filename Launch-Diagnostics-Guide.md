@@ -76,10 +76,10 @@ The [fork-gap report](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/For
 tracks source mechanisms, release descriptions, development work and design alternatives.
 RIPPS2 Build 115's Trust Cache, Recent Games, artwork aliases and MMCE coordination are reviewed
 as that project's work; this guide does not claim those settings exist in RiptOPL.
-See [collaboration review practice](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Fork-Collaboration) for how candidates become small,
+See [collaboration review practice](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ef323f5cb7a333217465c6a37526d1ea2058370b/docs/FORK-COLLABORATION.md) for how candidates become small,
 credited changes with appropriate checks.
 
 ---
 
-Source: [launch-diagnostics.html @ 1020b22b8a1f](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1020b22b8a1f66e70b0ed3e6677a536d6bc32d01/launch-diagnostics.html).
+Source: [launch-diagnostics.html @ df9b249ae231](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/df9b249ae231a67a408ba98dccec6b57ccdac6c8/launch-diagnostics.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/launch-diagnostics.html).
