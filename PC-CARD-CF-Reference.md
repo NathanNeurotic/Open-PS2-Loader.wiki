@@ -52,10 +52,10 @@ The CF driver and transfer tests are adapted from mihhru/PS2CF 1.0, pinned at
 notices and PS2SDK AFL-2.0 license. PS2CF's OPL work is AFL-3.0. This integration
 imports no firmware, FMCB card images, game data or GPL mymc tooling.
 
-Failed CF detection is attempted once per explicit request. Changing the CF toggle or using Refresh on a BDM page permits another attempt; unrelated hotplug events do not. NBD cannot run while CF owns the PC CARD slot. Restart OPL with CF disabled to use the PC CARD network adapter. An IOP reset alone does not release CF bus ownership.
+Failed CF detection is attempted once per explicit request. Changing the CF toggle permits another attempt (Refresh does not: a CF page only exists once the driver has loaded); unrelated hotplug events do not. NBD cannot run while CF owns the PC CARD slot. Restart OPL with CF disabled to use the PC CARD network adapter. An IOP reset alone does not release CF bus ownership.
 
 **Related guide:** [PC CARD CompactFlash](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PC-CARD-CompactFlash).
 
 ---
 
-Source: [docs/PC-CARD-CF.md @ ef323f5cb7a3](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ef323f5cb7a333217465c6a37526d1ea2058370b/docs/PC-CARD-CF.md).
+Source: [docs/PC-CARD-CF.md @ 1c7cdbb23798](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1c7cdbb237980a082615c55fe2b570c1d14ab070/docs/PC-CARD-CF.md).

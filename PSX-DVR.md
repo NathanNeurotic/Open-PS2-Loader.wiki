@@ -22,7 +22,7 @@ Use a build containing merged PR #947. Enable the ordinary HDD game source so it
 
 ### Install the complete DVR-enabled Neutrino
 
-Get [pcm720's `bsd-dvr` branch](https://github.com/pcm720/neutrino/tree/bsd-dvr). Keep its `neutrino.elf`, `bsd-dvr.toml` and all required DVR drivers together, including `dvrdrv.irx`, `dvrfile.irx` and `dvrfile_fhi.irx`. The regular Neutrino bundled with RiptOPL generally does not include this backend.
+Get [pcm720's `bsd-dvr` branch](https://github.com/pcm720/neutrino/tree/bsd-dvr). Keep its layout: beside `neutrino.elf`, put `bsd-dvr.toml` in `config/` (or next to the ELF) and `dvrdrv.irx`, `dvrfile.irx` and `dvrfile_fhi.irx` in `modules/`. RiptOPL checks for all four before it hands over and refuses the launch if one is missing. The regular Neutrino bundled with RiptOPL generally does not include this backend.
 
 ### Set Neutrino Path and launch
 
@@ -64,5 +64,5 @@ Report DESR model, firmware, RiptOPL SHA, Neutrino `bsd-dvr` revision, driver-st
 
 ---
 
-Source: [psx-dvr.html @ df9b249ae231](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/df9b249ae231a67a408ba98dccec6b57ccdac6c8/psx-dvr.html).
+Source: [psx-dvr.html @ 6eea89e639bf](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/6eea89e639bf7c90a02aa26400aaf8bb21075302/psx-dvr.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/psx-dvr.html).

@@ -50,6 +50,7 @@
 - [Backward-compatible PS3](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS3-Compatibility)
 - [Credits and sources](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Credits)
 - [Features in other forks](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Fork-Feature-Gaps)
+- [Notes for ps2sdk](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS2SDK-Notes)
 - [Project overview](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Project-Overview)
 
 **Detailed references**

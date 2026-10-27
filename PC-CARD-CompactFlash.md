@@ -28,7 +28,7 @@ Early Japanese PS2 with PC CARD and a compatible CF/ATA bridge. Eligible ROM ver
 
 - PC CARD CF and DEV9/HDD/network cannot simultaneously own the shared slot. Restart to release an established CF session.
 - Read-only game driver. No CF-hosted VMC, CF automatic VMC, PS1/Ember/POPStarter, external Neutrino, live RA telemetry or DECI2 game debugging.
-- Failed initialization is retried after a CF toggle change or explicit refresh; unrelated hotplug events do not continuously retry it.
+- Failed initialization is attempted once per request. Changing the CF toggle requests another attempt; Refresh does not, because the CF page only exists once the driver has loaded, and unrelated hotplug events do not continuously retry it.
 - Physical media handling, repeated IOP resets, FMVs and IGR require console verification.
 
 <a name="credits"></a>
@@ -43,5 +43,5 @@ Read the [technical notes](https://github.com/NathanNeurotic/Open-PS2-Loader/blo
 
 ---
 
-Source: [pc-card-cf.html @ df9b249ae231](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/df9b249ae231a67a408ba98dccec6b57ccdac6c8/pc-card-cf.html).
+Source: [pc-card-cf.html @ 6eea89e639bf](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/6eea89e639bf7c90a02aa26400aaf8bb21075302/pc-card-cf.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/pc-card-cf.html).

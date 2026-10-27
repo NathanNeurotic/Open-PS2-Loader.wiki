@@ -22,6 +22,9 @@ The toolchain, the IOP module ecosystem, the network stack, the HDD drivers, the
 the pad-emulation IRX chain — all of it was built, maintained, and kept free and open so that
 people could study and extend it. Every feature in RiptOPL is built on that foundation.
 
+Where RiptOPL replaces or patches a PS2SDK module, [Notes for ps2sdk](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS2SDK-Notes) records
+why: each defect found, the evidence for it, and whether ps2sdk master still has it.
+
 Original Open PS2 Loader authors: **Ifcaro** and **jimmikaelkael** (copyright 2009).
 Core OPL development has been carried on by Ifcaro, volca, jimmikaelkael, polo35, izdubar,
 hominem.te.esse, SP193, and many contributors listed in the
@@ -327,7 +330,7 @@ Credit also belongs to the PS2 community members who support Sony's **DTL-T10000
 
 Open PS2 Loader, and this fork, are licensed under the
 **Academic Free License version 3.0**. Review the
-[LICENSE](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ef323f5cb7a333217465c6a37526d1ea2058370b/LICENSE)
+[LICENSE](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1c7cdbb237980a082615c55fe2b570c1d14ab070/LICENSE)
 file in the repository for the full terms.
 
 **Why a fork at all, rather than contributing upstream?**
@@ -343,5 +346,5 @@ is where the community's energy should go for long-term development.
 
 ---
 
-Source: [credits.html @ df9b249ae231](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/df9b249ae231a67a408ba98dccec6b57ccdac6c8/credits.html).
+Source: [credits.html @ 6eea89e639bf](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/6eea89e639bf7c90a02aa26400aaf8bb21075302/credits.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/credits.html).

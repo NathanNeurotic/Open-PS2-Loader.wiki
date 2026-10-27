@@ -5,10 +5,8 @@ A test artifact belongs to one GitHub Actions run and commit. It is separate fro
 | Artifact | Toolchain or purpose |
 | --- | --- |
 | OPL-OFFICIALROLLING | Moving official ps2homebrew toolchain |
-| OPL-OFFICIALPINNED | Digest-pinned official toolchain |
 | OPL-PS2DEVROLLING | Moving ps2dev toolchain |
-| OPL-PS2DEVPINNED | Digest-pinned ps2dev toolchain |
-| OPL-PS2DEVPINNED-DIAG | Diagnostic build |
+| OPL-PS2DEVROLLING-DIAG | Diagnostic build, moving ps2dev toolchain |
 | OPL-OFFICIALROLLING-RA | RetroAchievements build using the moving official ps2homebrew toolchain |
 | OPL-OFFICIALROLLING-FREEZEDIAG | In-game freeze report (see below), moving official ps2homebrew toolchain |
 
@@ -66,4 +64,4 @@ odd-size Neutrino cards retain their existing handling.
 
 ---
 
-Source: [docs/TEST-BUILDS.md @ ef323f5cb7a3](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ef323f5cb7a333217465c6a37526d1ea2058370b/docs/TEST-BUILDS.md).
+Source: [docs/TEST-BUILDS.md @ 1c7cdbb23798](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1c7cdbb237980a082615c55fe2b570c1d14ab070/docs/TEST-BUILDS.md).
