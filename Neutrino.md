@@ -284,7 +284,7 @@ The per-game settings screen adapts to the **Loader Core** chosen for each title
 - **Compat Modes 4 (Skip Videos) and 6 (Disable IGR)** are greyed — these are OPL ee-core features with no Neutrino equivalent. OPL never forwards them.
 - **Mode 7** is available (Neutrino-only; see above).
 - The **Configure GSM**, **Controller Emulation** and **OSD Settings** screens show a "not used with the Neutrino core" message instead of dead controls. Use the Neutrino Video picker for video forcing.
-- **Cheat Settings** works on both cores; only its **PS2RD Cheat Image** row is greyed, because Neutrino has no cheat-image support. See [Cheats with the Neutrino core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Cheats#neutrino).
+- **Cheat Settings** works on both cores; only its **PS2RD Cheat Image** row is greyed, because Neutrino has no cheat-image support. Cheats require the post-v1.8.0 development Neutrino build and a 90-series mastercode hook. See [Cheats with the Neutrino core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Cheats#neutrino).
 - **VMC** and the rest of **Game Settings** remain fully available — VMC is passed to Neutrino as `-mc0`/`-mc1` arguments on BDM devices (USB/iLink/MX4SIO/exFAT HDD/UDPBD), MMCE and UDPFS. The one exception is **APA HDD**: Neutrino has no APA/pfs backing store to open the `.bin` from, so the game boots *without* the VMC and OPL shows a warning (the OPL core honors the same card normally). See [VMC with the Neutrino core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Virtual-Memory-Cards#neutrino-vmc).
 - **UDPBD / UDPFS games** have no OPL core backend, so the Loader Core selector is locked to Neutrino for them and cannot be changed.
 

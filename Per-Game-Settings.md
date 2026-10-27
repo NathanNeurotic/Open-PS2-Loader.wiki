@@ -190,10 +190,11 @@ stay within the supported editor limit rather than relying on longer hand-edited
 The **Cheat Settings** screen lets you enable or disable PS2RD cheat codes loaded from a
 `.cht` file in the `CHT/` folder. It works on **both cores**: OPL's built-in core applies
 the codes itself, and a Neutrino game gets them handed over in `riptopl-cheats.toml`. With the
-Neutrino core only the **PS2RD Cheat Image** row is greyed — Neutrino has no cheat-image support.
+Neutrino core, only the **PS2RD Cheat Image** row is greyed because Neutrino does not support binary cheat images.
 
 In **Select Game Cheats** mode the cheats you pick are remembered for that game, by name, and are already
-ticked the next time it launches, on either core.
+ticked the next time it launches, on either core. Neutrino cheat execution requires the bundled rolling release runtime
+(`v1.8.0-61-g7be8de2` or newer) and a `90xxxxxx` mastercode hook in the cheat file.
 
 For the cheat file format and a full how-to, see [Cheats](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Cheats) and the
 [POPStarter cheats reference](https://nathanneurotic.github.io/POPSLoader/cheats.html).

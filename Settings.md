@@ -536,7 +536,8 @@ Press **Triangle** on a game to open its menu. Each screen is documented in full
 OPL-only features are unavailable when a game is set to use the Neutrino core. In the per-game
 **Game Settings** screen the following are greyed (shown with a *"Not used with Neutrino"*
 hint): Modes 4 and 6 (Skip Videos and Disable IGR), and the Configure GSM and Controller Emulation /
-Controller Macros screens. Cheat Settings stays: Neutrino runs cheats too, and only its PS2RD Cheat
+Controller Macros screens. Cheat Settings stays: Neutrino runs cheats too (requires standard rolling release runtime
+`v1.8.0-61-g7be8de2` or newer and a `90xxxxxx` mastercode hook), and only its PS2RD Cheat
 Image row is greyed. Modes 1/2/3/5 stay active because they map
 directly to Neutrino's `-gc=` flag. Mode 7 is Neutrino-only and is available (passes
 `-gc=7` to Neutrino). DMA Mode, Game ID, Custom ELF, and VMC settings remain active regardless
