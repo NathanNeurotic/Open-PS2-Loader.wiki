@@ -22,7 +22,7 @@ another device.
 | Confirm button | Circle; configurable | Settings → General & System |
 | Remember last played | Off | Settings → General & System |
 | Automatic VMC creation | Off | Settings → Game Launching |
-| GameID barcode | Off | Settings → Interface |
+| GameID barcode | PS1 half On, PS2 half Off (shown as *On (PS1 only)*) | Settings → Interface |
 
 The boot device can be enabled during discovery so that a loader started from
 USB can still find its own files. This is a boot-path exception to the disabled
@@ -49,8 +49,8 @@ at boot is an explicit 480p menu-recovery override, not the fresh default;
 for the connected display.
 
 Implementation references: `setDefaults()` and saved-setting loading in
-[src/opl.c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/45838036dc54ae683e49b24c801b13b44ff40ed8/src/opl.c), and the initial built-in theme and saved theme selection
-in [src/themes.c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/45838036dc54ae683e49b24c801b13b44ff40ed8/src/themes.c). Coverflow tuning defaults are three covers,
+[src/opl.c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ccd5cd6ec3f482b9e738d26c584d2258071a637e/src/opl.c), and the initial built-in theme and saved theme selection
+in [src/themes.c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ccd5cd6ec3f482b9e738d26c584d2258071a637e/src/themes.c). Coverflow tuning defaults are three covers,
 Large center scale (45), 200 ms animation, and side-cover dimming off; they take
 effect when a theme uses the `Coverflow` renderer. PSBBN Flow keeps its own fixed perspective
 layout (rounded square focal cover, six-cover turned tail) and 25-frame cubic animation; these tuning values do not change it.
@@ -59,4 +59,4 @@ Experimental PC CARD CF and DESR DVR ISO discovery both default to **Off**. Enab
 
 ---
 
-Source: [docs/DEFAULTS.md @ 45838036dc54](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/45838036dc54ae683e49b24c801b13b44ff40ed8/docs/DEFAULTS.md).
+Source: [docs/DEFAULTS.md @ ccd5cd6ec3f4](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ccd5cd6ec3f482b9e738d26c584d2258071a637e/docs/DEFAULTS.md).

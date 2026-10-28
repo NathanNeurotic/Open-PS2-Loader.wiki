@@ -51,8 +51,8 @@ darkladark also contributes to RiptOPL itself; see [Credits](https://github.com/
 **[RIPPS2](https://github.com/akilluminati47/RIPPS2)** by
 **[akilluminati47](https://github.com/akilluminati47)** is our daughter project:
 a PS2-inspired front end with a **[web-theme beta available now](https://akilluminati47.github.io/RIPPS2/)**.
-The project is still alpha; a custom OPL theme and `RIPPS2.elf` are planned next,
-with features intended to be on par with RiptOPL.
+The project is still alpha. It now offers a downloadable PS2 ELF; see
+[its repository](https://github.com/akilluminati47/RIPPS2) for current builds. Its features are intended to be on par with RiptOPL.
 
 <a name="ps2build-cpp"></a>
 
@@ -218,5 +218,5 @@ canonical project.
 
 ---
 
-Source: [index.html @ 47a444686e37](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/47a444686e37c59900da34e7fb7c950ba1866cbb/index.html).
+Source: [index.html @ fdabc4701a44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fdabc4701a443a0e09406c8c9c458c567ee39246/index.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/index.html).

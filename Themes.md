@@ -31,7 +31,7 @@ THM/
     myfont.ttf
 ```
 
-RiptOPL provides three **built-in** themes in builds containing [#977](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/977) you can study as references without copying any files:
+RiptOPL provides three **built-in** themes (PSBBN Flow since [#977](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/977)) you can study as references without copying any files:
 the default `<OPL>` theme, optional `<Coverflow>` carousel and optional `<PSBBN Flow>` fan. See [PSBBN Flow and build availability](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow#psbbn-flow).
 Their sources are `misc/conf_theme_OPL.cfg`, `misc/theme_coverflow.cfg` and
 `misc/theme_psbbn_flow.cfg` in the repository — the traditional layouts and PSBBN Flow authoring example are documented below.
@@ -647,7 +647,7 @@ main2:
 ```
 
 The built-in configuration adds device text, hints, a loading icon and an info-page layout.
-See [`misc/theme_psbbn_flow.cfg`](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/45838036dc54ae683e49b24c801b13b44ff40ed8/misc/theme_psbbn_flow.cfg) for the full example.
+See [`misc/theme_psbbn_flow.cfg`](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ccd5cd6ec3f482b9e738d26c584d2258071a637e/misc/theme_psbbn_flow.cfg) for the full example.
 
 <a name="saveicon"></a>
 
@@ -1011,5 +1011,5 @@ This resolves the directory spelling, not every filename's case. Match the game 
 
 ---
 
-Source: [themes.html @ 47a444686e37](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/47a444686e37c59900da34e7fb7c950ba1866cbb/themes.html).
+Source: [themes.html @ fdabc4701a44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fdabc4701a443a0e09406c8c9c458c567ee39246/themes.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/themes.html).

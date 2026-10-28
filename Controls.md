@@ -6,7 +6,7 @@ game, and at boot.
 **Two settings change what you read below**
 
 **Select Button** (*Settings → Controller Settings*) swaps which face button confirms. The tables use
-**Cross \= confirm, Circle \= back** as a reference layout. Fresh RiptOPL settings use **Circle to confirm**; saved preferences override that. Swap the two in these tables when Circle is selected, including on Settings screens, and follow the on-screen hints.\
+**Cross \= confirm, Circle \= back**, which is the default everywhere except **Japanese consoles**, where RiptOPL starts with Circle as confirm to match the regional convention. Saved preferences override that. Swap the two in these tables when Circle is selected, including on Settings screens, and follow the on-screen hints.\
 **Coverflow and PSBBN Flow** (*Settings → Interface → Theme*) rotate the navigation axis on the game list. Both layouts
 are given below.
 
@@ -239,5 +239,5 @@ This is menu rumble only, and is independent of in-game vibration, which is the 
 
 ---
 
-Source: [controls.html @ 47a444686e37](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/47a444686e37c59900da34e7fb7c950ba1866cbb/controls.html).
+Source: [controls.html @ fdabc4701a44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fdabc4701a443a0e09406c8c9c458c567ee39246/controls.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/controls.html).

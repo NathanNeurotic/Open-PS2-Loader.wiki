@@ -1,6 +1,6 @@
 **Experimental hardware features**
 
-The [PSX DVR ISO reader](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PSX-DVR) is implemented on `rebuild/main` with DESR hardware gating; a separate opt-in DVR switch is proposed in [PR #955](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/955). That PR also introduces [PC CARD CompactFlash](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PC-CARD-CompactFlash) for early Japanese PS2 consoles. Neither switch should be assumed to exist in the current standard release.
+The [PSX DVR ISO reader](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PSX-DVR) (DESR hardware gating plus an opt-in switch) and [PC CARD CompactFlash](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PC-CARD-CompactFlash) for early Japanese PS2 consoles are on `rebuild/main` ([PR #955](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/955)). Both switches default to Off and neither has been tested on real hardware.
 
 # Settings Reference
 
@@ -455,7 +455,7 @@ Opened from PS Emulation Settings or Interface.
 | Option | Values | Description |
 | --- | --- | --- |
 | Scrolling Speed | Slow / Medium / Fast | List scrolling speed. Default Medium. |
-| Select Button | Circle / Cross | Which face button confirms. Fresh RiptOPL settings use Circle. Saved preferences override it; follow the on-screen hints. |
+| Select Button | Circle / Cross | Which face button confirms. The default follows the console: Circle on Japanese consoles, Cross elsewhere. Saved preferences override it; follow the on-screen hints. |
 | Analog X-Axis Sensitivity | Off / Low / Medium / High | How readily the left stick moves the cursor horizontally. *Off* stops the stick navigating on that axis. Default Low. |
 | Analog Y-Axis Sensitivity | Off / Low / Medium / High | The same for the vertical axis. |
 | Controller Vibration in Menus | Off / On | A short vibration when moving the cursor, confirming or going back. Needs a DualShock in analog mode. On by default. |
@@ -549,5 +549,5 @@ of core. See [Per-game Settings](https://github.com/NathanNeurotic/Open-PS2-Load
 
 ---
 
-Source: [settings.html @ 47a444686e37](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/47a444686e37c59900da34e7fb7c950ba1866cbb/settings.html).
+Source: [settings.html @ fdabc4701a44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fdabc4701a443a0e09406c8c9c458c567ee39246/settings.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/settings.html).

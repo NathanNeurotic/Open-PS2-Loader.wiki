@@ -130,7 +130,7 @@ Go to **Settings → Save Changes** (or the equivalent save action in the settin
 
 ### Launch a game
 
-Back on the main list, your games appear under the device tabs. Highlight a title and use the on-screen confirm button (**Circle** with fresh settings; configurable). The game boots via OPL's built-in core by default. To use Neutrino instead, open **Game Settings → Loader Core → Neutrino** for that title. See [Per-game Settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Per-Game-Settings).
+Back on the main list, your games appear under the device tabs. Highlight a title and use the on-screen confirm button (**Cross** with fresh settings, **Circle** on Japanese consoles; configurable). The game boots via OPL's built-in core by default. To use Neutrino instead, open **Game Settings → Loader Core → Neutrino** for that title. See [Per-game Settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Per-Game-Settings).
 
 <a name="opinionated-defaults"></a>
 
@@ -155,7 +155,7 @@ under **Settings → Interface** if wanted, apply, then save. These choices are 
 | Every start mode (HDD, MMCE, BDM devices, network, Apps, Favorites) | Off | Game Sources |
 | Video mode | Auto (0) | Interface (menu only) |
 | Theme | \<OPL\> (built-in); Coverflow and PSBBN Flow optional | Interface |
-| Confirm button | Circle (configurable) | General \& System |
+| Confirm button | Cross; Circle on Japanese consoles (configurable) | General \& System |
 | Write Operations (rename, delete, VMC creation) | ON | General \& System |
 | Show GameID Barcode (Pixel FX) | OFF | Interface |
 | Network Connectivity | Off | Game Sources |
@@ -256,5 +256,5 @@ On a slow device a folder of loose images costs one file open per cover. **Cover
 
 ---
 
-Source: [install.html @ 47a444686e37](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/47a444686e37c59900da34e7fb7c950ba1866cbb/install.html).
+Source: [install.html @ fdabc4701a44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fdabc4701a443a0e09406c8c9c458c567ee39246/install.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/install.html).

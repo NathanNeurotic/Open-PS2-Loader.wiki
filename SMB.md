@@ -194,7 +194,7 @@ Launching a PS1 game over SMB has one extra requirement: POPSTARTER needs its ow
 
 ### Copy the SMB modules to the memory card
 
-The release package ships the four modules inside its canonical `POPS/` folder containing the four network IRX modules POPSTARTER needs for SMB: `smbman.irx`, `ps2ip.irx`, `ps2smap.irx`, and `ps2dev9.irx`. Copy them to `mc0:/POPSTARTER/` (or `mc1:/POPSTARTER/`). OPL checks for all four on one card before an SMB VCD launch and warns you rather than hanging if any are missing. OPL does not install them for you.
+The release package ships the four modules inside its canonical `POPS/` folder containing the four network IRX modules POPSTARTER needs for SMB: `smbman.irx`, `ps2ip.irx`, `ps2smap.irx`, and `ps2dev9.irx`. They must end up in `mc0:/POPSTARTER/` (or `mc1:/POPSTARTER/`). If the share's own `POPS/` folder holds them, an SMB VCD launch copies any that are missing to the card for you; it never replaces a file already on the card, and it refuses a copy that does not fit on the card. Otherwise copy them yourself. OPL checks for all four on one card before an SMB VCD launch and warns you rather than hanging if any are missing.
 
 ### Set up the POPSTARTER network config
 
@@ -299,5 +299,5 @@ The `eth_prefix` key (set via **Settings → Game Sources → ETH Prefix Path**)
 
 ---
 
-Source: [smb.html @ 47a444686e37](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/47a444686e37c59900da34e7fb7c950ba1866cbb/smb.html).
+Source: [smb.html @ fdabc4701a44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fdabc4701a443a0e09406c8c9c458c567ee39246/smb.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/smb.html).

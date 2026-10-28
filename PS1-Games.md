@@ -404,11 +404,11 @@ For the full HDD setup guide, including the APA/exFAT layout and how to enable B
 
 ## Notes \& limitations
 
-**Ember list empty on internal exFAT or another BDM drive?** A reproduced scanner defect lets a
-loose file such as `EMBER/games/readme.txt` or `.DS_Store` abort the Ember scan
-on FAT32 and exFAT. Move loose files out of `EMBER/games/`, leaving the individual game
-directories there. [PR #999 proposes the fix](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/999);
-this does not require reformatting the disk or changing the PS2 BDM Prefix.
+**Ember list empty on internal exFAT or another BDM drive?** Older builds let a loose file such as
+`EMBER/games/readme.txt` or `.DS_Store` abort the Ember scan on FAT32 and exFAT.
+Current builds skip loose files ([#999](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/999),
+checked in CI against real FAT32 and exFAT images). If you are on an older build, move loose files out of
+`EMBER/games/`; this does not require reformatting the disk or changing the PS2 BDM Prefix.
 
 - Ember does not provide IGR. POPSTARTER supplies its own reset behavior; neither uses
   [RiptOPL's PS2 IGR hook](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/In-Game-Reset).
@@ -460,5 +460,5 @@ re-documented here:
 
 ---
 
-Source: [ps1-vcd.html @ 47a444686e37](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/47a444686e37c59900da34e7fb7c950ba1866cbb/ps1-vcd.html).
+Source: [ps1-vcd.html @ fdabc4701a44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fdabc4701a443a0e09406c8c9c458c567ee39246/ps1-vcd.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/ps1-vcd.html).

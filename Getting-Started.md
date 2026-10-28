@@ -107,7 +107,7 @@ On a fresh install, enable your storage options under **Game Sources**:
 
 1. Press **Start**, choose **Settings**, then open **Game Sources**.
 2. Turn **USB** on, and set **BDM Devices Start Mode** to **Auto** (or **Manual**).
-3. Press **OK** to return to the Settings screen, then choose **Save Changes**. Fresh settings use **Circle** to confirm; the button is configurable, so follow the on-screen prompt.
+3. Press **OK** to return to the Settings screen, then choose **Save Changes**. Fresh settings confirm with **Cross** (**Circle** on Japanese consoles); the button is configurable, so follow the on-screen prompt.
 
 The game list refreshes and your title should now appear in the active theme. Fresh settings use
 `<OPL>`, 4:3 and Auto menu video mode. For an optional cover-art view, choose
@@ -117,7 +117,7 @@ Enable Widescreen separately if you want 16:9. Existing saved settings override 
 ### 4\. Launch a test game
 
 Select your game using the D-pad or left stick: up/down in the built-in OPL list, or left/right
-in Coverflow or PSBBN Flow. R3 remains Favorite in either flow theme. See [PSBBN Flow build availability](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow#psbbn-flow). Press the on-screen confirm button to launch it (**Circle** with fresh settings).
+in Coverflow or PSBBN Flow. R3 remains Favorite in either flow theme. See [PSBBN Flow build availability](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow#psbbn-flow). Press the on-screen confirm button to launch it (**Cross** with fresh settings, **Circle** on Japanese consoles).
 OPL loads the game using its built-in OPL core by default. If the game boots successfully, you are done.
 
 If the game freezes or does not boot, open **Game Settings** for that title (highlight it, press **Triangle**) and try enabling compatibility modes one at a time. See [Per-game Settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Per-Game-Settings) for a full explanation of the compatibility flags.
@@ -194,5 +194,5 @@ First confirm the game files are in the correct folder on the device: `DVD/` for
 
 ---
 
-Source: [getting-started.html @ 47a444686e37](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/47a444686e37c59900da34e7fb7c950ba1866cbb/getting-started.html).
+Source: [getting-started.html @ fdabc4701a44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fdabc4701a443a0e09406c8c9c458c567ee39246/getting-started.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/getting-started.html).

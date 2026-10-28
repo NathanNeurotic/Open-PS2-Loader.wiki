@@ -16,12 +16,12 @@ switching language.
 
 ## Installing extra languages
 
-**New discovery order starts with PR #1017**
+**Discovery order in current builds**
 
-Directly beside the ELF (CWD) and CWD/LNG lookup are introduced by
-[PR #1017](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/1017).
-They work only in builds containing that change. On older releases, use the
-traditional enabled-device `LNG/` folder or memory-card OPL directory.
+Lookup directly beside the ELF (CWD) and in CWD/LNG is in current releases (added by
+[PR #1017](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/1017)).
+Builds from before that change read only the traditional enabled-device `LNG/` folder
+or memory-card OPL directory.
 
 The language files are published as a **separate release asset**, not inside the main package:
 
@@ -39,7 +39,7 @@ It contains the `.lng` language files and the non-Latin fonts some of them need.
 4. If the pack contains a matching `font_<Name>.ttf` or `.otf`,
    copy that file into **the same directory as the .lng**.
 
-Once PR #1017 is included in the build, language lookup has a defined
+Language lookup has a defined
 **priority order**: **launched ELF directory (CWD)** → **CWD/LNG/** →
 **legacy memory-card OPL and enabled-device LNG/ folders**. If the same
 language is installed in multiple places, only one entry is shown, and the
@@ -69,7 +69,7 @@ mass0:/LNG/
   font_Japanese.ttf
 ```
 
-The language registry is dynamically sized in PR #1017 rather than capped at
+The language registry is dynamically sized rather than capped at
 15 external languages, so multiple installed packs no longer compete for a
 fixed fifteen-entry table.
 
@@ -109,7 +109,7 @@ RiptOPL supports [Unicode/CJK glyph fallback](https://github.com/NathanNeurotic/
 **Discovery happens as devices become available**
 
 If a device was not mounted at startup, wait for its source to initialize and
-reopen Settings. In PR #1017, CWD is retried after boot-directory resolution.
+reopen Settings. CWD is retried after boot-directory resolution.
 Copying new files into a folder already scanned in this session generally
 requires restarting RiptOPL.
 
@@ -161,5 +161,5 @@ download the language pack that goes with your build.
 
 ---
 
-Source: [languages.html @ 47a444686e37](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/47a444686e37c59900da34e7fb7c950ba1866cbb/languages.html).
+Source: [languages.html @ fdabc4701a44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fdabc4701a443a0e09406c8c9c458c567ee39246/languages.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/languages.html).

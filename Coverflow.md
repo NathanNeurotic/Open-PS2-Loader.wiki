@@ -60,9 +60,8 @@ share one baseline and their reflections start together. See
 
 **Build availability**
 
-PSBBN Flow is added by [PR #977](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/977).
-These instructions require a build containing that change. Older builds list only
-`<OPL>` and `<Coverflow>` as built-ins.
+PSBBN Flow is built in to current releases (added by [PR #977](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/977)).
+Builds from before that change list only `<OPL>` and `<Coverflow>` as built-ins.
 
 Select **Settings → Interface → Theme → `<PSBBN Flow>`**, apply and save.
 The theme adapts **dnunezx / darkladark**'s LUNA Collection display from
@@ -174,5 +173,5 @@ not appear in the Coverflow Settings menu.
 
 ---
 
-Source: [coverflow.html @ 47a444686e37](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/47a444686e37c59900da34e7fb7c950ba1866cbb/coverflow.html).
+Source: [coverflow.html @ fdabc4701a44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fdabc4701a443a0e09406c8c9c458c567ee39246/coverflow.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/coverflow.html).

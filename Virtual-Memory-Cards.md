@@ -99,7 +99,7 @@ If you change the **Size** of an existing VMC image and press **Modify**, RiptOP
 
 ## How image creation works
 
-When you create a new image, OPL loads the `genvmc` IOP module and hands it the target path and size. The module formats the image in the background, writing a valid PS2 Memory Card superblock and cluster structure. The Progress bar updates live while this happens. Duration depends on the device and allocation. Native BDM creation first reserves its allocation, writes every cluster, then synchronizes and verifies the extent and final close. Only the incomplete file created by that job is removed on failure or cancellation. Host/image tests do not establish console save/reboot acceptance. See the [creation and recovery reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/VMC-Recovery).
+When you create a new image, OPL loads the `genvmc` IOP module and hands it the target path and size. The module formats the image in the background, writing a valid PS2 Memory Card superblock and cluster structure. The Progress bar updates live while this happens. Duration depends on the device and allocation. Native BDM creation first reserves its allocation, writes every cluster, then synchronizes and verifies the extent and final close; a new card on the internal HDD (APA/PFS) asks PFS for all of its space before formatting. Only the incomplete file created by that job is removed on failure or cancellation. Host/image tests do not establish console save/reboot acceptance. See the [creation and recovery reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/VMC-Recovery).
 
 Once the progress bar reaches 100% the button label changes to **OK**. Pressing OK confirms the new or updated VMC and returns you to the VMC slot picker.
 
@@ -117,7 +117,7 @@ Report the card size, selected game core, filesystem, exact error and stage, and
 
 ## Creation errors and fragmentation warnings
 
-New native OPL cards on FAT32/exFAT BDM storage request a single contiguous reservation before formatting. A bundled driver without the versioned capability, unsupported sector size or insufficient contiguous space fails explicitly. Other core/source creation paths can allocate incrementally. Existing cards are preserved and never relocated by this request.
+New native OPL cards on FAT32/exFAT BDM storage request a single contiguous reservation before formatting. A bundled driver without the versioned capability, unsupported sector size or insufficient contiguous space fails explicitly. A new APA/PFS card asks for every zone in one request, best effort. Other core/source creation paths can allocate incrementally. Existing cards are preserved and never relocated by this request; to repair one, use [Rebuild](#rebuild).
 
 For the native OPL core on FAT32/exFAT BDM storage, VMC writes use a contiguous sector range. RiptOPL checks the layout before enabling the card. Prompts distinguish confirmed fragmentation, out-of-range disk addresses, unavailable mapping queries and native PFS block-table limits. Accepting a rejected-card prompt uses the physical card in the named slot; declining returns to the menu. Do not bypass this check.
 
@@ -136,6 +136,32 @@ Back up an existing VMC before changing its allocation or recreating it. Changin
 **Neutrino:** its BDM mapping can use multiple extents, with a shared 64-fragment budget across the game and memory-card files in the bundled runtime. If the combined count exceeds 64, RiptOPL reports that count and offers to skip the named VMC for the physical card. Even a contiguous card may exceed a budget already consumed by the game. A native OPL contiguity warning and a Neutrino fragment-budget failure are different checks. Record the selected core and the exact point where the error appears.
 
 For a creation failure, record the error text/code, whether progress completed, whether the file remains, PS2 model, RiptOPL version, loader/device, FAT32/exFAT/APA filesystem, changed settings, VMC and PADEMU state. Include whether the same card works after a retry or only until reboot. See [VMC troubleshooting](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Troubleshooting#vmc-errors).
+
+<a name="rebuild"></a>
+
+## Rebuild a card the native core cannot map
+
+A card that already holds saves but is too fragmented for the native core (on BDM: more than one extent; on the HDD: a
+PFS map longer than native mcemu holds) is skipped at launch. The per-game VMC dialog shows it as **Too fragmented for
+the native core** and offers a **Rebuild** button. It appears only for a valid 8/16/32/64 MB card on a BDM
+(FAT32/exFAT) or HDD source whose game uses the native core, and only when the layout check gives a definite answer;
+Neutrino maps cards its own way, and other sources cannot say how a card lies.
+
+After you confirm, Rebuild:
+
+1. refuses to start if `VMC/<name>.bak` or `VMC/<name>.new` already exists. Either may hold
+   saves, so neither is overwritten; move it away on a PC and try again;
+2. creates `VMC/<name>.new` with the same reservation a new card gets (one extent on BDM, every zone in one
+   request on the HDD). No room stops the job at once with *Not enough unbroken free space*, and nothing changes;
+3. copies every byte of the card, reads both back and compares them, and runs the launch's own layout check on the copy;
+4. only then swaps them: the card becomes `VMC/<name>.bak` and the copy becomes `VMC/<name>.bin`.
+
+The card is only ever opened read-only, and the loader never deletes the card or the backup: delete
+`VMC/<name>.bak` on a PC once the rebuilt card's saves check out. If a rename cannot be undone, both
+`.bak` and `.new` are kept and the dialog says so; rename one of them back to `.bin` on a PC.
+If power is lost between the two renames, `VMC/<name>.bak` holds the card. Host tests cover every failure
+step on BDM and PFS; **the rebuild has NOT been run on hardware.** See the
+[rebuild reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/VMC-Recovery#rebuilding-a-card-the-native-core-cannot-map).
 
 <a name="access-errors"></a>
 
@@ -201,5 +227,5 @@ Yes. Because the Name field is free-form, you can type the same filename for mul
 
 ---
 
-Source: [vmc.html @ 47a444686e37](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/47a444686e37c59900da34e7fb7c950ba1866cbb/vmc.html).
+Source: [vmc.html @ fdabc4701a44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fdabc4701a443a0e09406c8c9c458c567ee39246/vmc.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/vmc.html).
