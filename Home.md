@@ -1,3 +1,7 @@
+> [!IMPORTANT]
+> **This is the legacy version of RiptOPL.** We have moved over to ps2build's **C++ Edition** at
+> **[NathanNeurotic/RiptOPL](https://github.com/NathanNeurotic/RiptOPL)**, where new development now happens.
+
 ![RiptOPL](https://nathanneurotic.github.io/Open-PS2-Loader/assets/riptopl.png)
 
 # RiptOPL Wiki

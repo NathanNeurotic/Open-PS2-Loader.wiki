@@ -13,7 +13,7 @@ Use the references below for implementation details, exact limits and contributo
 | Choose a release, SDK flavour or package | [Release reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Release-Reference) |
 | Test a PR artifact or collect freeze diagnostics | [Test builds](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Test-Builds) |
 | Understand defaults and saved settings | [Fresh-start defaults](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Fresh-Start-Defaults) |
-| Diagnose setup or a failed launch | [Setup questions](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1c7cdbb237980a082615c55fe2b570c1d14ab070/docs/SETUP-QUESTIONS.md) · [Troubleshooting](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Troubleshooting) |
+| Diagnose setup or a failed launch | [Setup questions](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/45838036dc54ae683e49b24c801b13b44ff40ed8/docs/SETUP-QUESTIONS.md) · [Troubleshooting](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Troubleshooting) |
 | Separate package, core, transport and launch-stage failures | [Launch diagnostics](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Launch-Diagnostics) |
 | Recover a failed VMC creation | [VMC creation and recovery](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/VMC-Recovery) |
 | Diagnose an APA disk without formatting it | [APA safety](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/APA-Safety) · [Recovery tool](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/APA-Recovery-Tool) |
@@ -39,27 +39,27 @@ Use the references below for implementation details, exact limits and contributo
 - [Interface, folders and audio](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Interface-Behaviors), [theme authoring](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Theme-Engine-Reference), [languages](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Language-Maintenance) and [Unicode game titles](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Titles-Reference).
 - [Per-game parental locks](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Parental-Lock) and [autolaunch/global settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Autolaunch).
 - [SIO2MAN compatibility](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/SIO2MAN-Compatibility) for contributors investigating VMC/pad hooks.
-- [Notes for ps2sdk](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1c7cdbb237980a082615c55fe2b570c1d14ab070/docs/PS2SDK-NOTES.md): the ps2sdk defects behind every SDK module the fork builds or
+- [Notes for ps2sdk](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/45838036dc54ae683e49b24c801b13b44ff40ed8/docs/PS2SDK-NOTES.md): the ps2sdk defects behind every SDK module the fork builds or
   patches itself, and whether ps2sdk master still has them.
 
 ## Documentation maintenance and history
 
-[Maintenance](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1c7cdbb237980a082615c55fe2b570c1d14ab070/docs/MAINTAINING-DOCS.md) explains which source owns each surface, how to validate
-changes, and how to regenerate search and wiki content. The [October audit](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1c7cdbb237980a082615c55fe2b570c1d14ab070/docs/DOCUMENTATION-AUDIT-2026-10.md)
+[Maintenance](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/45838036dc54ae683e49b24c801b13b44ff40ed8/docs/MAINTAINING-DOCS.md) explains which source owns each surface, how to validate
+changes, and how to regenerate search and wiki content. The [October audit](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/45838036dc54ae683e49b24c801b13b44ff40ed8/docs/DOCUMENTATION-AUDIT-2026-10.md)
 records the reviewed revisions, corrections, link evidence and remaining validation limits.
 
 [Fork collaboration](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Fork-Collaboration) explains candidate triage and evidence boundaries;
-the [October 25 audit](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1c7cdbb237980a082615c55fe2b570c1d14ab070/docs/DOCUMENTATION-AUDIT-2026-10-25.md) records the current refresh.
+the [October 25 audit](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/45838036dc54ae683e49b24c801b13b44ff40ed8/docs/DOCUMENTATION-AUDIT-2026-10-25.md) records the current refresh.
 
 Integration plans, dated audits, community-report handoffs and `docs/superpowers/` are engineering
 history. Their old DONE/pending states, branches and package names describe that baseline;
 they are not current installation instructions. Start with the current reference above.
-Historical records remain available for provenance: [gap ledger](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1c7cdbb237980a082615c55fe2b570c1d14ab070/docs/DOCUMENTATION-GAPS.md),
-[community reports](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1c7cdbb237980a082615c55fe2b570c1d14ab070/docs/COMMUNITY_REPORTS_HANDOFF_2026-10-02.md), [contributor roadmap](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1c7cdbb237980a082615c55fe2b570c1d14ab070/docs/TECH_CONTRIBUTOR_ROADMAP_2026-10-03.md),
-[VMC audit](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1c7cdbb237980a082615c55fe2b570c1d14ab070/docs/VMC-AUDIT-2026-10-08.md), [Ember plan](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1c7cdbb237980a082615c55fe2b570c1d14ab070/docs/EMBER-INTEGRATION-PLAN.md),
-[HTTP plan](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1c7cdbb237980a082615c55fe2b570c1d14ab070/docs/HTTP-INTEGRATION-PLAN.md), [RA plan](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1c7cdbb237980a082615c55fe2b570c1d14ab070/docs/RETROACHIEVEMENTS-INTEGRATION-PLAN.md) and
-[legacy changelog](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1c7cdbb237980a082615c55fe2b570c1d14ab070/docs/OLD_DETAILED_CHANGELOG).
+Historical records remain available for provenance: [gap ledger](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/45838036dc54ae683e49b24c801b13b44ff40ed8/docs/DOCUMENTATION-GAPS.md),
+[community reports](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/45838036dc54ae683e49b24c801b13b44ff40ed8/docs/COMMUNITY_REPORTS_HANDOFF_2026-10-02.md), [contributor roadmap](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/45838036dc54ae683e49b24c801b13b44ff40ed8/docs/TECH_CONTRIBUTOR_ROADMAP_2026-10-03.md),
+[VMC audit](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/45838036dc54ae683e49b24c801b13b44ff40ed8/docs/VMC-AUDIT-2026-10-08.md), [Ember plan](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/45838036dc54ae683e49b24c801b13b44ff40ed8/docs/EMBER-INTEGRATION-PLAN.md),
+[HTTP plan](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/45838036dc54ae683e49b24c801b13b44ff40ed8/docs/HTTP-INTEGRATION-PLAN.md), [RA plan](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/45838036dc54ae683e49b24c801b13b44ff40ed8/docs/RETROACHIEVEMENTS-INTEGRATION-PLAN.md) and
+[legacy changelog](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/45838036dc54ae683e49b24c801b13b44ff40ed8/docs/OLD_DETAILED_CHANGELOG).
 
 ---
 
-Source: [docs/README.md @ 1c7cdbb23798](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1c7cdbb237980a082615c55fe2b570c1d14ab070/docs/README.md).
+Source: [docs/README.md @ 45838036dc54](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/45838036dc54ae683e49b24c801b13b44ff40ed8/docs/README.md).

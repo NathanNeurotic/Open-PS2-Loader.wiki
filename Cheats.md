@@ -208,18 +208,30 @@ You will see them in the selection menu but cannot toggle them off.
 ## Cheats with the Neutrino core
 
 A game set to the Neutrino core uses the same `.cht` file, the same settings and the same
-selection menu. At launch, RiptOPL writes the enabled codes to `config/riptopl-cheats.toml` (or flat `riptopl-cheats.toml`, or your forwarded `-cwd=`) and adds `-cfg=riptopl-cheats` to the launch. The file is rewritten on every launch with cheats on and is safe to delete.
+selection menu. At launch, RiptOPL writes the enabled codes to `config/riptopl-cheats.toml` (or flat
+`riptopl-cheats.toml`, or your forwarded `-cwd=`) and adds `-cfg=riptopl-cheats` to the launch.
+The file is rewritten on every launch with cheats on and is safe to delete.
 
 Requirements for cheats to apply under Neutrino:
 
-- **Neutrino runtime version:** Cheats require the post-v1.8.0 development build (`v1.8.0-61-g7be8de2` or newer) bundled in standard RiptOPL rolling-release downloads. Official standalone Neutrino `v1.8.0` predates cheat support in its `ee_core.elf`. If you use an external `v1.8.0` install or the RetroAchievements (RA) edition (which pins ORBIT `v1.0.2` based on `v1.8.0`), codes do not apply.
-- **Mastercode (`90xxxxxx`) hook:** Neutrino's PS2RD engine hooks into `SetupThread` through a `90xxxxxx` code. The `.cht` file must contain a valid `90` mastercode. Files with only an `F0xxxxxx` code or raw memory writes (`20xxxxxx`) lack a hook target. In that case, `ee_core` skips hook installation and cheats do not execute.
+- **Neutrino runtime version:** Cheats require the post-v1.8.0 development build (`v1.8.0-61-g7be8de2` or newer)
+  bundled in standard RiptOPL rolling-release downloads. Official standalone Neutrino `v1.8.0` predates cheat support
+  in its `ee_core.elf`. If you use an external `v1.8.0` install or the RetroAchievements (RA) edition (which pins
+  ORBIT `v1.0.2` based on `v1.8.0`), codes do not apply.
+- **Mastercode (`90xxxxxx`) hook:** Neutrino's PS2RD engine hooks into `SetupThread` through a
+  `90xxxxxx` code. The `.cht` file must contain a valid `90` mastercode. Files with only an
+  `F0xxxxxx` code or raw memory writes (`20xxxxxx`) lack a hook target. In that case, `ee_core` skips hook
+  installation and cheats do not execute.
 - **Cheat toggle:** Cheats must be toggled On in Game Settings or Global Settings.
-- **User `-cfg` forwarding:** A custom `-cfg=` passed in your Neutrino arguments continues to load. Neutrino keeps the final `-cfg` (RiptOPL's), and RiptOPL chains yours via `depends`.
+- **User `-cfg` forwarding:** A custom `-cfg=` passed in your Neutrino arguments continues to load.
+  Neutrino keeps the final `-cfg` (RiptOPL's), and RiptOPL chains yours via `depends`.
 - **No enabled codes:** no file is written and no `-cfg` is added.
-- **Read-only storage:** If RiptOPL cannot write `riptopl-cheats.toml` (such as a read-only share or full card), it prompts before launching without cheats. Autolaunches proceed without cheats.
-- **Cheat images:** The binary **PS2RD Cheat Image** (`.img`) is an OPL-core-only feature and is greyed for a Neutrino game.
-- **Show Launch Arguments:** Enable **Show Launch Arguments** (see [Neutrino Core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino#show-args)) to verify that `-cfg=riptopl-cheats` appears in the launch arguments.
+- **Read-only storage:** If RiptOPL cannot write `riptopl-cheats.toml` (such as a read-only share or full card),
+  it prompts before launching without cheats. Autolaunches proceed without cheats.
+- **Cheat images:** The binary **PS2RD Cheat Image** (`.img`) is an OPL-core-only feature and is greyed for a
+  Neutrino game.
+- **Show Launch Arguments:** Enable **Show Launch Arguments** (see [Neutrino Core](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino#show-args))
+  to verify that `-cfg=riptopl-cheats` appears in the launch arguments.
 
 <a name="ps2rd-image"></a>
 
@@ -298,5 +310,5 @@ if the source is set to Global). The relevant config keys are:
 
 ---
 
-Source: [cheats.html @ 6eea89e639bf](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/6eea89e639bf7c90a02aa26400aaf8bb21075302/cheats.html).
+Source: [cheats.html @ 47a444686e37](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/47a444686e37c59900da34e7fb7c950ba1866cbb/cheats.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/cheats.html).
