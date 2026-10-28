@@ -155,7 +155,7 @@ under **Settings → Interface** if wanted, apply, then save. These choices are 
 | Every start mode (HDD, MMCE, BDM devices, network, Apps, Favorites) | Off | Game Sources |
 | Video mode | Auto (0) | Interface (menu only) |
 | Theme | \<OPL\> (built-in) | Interface |
-| Theme View | Default (List for \<OPL\>); Coverflow and PSBBN Flow are optional views | Interface, or hold L3 |
+| Theme View | Default (List for \<OPL\>); Coverflow, PSBBN Flow and Grid are optional views | Interface, or hold L3 |
 | Confirm button | Cross; Circle on Japanese consoles (configurable) | General \& System |
 | Write Operations (rename, delete, VMC creation) | ON | General \& System |
 | Show GameID Barcode (Pixel FX) | OFF | Interface |
@@ -257,5 +257,5 @@ On a slow device a folder of loose images costs one file open per cover. **Cover
 
 ---
 
-Source: [install.html @ 37febccca9c0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/37febccca9c021a70d61472e8c37b188cc24d143/install.html).
+Source: [install.html @ 6a8c46f7dfd9](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/6a8c46f7dfd9c64a1d12f91a689467660ea60266/install.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/install.html).

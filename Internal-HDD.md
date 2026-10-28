@@ -464,5 +464,5 @@ The fixes in [PR #894](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/89
 
 ---
 
-Source: [hdd.html @ 37febccca9c0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/37febccca9c021a70d61472e8c37b188cc24d143/hdd.html).
+Source: [hdd.html @ 6a8c46f7dfd9](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/6a8c46f7dfd9c64a1d12f91a689467660ea60266/hdd.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/hdd.html).

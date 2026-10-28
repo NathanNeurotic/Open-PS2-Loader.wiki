@@ -25,7 +25,7 @@ are given below.
 | **L1 / R1** | Previous / next page of the list; both wrap around at the ends |
 | **L2** | Jump to the first page |
 | **R2** | Jump to the last page |
-| **L3** | Tap: cycle this page's library view (PS2 / PS1 / Both / …; All, PS2, PS1, Apps, Favorites and Recent on All Games). Hold for half a second: switch to the next [theme view](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes#views) (List, Coverflow, PSBBN Flow) when the theme offers more than one; the tap then acts on release. |
+| **L3** | Tap: cycle this page's library view (PS2 / PS1 / Both / …; All, PS2, PS1, Apps, Favorites and Recent on All Games). Hold for half a second: switch to the next [theme view](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes#views) (List, Coverflow, PSBBN Flow, Grid) when the theme offers more than one; the tap then acts on release. |
 | **R3** | Star or un-star the selected title as a Favorite (also on All Games and Recent rows) |
 | **Start** | Open the main menu |
 | **Select** | Refresh the current device list |
@@ -36,15 +36,15 @@ are given below.
 
 <a name="coverflow-axis"></a>
 
-### With Coverflow or PSBBN Flow selected
+### With Coverflow, PSBBN Flow or Grid selected
 
-Both flow themes rotate the two navigation axes on the game list — **and only there**. The info screen and
+The flow views rotate the two navigation axes on the game list, and Grid moves by rows and columns — **only there**. The info screen and
 every menu keep the standard layout.
 
-| Button | List theme, such as \<OPL\> | Coverflow / PSBBN Flow |
-| --- | --- | --- |
-| **Up / Down** | Move through the list | Switch device page |
-| **Left / Right** | Switch device page | Move through the carousel |
+| Button | List view, such as \<OPL\> | Coverflow / PSBBN Flow | Grid |
+| --- | --- | --- | --- |
+| **Up / Down** | Move through the list | Switch device page | Move one row, keeping the column; on the top or bottom row, switch device page |
+| **Left / Right** | Switch device page | Move through the carousel | Move one cover |
 
 Every other button is unchanged, including **R3 \= toggle Favorite**. Choose PSBBN Flow in the Theme picker; R3 does not switch displays. See [Coverflow](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow).
 
@@ -251,5 +251,5 @@ This is menu rumble only, and is independent of in-game vibration, which is the 
 
 ---
 
-Source: [controls.html @ 37febccca9c0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/37febccca9c021a70d61472e8c37b188cc24d143/controls.html).
+Source: [controls.html @ 6a8c46f7dfd9](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/6a8c46f7dfd9c64a1d12f91a689467660ea60266/controls.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/controls.html).

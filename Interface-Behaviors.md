@@ -24,8 +24,9 @@ for installing translation files and fonts.
 ## Theme selection
 
 **Settings → Interface → Theme** picks the theme: `<OPL>` or a disk theme from `THM/`.
-**Theme View** picks how it draws your games: **List**, **Coverflow** (the centered carousel) or
-**PSBBN Flow** (the PSBBN Definitive Project Game Collection look). `<OPL>` offers all three; a disk
+**Theme View** picks how it draws your games: **List**, **Coverflow** (the centered carousel),
+**PSBBN Flow** (the PSBBN Definitive Project Game Collection look) or **Grid** (rows and columns of
+covers; Up/Down move one row). `<OPL>` offers all four; a disk
 theme offers the views its author declared, and shows its default view for any other pick. **Default**
 uses the theme's own default. Holding **L3** for half a second on the main page switches to the next
 view the theme offers, without opening the settings. Apply and save to retain the choice. Fresh
@@ -36,7 +37,7 @@ separate settings. A configuration that saved the former `<Coverflow>` or `<PSBB
 Both flow views rotate navigation on the main game list: Left/Right browse covers and Up/Down
 change sources. R3 remains Favorite, and info/settings screens keep their normal controls.
 **Coverflow Settings** tunes the `Coverflow` renderer; PSBBN Flow uses its fixed layout and
-25-frame glide. All three built-ins share the editable palette, artwork and audio settings.
+25-frame glide. All four views share the editable palette, artwork and audio settings.
 See [Controls](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Controls-Reference), [Fresh-start defaults](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Fresh-Start-Defaults), and the
 [Theme Engine reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Theme-Engine-Reference#psbbn-flow).
 
@@ -176,7 +177,7 @@ eight:
 | `bd_connect.adp` | A block device is connected |
 | `bd_disconnect.adp` | A block device is removed |
 
-All three built-in themes use effects embedded in the ELF and read nothing from the card. A disk theme
+The built-in `<OPL>` theme uses, in every view, effects embedded in the ELF and read nothing from the card. A disk theme
 supplying only some of the eight falls back to the built-in sound for the rest.
 
 Confirm, cancel, message and transition never wait for each other: a new one stops the one still
@@ -198,4 +199,4 @@ volume. See [THEME_ENGINE.md](https://github.com/NathanNeurotic/Open-PS2-Loader/
 
 ---
 
-Source: [docs/INTERFACE.md @ bb0b6d2a1330](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/bb0b6d2a133061ef398e371c23a168c33f069d93/docs/INTERFACE.md).
+Source: [docs/INTERFACE.md @ 29826585edd9](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/29826585edd960b312ba58d2f6987ac345eae3a9/docs/INTERFACE.md).

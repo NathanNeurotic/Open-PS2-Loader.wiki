@@ -96,5 +96,5 @@ Emulation itself is on.
 
 ---
 
-Source: [pademu.html @ 37febccca9c0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/37febccca9c021a70d61472e8c37b188cc24d143/pademu.html).
+Source: [pademu.html @ 6a8c46f7dfd9](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/6a8c46f7dfd9c64a1d12f91a689467660ea60266/pademu.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/pademu.html).

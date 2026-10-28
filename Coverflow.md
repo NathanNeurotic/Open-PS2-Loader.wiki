@@ -9,7 +9,7 @@ For the Collection-style perspective fan, see [PSBBN Flow](#psbbn-flow) below.
 
 **A view of \<OPL\>, not a THM folder theme**
 
-Coverflow, PSBBN Flow and the List are three [views](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes#views) of the built-in `<OPL>` theme. Pick one under **Settings → Interface → Theme View**, apply and save, or hold **L3** for half a second on the main page to step to the next one. The theme list shows `<OPL>` and any custom `THM/` themes; a disk theme offers the views its author declared. A configuration that saved the former `<Coverflow>` or `<PSBBN Flow>` theme loads `<OPL>` with that view. The **Coverflow Settings** button in **Interface** tunes `Coverflow` elements; PSBBN Flow has its own fixed presentation. Fresh configurations start with `<OPL>` in the List view, a 4:3 menu and Auto video mode. Widescreen is a separate choice; Coverflow also works in 4:3. Existing saved settings take precedence. Views arrived in [#1092](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/1092); NOT TESTED on hardware.
+List, Coverflow, PSBBN Flow and [Grid](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes#grid) are the four [views](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes#views) of the built-in `<OPL>` theme. Pick one under **Settings → Interface → Theme View**, apply and save, or hold **L3** for half a second on the main page to step to the next one. The theme list shows `<OPL>` and any custom `THM/` themes; a disk theme offers the views its author declared. A configuration that saved the former `<Coverflow>` or `<PSBBN Flow>` theme loads `<OPL>` with that view. The **Coverflow Settings** button in **Interface** tunes `Coverflow` elements; PSBBN Flow has its own fixed presentation. Fresh configurations start with `<OPL>` in the List view, a 4:3 menu and Auto video mode. Widescreen is a separate choice; Coverflow also works in 4:3. Existing saved settings take precedence. Views arrived in [#1092](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/1092); NOT TESTED on hardware.
 
 <a name="how-it-works"></a>
 
@@ -167,5 +167,5 @@ not appear in the Coverflow Settings menu.
 
 ---
 
-Source: [coverflow.html @ 37febccca9c0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/37febccca9c021a70d61472e8c37b188cc24d143/coverflow.html).
+Source: [coverflow.html @ 6a8c46f7dfd9](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/6a8c46f7dfd9c64a1d12f91a689467660ea60266/coverflow.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/coverflow.html).

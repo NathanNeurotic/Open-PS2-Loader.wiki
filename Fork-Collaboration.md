@@ -26,7 +26,7 @@ exists. A count of commits includes merges, tests and shared fixes; it is not a 
 
 ## October 28 status
 
-[Fork-gap status: 2026-10-28](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/bb0b6d2a133061ef398e371c23a168c33f069d93/docs/FORK-GAP-STATUS-2026-10-28.md) supersedes the status of the table
+[Fork-gap status: 2026-10-28](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/29826585edd960b312ba58d2f6987ac345eae3a9/docs/FORK-GAP-STATUS-2026-10-28.md) supersedes the status of the table
 below. In short: the RIPPS2 audit of build 119 (`95299389`) credits **akilluminati47** for its
 findings, and the owner agreed a port plan (PRs A to H) on 2026-10-28 in which every port lands in
 both this repository and [RiptOPL](https://github.com/NathanNeurotic/RiptOPL). The MMCE busy wait
@@ -63,4 +63,4 @@ updates; its candidate list does not itself implement or validate any port.
 
 ---
 
-Source: [docs/FORK-COLLABORATION.md @ bb0b6d2a1330](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/bb0b6d2a133061ef398e371c23a168c33f069d93/docs/FORK-COLLABORATION.md).
+Source: [docs/FORK-COLLABORATION.md @ 29826585edd9](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/29826585edd960b312ba58d2f6987ac345eae3a9/docs/FORK-COLLABORATION.md).
