@@ -124,6 +124,23 @@ Two different things are called "language" in RiptOPL:
 | **Language** (*Settings → Language*) | The language of **RiptOPL's own menus**. This page. |
 | **OSD Settings** (Triangle on a game, or Settings → Language → OSD Defaults) | The language, TV aspect and video mode **handed to the game at launch** — it changes what the *game* sees, not what RiptOPL shows. It does not change the menu language or the console's saved OSDSYS settings. OPL core only; not available under Neutrino. See [Per-game Settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Per-Game-Settings). |
 
+<a name="rtl-cjk"></a>
+
+## Arabic, Persian, CJK, Thai and Lao text
+
+Ported from RIPPS2 build 104 by akilluminati47. NOT TESTED on hardware.
+
+- **Arabic and Persian** letters are joined into their connected forms (lam-alef as one letter), and each
+  line is laid out right to left. Latin words and numbers keep their own order, and brackets are turned round.
+  Centred Arabic stays centred.
+- **CJK, Thai and Lao** lines may break between letters, but never before closing punctuation or before a
+  vowel that belongs to the letter in front of it.
+- Setting hints and message boxes wrap with these rules, break an over-wide word anywhere, and never cut a
+  character in half.
+
+Translators write the text in logical order, as typed; no markup is needed. The language still needs a font
+that has the glyphs.
+
 <a name="troubleshooting"></a>
 
 ## Troubleshooting
@@ -161,5 +178,5 @@ download the language pack that goes with your build.
 
 ---
 
-Source: [languages.html @ fdabc4701a44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fdabc4701a443a0e09406c8c9c458c567ee39246/languages.html).
+Source: [languages.html @ 37febccca9c0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/37febccca9c021a70d61472e8c37b188cc24d143/languages.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/languages.html).

@@ -114,6 +114,17 @@ Useful when your SD card serves multiple purposes and you want to keep OPL files
 `OPL` causes OPL to look for games in `mmce0:/OPL/DVD/` instead of
 `mmce0:/DVD/`. Leave blank (the default) to use the root of the SD card.
 
+<a name="gameid-wait"></a>
+
+### Send GameID on Launch: waiting for the card
+
+sd2psXtd starts the card switch a moment after it is asked, so a launch could start the game while the card
+was still switching (RIPPS2 reported a Burnout 3 hang). RiptOPL now waits up to 2 seconds to see the card go
+busy, then shows *The MMCE is getting this game's memory card ready (N s)* until it is done, up to
+180 seconds. **START** launches at once. A failed busy query never counts as ready; three in a row end the
+wait and the launch goes ahead. The bundled mmceman also takes upstream fix `21dbc0a` ("don't block
+mc1"), pinned at `de28936f`. Both from RIPPS2 by akilluminati47; NOT TESTED on hardware.
+
 <a name="igr"></a>
 
 ## IGR Bootcard Slot(s)
@@ -253,5 +264,5 @@ save.
 
 ---
 
-Source: [mmce.html @ fdabc4701a44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fdabc4701a443a0e09406c8c9c458c567ee39246/mmce.html).
+Source: [mmce.html @ 37febccca9c0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/37febccca9c021a70d61472e8c37b188cc24d143/mmce.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/mmce.html).

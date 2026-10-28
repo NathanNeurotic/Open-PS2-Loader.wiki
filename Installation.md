@@ -139,8 +139,8 @@ Back on the main list, your games appear under the device tabs. Highlight a titl
 These values apply when no saved master configuration is loaded. An ELF update preserves saved choices,
 and a clean installation folder can still discover a configuration on another device. RiptOPL reads
 `settings_riptopl.cfg` and can migrate `conf_riptopl.cfg`. You do not need to delete
-settings or saves to change the presentation: select **Widescreen: On** and **Theme: \<Coverflow\>**
-under **Settings → Interface** if wanted, apply, then save. These choices are independent; both flow themes work in 4:3 too. For the Collection-style perspective fan, select `<PSBBN Flow>` in the same picker, then apply and save. See [PSBBN Flow and build availability](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow#psbbn-flow).
+settings or saves to change the presentation: select **Widescreen: On** and **Theme View: Coverflow**
+under **Settings → Interface** if wanted, apply, then save. These choices are independent; both flow views work in 4:3 too. For the Collection-style perspective fan, pick **PSBBN Flow** in the same Theme View row, then apply and save. See [PSBBN Flow and build availability](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow#psbbn-flow).
 
 | Setting | Default | Where to change |
 | --- | --- | --- |
@@ -154,7 +154,8 @@ under **Settings → Interface** if wanted, apply, then save. These choices are 
 | USB, iLink, MX4SIO, Internal HDD (exFAT) | OFF | Game Sources |
 | Every start mode (HDD, MMCE, BDM devices, network, Apps, Favorites) | Off | Game Sources |
 | Video mode | Auto (0) | Interface (menu only) |
-| Theme | \<OPL\> (built-in); Coverflow and PSBBN Flow optional | Interface |
+| Theme | \<OPL\> (built-in) | Interface |
+| Theme View | Default (List for \<OPL\>); Coverflow and PSBBN Flow are optional views | Interface, or hold L3 |
 | Confirm button | Cross; Circle on Japanese consoles (configurable) | General \& System |
 | Write Operations (rename, delete, VMC creation) | ON | General \& System |
 | Show GameID Barcode (Pixel FX) | OFF | Interface |
@@ -256,5 +257,5 @@ On a slow device a folder of loose images costs one file open per cover. **Cover
 
 ---
 
-Source: [install.html @ fdabc4701a44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fdabc4701a443a0e09406c8c9c458c567ee39246/install.html).
+Source: [install.html @ 37febccca9c0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/37febccca9c021a70d61472e8c37b188cc24d143/install.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/install.html).

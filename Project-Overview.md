@@ -65,7 +65,7 @@ A **ps2build C\+\+ edition** is planned in collaboration with
 
 ## What RiptOPL adds on top of OPL
 
-- **Optional Coverflow theme** — a centered cover-art carousel with reflection, animated scrolling, a
+- **Optional Coverflow view** — a centered cover-art carousel with reflection, animated scrolling, a
   configurable cover count, and aspect-correct covers in 4:3 and widescreen. Tunable live under **Coverflow Settings**.
 - **Favorites tab** — press **R3** to star any game; a virtual Favorites page gathers starred games from
   every device. Imports an existing uOPL / wOPL `favourites.bin`.
@@ -77,7 +77,8 @@ A **ps2build C\+\+ edition** is planned in collaboration with
   separate L3 views, a combined Mixed list with filters, or a locked PS2/PS1 list. UDPFS and UDPBD
   currently enumerate Ember; [POPS UDPFS](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games#pops-udpfs) uses Okeanos’s separate USB-first BDMA driver; APA HDD supports `__.EMBER` and `__.EMBER0`–`9`.
 - **Category settings layout** — organised category pages (Game Sources, General \& System, Network, Interface, Game Launching, PS Emulation Settings, Controller Settings, Audio Settings) instead of one flat list.
-- **[Optional PSBBN Flow theme](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow#psbbn-flow)** — dnunezx's Collection-style perspective fan, with a large focal cover on the right and a diminishing tail on the left. Select it in the Theme picker; native sources, artwork and launch actions are shared, and R3 remains Favorite. See the guide for build availability.
+- **[Optional PSBBN Flow view](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow#psbbn-flow)** — dnunezx's Collection-style perspective fan, with a large focal cover on the right and a diminishing tail on the left. Pick it under Theme View or hold L3; native sources, artwork and launch actions are shared, and R3 remains Favorite. See the guide for build availability.
+- **[Multi-view themes](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes#views)** — one theme can offer List, Coverflow and PSBBN Flow looks (Grid is reserved). Pick one under **Settings → Interface → Theme View**, or hold L3 for half a second on the main page. Idea and design: KrahJohlito. [#1092](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/1092); NOT TESTED on hardware.
 - **Fresh-start defaults** — the built-in `<OPL>` theme, a 4:3 menu and Auto video mode. Cover art, notifications and the PS2 logo start on; sound effects, boot sound and music start off. Select Coverflow and 16:9 under Interface if wanted, then apply and save. Storage devices ship off until enabled under Game Sources, with a boot-device exception for finding the loader's own files. Saved settings override these defaults. See [the defaults table](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Installation#opinionated-defaults).
 
 <a name="sections"></a>
@@ -138,7 +139,7 @@ Jump straight in, or use the search box up top to find any device, setting, or t
 
 
 
-- [Favorites R3 to star · four L3 views](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Favorites)
+- [Favorites R3 to star · five L3 views](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Favorites)
 
 
 
@@ -218,5 +219,5 @@ canonical project.
 
 ---
 
-Source: [index.html @ fdabc4701a44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fdabc4701a443a0e09406c8c9c458c567ee39246/index.html).
+Source: [index.html @ 37febccca9c0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/37febccca9c021a70d61472e8c37b188cc24d143/index.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/index.html).

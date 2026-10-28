@@ -111,7 +111,7 @@ On a fresh install, enable your storage options under **Game Sources**:
 
 The game list refreshes and your title should now appear in the active theme. Fresh settings use
 `<OPL>`, 4:3 and Auto menu video mode. For an optional cover-art view, choose
-`<Coverflow>` or `<PSBBN Flow>` under **Settings → Interface → Theme**, apply and save.
+**Coverflow** or **PSBBN Flow** under **Settings → Interface → Theme View** (or hold L3 on the main page), apply and save.
 Enable Widescreen separately if you want 16:9. Existing saved settings override these defaults.
 
 ### 4\. Launch a test game
@@ -194,5 +194,5 @@ First confirm the game files are in the correct folder on the device: `DVD/` for
 
 ---
 
-Source: [getting-started.html @ fdabc4701a44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fdabc4701a443a0e09406c8c9c458c567ee39246/getting-started.html).
+Source: [getting-started.html @ 37febccca9c0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/37febccca9c021a70d61472e8c37b188cc24d143/getting-started.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/getting-started.html).

@@ -26,7 +26,7 @@ loader build and transport: that makes a useful before/after comparison difficul
 
 | Observation | First checks |
 | --- | --- |
-| Source does not appear | Source Start Mode, selected device/slot and hardware detection; then [setup questions](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ccd5cd6ec3f482b9e738d26c584d2258071a637e/docs/SETUP-QUESTIONS.md) |
+| Source does not appear | Source Start Mode, selected device/slot and hardware detection; then [setup questions](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/bb0b6d2a133061ef398e371c23a168c33f069d93/docs/SETUP-QUESTIONS.md) |
 | Source opens but a game is absent | Folder, filename and supported image format; see [format matrix](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Game-Formats-Reference). Refresh after changes. A listed cached game does not prove the device is present |
 | Immediate return to Browser | Selected core, actual runtime and support-file paths, arguments and complete runtime configuration. Record the error verbatim; an unsupported option or malformed TOML is different from a game compatibility failure |
 | Logo then black/white screen | Compare the same image/core/transport with the last working build; record compatibility modes, VMC, PADEMU, GSM and RA state |
@@ -52,6 +52,39 @@ First reproduce with a known complete card and record firmware/device state. A r
 comparison is more useful than repeatedly recreating cards. For POPStarter and Ember, follow
 [PS1 core and device restrictions](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Reference) rather than applying PS2-core options.
 
+<a name="mmce-game-id-waiting-for-the-card"></a>
+
+### MMCE Game ID: waiting for the card
+
+With Game ID on, sd2psXtd starts the card switch a moment after it is asked, so a launch could
+read "not busy" before the switch began and start the game mid-switch (RIPPS2's report: Burnout 3
+hung). The launch now waits up to 2 seconds to see the card go busy, then shows
+*The MMCE is getting this game's memory card ready (N s)* until it is done, up to 180 seconds.
+**START** launches at once. A failed busy query never counts as ready; three in a row end the wait
+unconfirmed, and the launch goes ahead. Ported from RIPPS2 by akilluminati47. NOT TESTED on
+hardware: it needs an SD2PSX with sd2psXtd firmware.
+
+<a name="drive-status-and-diagtxt"></a>
+
+## Drive Status and DIAG.TXT
+
+**Drive Status** in the main menu (above About) lists, without changing anything:
+
+- each started BDM drive by its driver (USB, MX4SIO, iLink, internal HDD exFAT and so on), with
+  free space, size, format and cluster size;
+- the APA HDD's free space;
+- MMCE cards, and each memory card's free KB;
+- the folder settings are read from and saved to.
+
+The loader keeps a 16 KB log in RAM of pad reads long enough to swallow a press, the MMCE Game ID
+switch and its wait, each launch, the boot, and failed settings saves. **Save Diagnostics** on the
+Drive Status page writes it to `DIAG.TXT` in the settings folder. Attach that file to a bug report
+with the steps above. With **Debug** on, an MMCE launch saves `DIAG.TXT` before the game starts
+and again after the Game ID wait, never to a memory card or an MMCE card.
+
+Drive Status and the log are ported from RIPPS2 builds 114 and 115 by akilluminati47. NOT TESTED
+on hardware.
+
 <a name="a-useful-controlled-comparison"></a>
 
 ## A useful controlled comparison
@@ -74,12 +107,13 @@ confirms the affected setup, unless the maintainer explicitly decides otherwise.
 
 The [fork-gap report](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Fork-Feature-Gaps)
 tracks source mechanisms, release descriptions, development work and design alternatives.
-RIPPS2 Build 115's Trust Cache, Recent Games, artwork aliases and MMCE coordination are reviewed
-as that project's work; this guide does not claim those settings exist in RiptOPL.
+RIPPS2's Recent Games, artwork aliases, MMCE Game ID wait, Drive Status and DIAG.TXT were ported
+on 2026-10-28 (Open-PS2-Loader #1084, RiptOPL #99) with credit to akilluminati47; see
+[Game Library](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Game-Library) and the sections above. RIPPS2's Trust Cache was not ported.
 See [collaboration review practice](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ef323f5cb7a333217465c6a37526d1ea2058370b/docs/FORK-COLLABORATION.md) for how candidates become small,
 credited changes with appropriate checks.
 
 ---
 
-Source: [launch-diagnostics.html @ fdabc4701a44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fdabc4701a443a0e09406c8c9c458c567ee39246/launch-diagnostics.html).
+Source: [launch-diagnostics.html @ 37febccca9c0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/37febccca9c021a70d61472e8c37b188cc24d143/launch-diagnostics.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/launch-diagnostics.html).

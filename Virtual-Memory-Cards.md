@@ -163,6 +163,29 @@ If power is lost between the two renames, `VMC/<name>.bak` holds the card. Host 
 step on BDM and PFS; **the rebuild has NOT been run on hardware.** See the
 [rebuild reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/VMC-Recovery#rebuilding-a-card-the-native-core-cannot-map).
 
+<a name="saves"></a>
+
+## Saves on a card
+
+The per-game VMC dialog has a **Saves** button for a card that exists. It opens a page that treats the
+card like a folder. From RIPPS2 builds 98 to 115 by akilluminati47; NOT TESTED on hardware.
+
+- **On the card** lists the saves by their titles, read from each save's `icon.sys`; **Free**
+  shows the card's free space.
+- **In the folder** lists the save folders in `SAVES/`, beside the card (for example
+  `mass0:/VMC/SAVES/`).
+- **Copy out** copies the picked save into `SAVES/<save folder>/`. **Copy in** copies a
+  folder from `SAVES/` onto the card as a new save; one that does not fit is refused before anything is
+  written. Neither ever overwrites a save or folder of the same name.
+- **Delete** removes the picked save from the card after you confirm it.
+
+`SAVES/` is shared by every card in that `VMC` folder, so this is also how a save moves
+between cards. The card is edited in place; its size and place on the drive never change, so a card the native
+core can map stays mappable. Copy in writes the data, then the allocation table, then the entry that makes the
+save appear; Delete hides the entry before it frees the space. A card with ECC data, such as a PCSX2
+`.ps2` file, can be listed and copied out but is never changed. With writes disabled, only listing is
+offered.
+
 <a name="access-errors"></a>
 
 ## Access errors at launch
@@ -227,5 +250,5 @@ Yes. Because the Name field is free-form, you can type the same filename for mul
 
 ---
 
-Source: [vmc.html @ fdabc4701a44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fdabc4701a443a0e09406c8c9c458c567ee39246/vmc.html).
+Source: [vmc.html @ 37febccca9c0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/37febccca9c021a70d61472e8c37b188cc24d143/vmc.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/vmc.html).

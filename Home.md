@@ -89,6 +89,7 @@ a guide does not establish hardware compatibility.
 - [Controls](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Controls)
 - [Coverflow](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow)
 - [Favorites](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Favorites)
+- [Game library: All Games, Recent, Hide and Delete](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Game-Library)
 - [Theme engine](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes)
 - [Languages](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Languages)
 - [Japanese / Unicode game titles](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Game-Titles)

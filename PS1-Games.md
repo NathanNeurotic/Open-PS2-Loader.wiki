@@ -216,6 +216,23 @@ keys cover art and per-game config off that PS1 ID — so covers load from your 
 folder exactly as they do for PS2 games. Any other `*.VCD` filename is still listed and
 launched; it just won't auto-match art by ID.
 
+<a name="pops-files"></a>
+
+### Sony's POPS files
+
+POPSTARTER also needs Sony's PS1 emulator in the same `POPS` folder: `POPS_IOX.PAK`, plus
+either `POPS.PAK` or `POPS.ELF` with `IOPRP252.IMG`. They come from your own
+console's software, so RiptOPL cannot make them. Without them the game is a black screen, then the browser.
+
+Before a PS1 launch from USB, MX4SIO, iLink, an exFAT HDD or MMCE, RiptOPL checks for them:
+
+- **Another started drive has a full set**: RiptOPL offers to copy them over. It looks at the other BDM
+  drives, both MMCE cards and the internal HDD's `__common/POPS` (read only). Only the missing files are
+  copied, nothing already there is overwritten, and a copy that fails part way is removed.
+- **No full set, or you decline**: RiptOPL names what is missing and asks whether to launch anyway.
+
+From RIPPS2 builds 85, 89 and 115 by akilluminati47. NOT TESTED on hardware.
+
 <a name="pops-udpfs"></a>
 
 ## POPS UDPFS with BDM-UDPFS Assault
@@ -460,5 +477,5 @@ re-documented here:
 
 ---
 
-Source: [ps1-vcd.html @ fdabc4701a44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fdabc4701a443a0e09406c8c9c458c567ee39246/ps1-vcd.html).
+Source: [ps1-vcd.html @ 37febccca9c0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/37febccca9c021a70d61472e8c37b188cc24d143/ps1-vcd.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/ps1-vcd.html).

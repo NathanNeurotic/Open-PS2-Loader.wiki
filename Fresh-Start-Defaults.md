@@ -10,8 +10,7 @@ another device.
 | Menu aspect ratio | 4:3; Widescreen off | Settings → Interface |
 | Menu video mode | Auto; regional interlaced output | Settings → Interface |
 | Theme | Built-in `<OPL>` | Settings → Interface → Theme |
-| Coverflow | Available as the optional built-in `<Coverflow>` theme | Settings → Interface → Theme |
-| PSBBN Flow | Available as the optional built-in `<PSBBN Flow>` theme | Settings → Interface → Theme |
+| Theme View | Default (List for `<OPL>`); Coverflow and PSBBN Flow are optional views | Settings → Interface → Theme View, or hold L3 |
 | Cover and disc artwork | On | Settings → Interface → Artwork Settings |
 | Notifications | On | Settings → Interface |
 | PS2 logo | On | Settings → Game Launching |
@@ -22,6 +21,10 @@ another device.
 | Confirm button | Circle; configurable | Settings → General & System |
 | Remember last played | Off | Settings → General & System |
 | Automatic VMC creation | Off | Settings → Game Launching |
+| All Games List | Off | Settings → Game Sources |
+| Show Hidden Games | Off | Settings → Game Sources |
+| Sort Games | A to Z (an out-of-range saved value also reads as A to Z) | Settings → Interface |
+| Button Glyphs | Theme (the theme's own glyphs, or its `glyph_set` key) | Settings → Interface |
 | GameID barcode | PS1 half On, PS2 half Off (shown as *On (PS1 only)*) | Settings → Interface |
 
 The boot device can be enabled during discovery so that a loader started from
@@ -29,13 +32,13 @@ USB can still find its own files. This is a boot-path exception to the disabled
 storage defaults, not a different display preset.
 
 To use the previous widescreen/carousel presentation, select **Widescreen: On**
-and **Theme: `<Coverflow>`** under **Settings → Interface**, apply the changes,
+and **Theme View: Coverflow** under **Settings → Interface** (theme `<OPL>`), apply the changes,
 then save. Coverflow works in both 4:3 and 16:9; selecting it does not enable
 widescreen. A theme supplied with a separate package may have a different name.
 
-For the PSBBN Definitive Project Game Collection look, choose **Theme: `<PSBBN Flow>`** in the same picker,
+For the PSBBN Definitive Project Game Collection look, choose **Theme View: PSBBN Flow** on the same page,
 then apply and save. It also supports 4:3 and 16:9 without changing the aspect setting.
-Both flow themes use Left/Right to browse covers and Up/Down to change sources; R3 remains Favorite.
+Both flow views use Left/Right to browse covers and Up/Down to change sources; R3 remains Favorite.
 See [PSBBN Flow](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Theme-Engine-Reference#psbbn-flow) for artwork and authoring details.
 
 Existing `settings_riptopl.cfg` values override these defaults. The legacy
@@ -49,8 +52,8 @@ at boot is an explicit 480p menu-recovery override, not the fresh default;
 for the connected display.
 
 Implementation references: `setDefaults()` and saved-setting loading in
-[src/opl.c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ccd5cd6ec3f482b9e738d26c584d2258071a637e/src/opl.c), and the initial built-in theme and saved theme selection
-in [src/themes.c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ccd5cd6ec3f482b9e738d26c584d2258071a637e/src/themes.c). Coverflow tuning defaults are three covers,
+[src/opl.c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/bb0b6d2a133061ef398e371c23a168c33f069d93/src/opl.c), and the initial built-in theme and saved theme selection
+in [src/themes.c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/bb0b6d2a133061ef398e371c23a168c33f069d93/src/themes.c). Coverflow tuning defaults are three covers,
 Large center scale (45), 200 ms animation, and side-cover dimming off; they take
 effect when a theme uses the `Coverflow` renderer. PSBBN Flow keeps its own fixed perspective
 layout (rounded square focal cover, six-cover turned tail) and 25-frame cubic animation; these tuning values do not change it.
@@ -59,4 +62,4 @@ Experimental PC CARD CF and DESR DVR ISO discovery both default to **Off**. Enab
 
 ---
 
-Source: [docs/DEFAULTS.md @ ccd5cd6ec3f4](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ccd5cd6ec3f482b9e738d26c584d2258071a637e/docs/DEFAULTS.md).
+Source: [docs/DEFAULTS.md @ bb0b6d2a1330](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/bb0b6d2a133061ef398e371c23a168c33f069d93/docs/DEFAULTS.md).

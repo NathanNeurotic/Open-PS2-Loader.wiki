@@ -113,10 +113,20 @@ Favorites keeps its own independent L3 ring. It is not pinned by the shared
 2. **PS1** — POPSTARTER and Ember favorites together.
 3. **ELF** — homebrew/app favorites only.
 4. **All in One** — PS2, PS1, and ELF favorites together.
+5. **Recent** — the last 10 games launched, newest first, from `recents.bin`. It keeps play
+   order and draws no stars; R3 on a Recent row adds the game to Favorites.
+
+**All Games turns this page into every game**
+
+With
+**Settings → Game Sources → All Games List** on, this page lists every game of every started device,
+not just the starred ones, and L3 cycles All, PS2, PS1, Apps, Favorites and Recent. R3 still stars and
+unstars rows in place. See [Game Library](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Game-Library) for All Games, Recent, Sort Games,
+Random Game, Hide Game and Delete. From RIPPS2 by akilluminati47; NOT TESTED on hardware.
 
 The mixed view keeps each row's real behavior: PS1 rows open PS1 options and launch through their
 own core; ELF rows use the app path; PS2 rows retain normal game options. All four stops remain
-available regardless of how ordinary device game pages are displayed.
+available regardless of how ordinary device game pages are displayed. Recent is the fifth stop.
 
 **Where you leave it is where you come back**
 
@@ -182,5 +192,5 @@ because the launch path proxies to the source device entry with all its settings
 
 ---
 
-Source: [favourites.html @ fdabc4701a44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fdabc4701a443a0e09406c8c9c458c567ee39246/favourites.html).
+Source: [favourites.html @ 37febccca9c0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/37febccca9c021a70d61472e8c37b188cc24d143/favourites.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/favourites.html).

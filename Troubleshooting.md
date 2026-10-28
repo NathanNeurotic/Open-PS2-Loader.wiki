@@ -336,6 +336,10 @@ PADEMU ENABLED/DISABLED:
 EXACT ERROR AND REPRODUCTION STEPS:
 ```
 
+Attach `DIAG.TXT` too: open **Drive Status** from the main menu and press **Save Diagnostics**.
+It writes what RiptOPL noted about the pads, drives, MMCE cards, the boot and the last launches to the settings
+folder. See [Launch Diagnostics](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Launch-Diagnostics-Guide#drive-status-and-diagtxt).
+
 Report a RiptOPL UI, configuration or handoff regression in [RiptOPL's tracker](https://github.com/NathanNeurotic/Open-PS2-Loader/issues). If the game failure also reproduces in standalone Neutrino with the same arguments and files, report it to [Neutrino](https://github.com/rickgaiser/neutrino/issues) and link the related report. Include a known-good version comparison when available; a black screen alone does not identify the responsible component.
 
 <a name="setup-setup-questions-and-reporting-launch-failures"></a>
@@ -392,5 +396,5 @@ Neutrino is a game-loading core; RiptOPL can launch it or use OPL's native core.
 
 ---
 
-Source: [troubleshooting.html @ fdabc4701a44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fdabc4701a443a0e09406c8c9c458c567ee39246/troubleshooting.html).
+Source: [troubleshooting.html @ 37febccca9c0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/37febccca9c021a70d61472e8c37b188cc24d143/troubleshooting.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/troubleshooting.html).

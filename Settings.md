@@ -81,6 +81,8 @@ sizes are on [General \& System](#general-settings).
 | Protocol | SMB / UDPFS / UDPBD / HTTP | Indented under Network Connectivity. The same setting as [Network → Protocol](#network-settings): changing it on either page changes both. Greyed while Connectivity is *Off*; the protocol you chose is kept and comes back when you turn Connectivity on again. *Access* (Files / IMG) stays on the Network page. |
 | Applications Page Start Mode | Off / Manual / Auto | Startup mode for the Apps tab. See [Apps](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Apps). |
 | Favorites Page Start Mode | Off / Manual / Auto | Startup mode for the Favorites tab. *Off* hides the tab. See [Favorites](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Favorites). |
+| All Games List | Off / On | Off by default. The Favorites page becomes **All Games**: one list of every started device's PS2 games, PS1 games and apps. Device tabs whose games are on it step aside; a title on two devices shows each device's name. L3 cycles All, PS2, PS1, Apps, Favorites and Recent. Works with Favorites Page Start Mode Off. See [Game Library](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Game-Library). |
+| Show Hidden Games | Off / On | Off by default. Lists the games hidden with **Hide Game**, so one can be shown again from its game menu. Each device keeps its own `hidden.txt`. See [Game Library](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Game-Library#hide-game). |
 
 <a name="mmce-settings"></a>
 
@@ -307,14 +309,16 @@ How the menu looks: game display, theme, font size, artwork, colours, and screen
 | Show \[PS1\]/\[PS2\] Labels | Off / On | Starts each disc-game row with `[PS1]` or `[PS2]`, which helps in the *Mixed* view. Off by default. Display only: names, sorting, renames and favourites are unchanged, and app and folder rows are never labelled. |
 | Show CFG Titles in Game Lists | Off / On | Shows the `Title=` line from each game's CFG instead of its file name, and sorts by it. Off by default: every list refresh then reads every game's CFG, so large SMB, MMCE and MX4SIO libraries load slower. Display only: renames, favourites, art and launching keep the file name. See [Unicode game titles](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Game-Titles#cfg-titles). |
 | Video Mode | Auto / PAL / NTSC / … | Output mode for the **menu**. *Auto* follows the console. The two *FLICKER-FREE* entries at the end of the list send the same 480i/576i signal but read both fields from the same lines, so thin lines and font edges stop strobing on a CRT — at the cost of half the vertical detail. After a change, **hold** Accept to keep the new mode; a tap does nothing, and Back or 10 seconds restores the old one (see [Keeping a new video mode](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Controls#keep-video-mode)). Games use GSM instead; see [GSM Video Modes](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/GSM). |
-| Theme | *built-in and installed themes* | A fresh configuration starts with `<OPL>`. Select the optional `<Coverflow>` carousel or `<PSBBN Flow>` perspective fan here, then apply and save. Both use Left/Right to browse covers and keep R3 as Favorite. See [PSBBN Flow and build availability](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow#psbbn-flow). Saved theme choices override the default. External themes are read from `THM/` on each device. See [Theme Engine](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes). |
+| Theme | *built-in and installed themes* | A fresh configuration starts with `<OPL>`. A configuration that saved the former `<Coverflow>` or `<PSBBN Flow>` theme loads `<OPL>` with that view, and the next save writes `theme_view=`. Saved theme choices override the default. External themes are read from `THM/` on each device. See [Theme Engine](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes). |
+| <a name="theme-view"></a>Theme View | Default / List / Coverflow / PSBBN Flow | How the theme draws your games. `<OPL>` offers all three; a disk theme offers the views its author declared and shows its default view for any other pick. **Default** uses the theme's own default (List for `<OPL>`). Holding **L3** for half a second on the main page switches to the next view the theme offers; save your settings to keep it. The choice is one setting for every theme (`theme_view=`). Both flow views use Left/Right to browse covers and keep R3 as Favorite. See [Coverflow](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow), [PSBBN Flow](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow#psbbn-flow) and [multi-view themes](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes#views). [#1092](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/1092); NOT TESTED on hardware. |
 | Font Size | Small / Default / Large | Standard menu text at 15 / 17 / 19 pixels, with matching list and dialog spacing. Theme fonts with other point sizes keep their own size. |
+| Button Glyphs | Theme / Built-in / Standard / White | The button pictures in the hint bar. *Theme* (the default) uses the theme's own glyphs, or the set its `glyph_set` key names; the others replace them on every theme. Standard and White come from RIPPS2 by akilluminati47. See [Theme Engine](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes#hint-glyphs). |
 | Coverflow Settings | \[sub-screen\] | See [Coverflow Settings](#coverflow-settings). |
 | Artwork Settings | \[sub-screen\] | See [Artwork Settings](#artwork-settings). |
 | Colors | \[sub-screen\] | See [Colors](#colors-settings). |
 | VCD Games List Settings | \[sub-screen\] | How the PS1 list is shown. See [VCD Games List Settings](#vcd-list-settings). |
 | Notifications | Off / On | Brief on-screen notices when a config, theme or language file loads, or a partition mounts. On by default. |
-| Sort Games Alphabetically | Off / On | Sorts game lists by title. Off lists games in the order they are found. On by default. |
+| Sort Games | Off / A to Z / Last played | *A to Z* (the default) sorts game lists by title. *Last played* puts the last 10 games played first, newest first, with the rest A to Z beneath. *Off* keeps the order they were found. Replaces Sort Games Alphabetically; an old On reads as A to Z. See [Game Library](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Game-Library#recent-games-and-sort-games). |
 | Automatic Refresh | Off / On | Re-scans for newly connected devices and adds their games without a manual refresh. Off by default. |
 | Widescreen | Off / On | Draws the menu for a 16:9 screen when On. Fresh configurations start Off (4:3); saved choices override this. Selecting either flow theme does not enable widescreen. |
 | H-POS | −300–300 | Horizontal screen offset. |
@@ -356,7 +360,7 @@ These options tune `Coverflow` elements, including custom themes, and can be edi
 | Logo Artwork | Off / On | Shows LGO images such as `<ID>_LGO.png`, including theme placeholders and LGO list decorators. Independent of ICO disc art and the game-launch PS2 Logo. On by default. |
 | Disc Artwork | Off / On | Shows the theme's disc art: every image keyed on the `ICO` suffix (`<ID>_ICO` in `ART/`), including the theme's own placeholder for it. Turn it off to hide the disc while keeping covers and backgrounds. On by default. |
 | Background Art | Off / On | Shows a game's background image (`<ID>_BG` in `ART/`) when the theme uses one. On by default. |
-| 3D Save Icons | Off / On | Shows a save icon where the theme has a spot for it (`<OPL>` and `<Coverflow>` do; `<PSBBN Flow>` does not place one by default). PS2 titles use the assigned VMC first, then memory cards. PS1 titles read the 2D save icon from POPSTARTER's SLOT0.VMC/SLOT1.VMC or Ember's MC1.vmc/MC2.vmc in the game's save folder; those cards appear after the emulator creates them. Off by default. Themes place it with the [SaveIcon element](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes#saveicon). |
+| 3D Save Icons | Off / On | Shows a save icon where the theme has a spot for it (the List and Coverflow views of `<OPL>` do; its PSBBN Flow view does not place one). PS2 titles use the assigned VMC first, then memory cards. PS1 titles read the 2D save icon from POPSTARTER's SLOT0.VMC/SLOT1.VMC or Ember's MC1.vmc/MC2.vmc in the game's save folder; those cards appear after the emulator creates them. Off by default. Themes place it with the [SaveIcon element](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes#saveicon). |
 | Cover Art .tar Archive | Off / On | Also reads art from an `ART/art.tar` archive alongside the loose image files. Off by default. |
 | Art Delay | 0 (Instant) / 2 (Fast) / 5 (Medium) / 8 (Standard) | How many frames the cursor must rest on a title before its art starts loading. *0*, the default, loads straight away; a higher value skips art for titles you scroll past. |
 
@@ -485,8 +489,8 @@ memory, so a long track costs no extra RAM. It looks in this order and takes the
 
 1. `<theme>/sound/bgm.ogg` — a disk theme's own music.
 2. The **Default Theme Music** path set above.
-3. `THM/bgm.ogg` under the active settings home — **built-in themes only**
-   (`<OPL>`, `<Coverflow>` and `<PSBBN Flow>`). A disk theme never falls through to this.
+3. `THM/bgm.ogg` under the active settings home — **the built-in `<OPL>` theme only**,
+   in every view. A disk theme never falls through to this.
 
 That order is why a disk theme with its own `sound/bgm.ogg` ignores your Default Theme Music
 setting: the theme wins. To use your own track everywhere, pick a theme that ships no music of its own.
@@ -549,5 +553,5 @@ of core. See [Per-game Settings](https://github.com/NathanNeurotic/Open-PS2-Load
 
 ---
 
-Source: [settings.html @ fdabc4701a44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fdabc4701a443a0e09406c8c9c458c567ee39246/settings.html).
+Source: [settings.html @ 37febccca9c0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/37febccca9c021a70d61472e8c37b188cc24d143/settings.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/settings.html).

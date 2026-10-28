@@ -31,12 +31,12 @@ THM/
     myfont.ttf
 ```
 
-RiptOPL provides three **built-in** themes (PSBBN Flow since [#977](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/977)) you can study as references without copying any files:
-the default `<OPL>` theme, optional `<Coverflow>` carousel and optional `<PSBBN Flow>` fan. See [PSBBN Flow and build availability](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow#psbbn-flow).
+RiptOPL provides three **built-in** layouts (PSBBN Flow since [#977](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/977)) you can study as references without copying any files:
+the List, the optional Coverflow carousel and the optional PSBBN Flow fan. They are the three [views](#views) of the built-in `<OPL>` theme. See [PSBBN Flow and build availability](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow#psbbn-flow).
 Their sources are `misc/conf_theme_OPL.cfg`, `misc/theme_coverflow.cfg` and
 `misc/theme_psbbn_flow.cfg` in the repository — the traditional layouts and PSBBN Flow authoring example are documented below.
 
-Fresh configurations use a 4:3 menu and Auto video mode. Select `<Coverflow>` or `<PSBBN Flow>`
+Fresh configurations use a 4:3 menu and Auto video mode. Pick the Coverflow or PSBBN Flow view under **Settings → Interface → Theme View** (or hold L3 on the main page)
 and, if wanted, Widescreen under **Settings → Interface**, then apply and save.
 An ELF update retains saved theme and display choices. See [Fresh-start defaults](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Installation#opinionated-defaults).
 
@@ -147,6 +147,65 @@ order. The PS1/VCD slot is optional: define only three lists and the PS1 view fa
 sharing its cover cache. Give it a fourth and it gets its own.
 
 
+<a name="views"></a>
+
+### Views (multi-view themes) — *this fork*
+
+One `conf_theme.cfg` can describe several **views** of the main and info pages: `list`,
+`coverflow`, `psbbn` and `grid` (Grid is reserved; it has no element yet). The user picks a view
+under **Settings → Interface → [Theme View](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Settings#theme-view)**, or holds **L3** for half a second on the
+main page to switch to the next view the theme offers (a tap on L3 still cycles the library view). Idea and design:
+KrahJohlito. Added in [#1092](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/1092); NOT TESTED on hardware.
+
+The unprefixed blocks are the **base**. A block named `<view>.<block>` replaces that block in that
+view only, and every block a view does not declare is inherited from the base:
+
+```
+views=list,coverflow           # the views this theme offers
+default_view=list              # used until the user picks one
+
+main2:                         # base (List): a cover panel
+	type=ItemCover
+	default=cover
+
+coverflow.main2:               # Coverflow: the carousel replaces block 2
+	type=Coverflow
+	default=cover
+	reflection=1
+coverflow.appsMain2:           # families work inside a view too
+	type=Coverflow
+	default=coverapp
+coverflow.main1_enabled=0      # hide a base block in this view only
+coverflow.main9:               # or add blocks after the base list's last block (here main8)
+	type=StaticText
+	value=Coverflow
+coverflow.coverflow_cover_offset=12   # a theme-wide key for this view only
+```
+
+**How a block is chosen.** For slot `N` of a family in view `V`, the first block present wins:
+`V.<family>N`, then `V.` plus each step of that family's fallback chain (for example
+`V.mainN`), then the base chain (`<family>N`, …, `mainN`). So `coverflow.main2`
+also replaces `appsMain2` in Coverflow unless the theme adds `coverflow.appsMain2`. A view block replaces the
+**whole** base block; it does not merge single keys from it. `_enabled=0` counts as present, which is how a view
+hides a base block. The [contiguous numbering rule](#block-families) applies to the merged list.
+
+| Key | Value | Meaning |
+| --- | --- | --- |
+| `views` | comma list of `list`, `coverflow`, `psbbn`, `grid` | The views the theme offers (a bitmask inside the loader). Holding L3 always steps through them in the fixed order list, coverflow, psbbn, grid, whatever order `views=` lists them in. Absent: the theme's own view (a `PSBBNFlow` element \= psbbn, a `Coverflow` element \= coverflow, else list) plus every view it declares a `<view>.` key for. |
+| `default_view` | a view name | The view used until the user picks one, and when the user's pick is not offered. Absent, or naming a view the theme does not offer: the theme's own view if `views=` offers it, else the first offered view in the order list, coverflow, psbbn, grid. |
+| `<view>.inherit` | `0` | That view never falls back to the base blocks: it brings its whole main and info layout. |
+| `<view>.<global key>` | as the key | Overrides `use_default`, `use_real_height`, `coverflow_cover_offset` and the colour keys in that view. |
+
+- Make the base the List view. Stock OPL and other forks ignore the prefixed blocks, so they still load the theme as a list.
+- The user's Theme View choice is one setting for every theme (`theme_view=`). A theme that does not offer it shows its `default_view`.
+- Only the active view is built. Switching views reloads the theme, so it costs no extra memory.
+- Names stay within 47 characters; the longest prefixed key, `coverflow.favsVcdMain12_reflection_offset`, is 41\.
+- The built-in `<OPL>` theme offers List, Coverflow and PSBBN Flow. Each still lives in its own file
+  (`misc/conf_theme_OPL.cfg`, `misc/theme_coverflow.cfg`, `misc/theme_psbbn_flow.cfg`), which are good
+  references for a view's blocks.
+
+Full reference: [THEME\_ENGINE.md, Views](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Theme-Engine-Reference#views-multi-view-themes--this-fork).
+
 <a name="global-properties"></a>
 
 ## 3 · Global properties
@@ -173,11 +232,13 @@ Colours are 8 bits per channel in hex; alpha is fixed internally (the parser set
 | `font1` … `font15` | font file path | Extra fonts; each defaults to `default_font` if not set. |
 | `default_font_size` | int (px) | Size for the default font (defaults to the system default if ≤ 0). |
 | `font1_size` … `font15_size` | int (px) | Per-font sizes. |
+| `default_font_weight` | 100–900 | Draws the default font heavier. A variable font follows its `wght` axis within its range. A static font, or a weight past a variable font's range, has its outlines grown in code (about 1 px at 18 px for every 300 units). Omit the key for the font's own weight. From RIPPS2 build 114\. |
+| `font1_weight` … `font15_weight` | 100–900 | The same, per font. |
 
 Reference a font from an element with `font=N` (0 \= default). `font1=builtin` is
 not a real token: the parser builds the path `<theme>/builtin`, that file doesn't exist, so the
-load fails and the slot falls back to the embedded default font. The `<Coverflow>` theme relies
-on this file-not-found fallback (and for the built-in `<Coverflow>` the font keys aren't parsed at
+load fails and the slot falls back to the embedded default font. The built-in Coverflow view relies
+on this file-not-found fallback (and for the built-in Coverflow view the font keys aren't parsed at
 all, since font loading is skipped for buffer-loaded built-in themes).
 
 ### Other global keys
@@ -188,6 +249,29 @@ all, since font loading is skipped for buffer-loaded built-in themes).
 | `use_real_height` | 0 / 1 | Lay out against the real screen height instead of the virtual 480\. |
 | `use_settings_bg` | 0 / 1 | Load the theme's own `settings_bg.png` behind the settings menus instead of the plasma. Theme-supplied only — there is no embedded default, so the built-in themes leave the plasma in place. |
 | `coverflow_cover_offset` | int (clamped −1024…1024, default 0\) | Horizontal nudge for the Coverflow carousel (see §9). |
+
+<a name="hint-glyphs"></a>
+
+### Button hints and glyphs
+
+These keys come from RIPPS2 (akilluminati47, build 90). A theme that sets none of them draws the hint bar
+exactly as before. NOT TESTED on hardware.
+
+| Key | Value | Meaning |
+| --- | --- | --- |
+| `glyph_set` | `theme` / `builtin` / `standard` / `white` | The button pictures every hint draws. `theme` (the default) uses the theme's own glyph PNGs, with the built-in ones filling gaps when `use_default=1`. `builtin` uses the built-in glyphs. `standard` and `white` are two sets built into the ELF, drawn from RIPPS2's Adapt and Grunge themes. **Settings → Interface → Button Glyphs** overrides this on every theme; its **Theme** choice follows this key. |
+| `hints_hide` | hint list | Hints the theme leaves off the bar, e.g. `hints_hide=star,view`. |
+| `hints_order` | hint list | These hints come first, in this order. The rest follow in the order the page adds them. Example: `hints_order=run,info,menu`. |
+| `hints_labels` | 0 / 1 | `0` draws the glyphs alone, without the labels. `1` (the default) draws a glyph and its label. |
+| `hints_layout` | `row` / `column` | `column` draws one hint a line, down from the `HintText` element's `x`/`y`. A column that would run off the bottom ends on the last line instead. `row` is the default. |
+| `hints_spacing` | int, 12–96 (default 28\) | The line pitch of a column. |
+
+A hint list names hints by what they do: `menu`, `run`, `info`, `options`,
+`refresh`, `star` (Favorite) and `view` (the L3 view toggle). Their buttons work too:
+`start`, `select`, `r3`, `l3`, `cross`, `circle`,
+`square` and `triangle`. Separate the names with commas or spaces. Unknown names are skipped,
+and a name given twice keeps its first place. The glyph slots a set replaces are cross, circle, square, triangle,
+start, select, L1, R1, L3, R3, left and right.
 
 **i Tinting the plasma**
 
@@ -544,7 +628,7 @@ overrides `favsMain2` should size it as its **PS2** cover and define `vcdMain2` 
 those rows. A Coverflow block in **any** family makes the whole theme a Coverflow theme (Left/Right steps
 through the list on every browse page), so do this in a theme that already uses Coverflow.
 
-A minimal three-family Coverflow setup (the shape the fork's `<Coverflow>` theme uses):
+A minimal three-family Coverflow setup (the shape the built-in Coverflow view uses):
 
 ```
 main2:
@@ -647,7 +731,7 @@ main2:
 ```
 
 The built-in configuration adds device text, hints, a loading icon and an info-page layout.
-See [`misc/theme_psbbn_flow.cfg`](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ccd5cd6ec3f482b9e738d26c584d2258071a637e/misc/theme_psbbn_flow.cfg) for the full example.
+See [`misc/theme_psbbn_flow.cfg`](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/bb0b6d2a133061ef398e371c23a168c33f069d93/misc/theme_psbbn_flow.cfg) for the full example.
 
 <a name="saveicon"></a>
 
@@ -679,8 +763,8 @@ main19:
 	height=52
 ```
 
-The `<OPL>` and `<Coverflow>` built-ins place one: `<OPL>` above the cover and `<Coverflow>` under the
-centre cover, and both between the two screenshots of the info page. The built-in `<PSBBN Flow>`
+The List and Coverflow views of `<OPL>` place one: List above the cover and Coverflow under the
+centre cover, and both between the two screenshots of the info page. The built-in PSBBN Flow
 layout does not place a SaveIcon; custom PSBBN Flow themes can add one.
 
 For a PS1 row, the same element draws the card's 2D icon rather than a PS2 3D model. It reads POPSTARTER's `SLOT0.VMC`/`SLOT1.VMC` in the VCD save folder or Ember's `MC1.vmc`/`MC2.vmc` in the game folder. No icon is expected before a save exists. See [PS1 save icons](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games#save-icons).
@@ -1011,5 +1095,5 @@ This resolves the directory spelling, not every filename's case. Match the game 
 
 ---
 
-Source: [themes.html @ fdabc4701a44](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fdabc4701a443a0e09406c8c9c458c567ee39246/themes.html).
+Source: [themes.html @ 37febccca9c0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/37febccca9c021a70d61472e8c37b188cc24d143/themes.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/themes.html).
