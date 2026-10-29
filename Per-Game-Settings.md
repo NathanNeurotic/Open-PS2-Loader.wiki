@@ -50,12 +50,12 @@ Config key: `$CoreLoader` — no key is written while the picker reads **Default
 The screen adapts immediately when you change this picker — see
 [Core-aware adaptation](#core-aware-adaptation) below.
 
-**i UDPBD / UDPFS games always launch through Neutrino**
+**i UDPBD / UDPFS games default to Neutrino**
 
-Network-boot games (UDPBD / UDPFS) have no OPL core backend, so they launch through Neutrino.
-The Loader Core selector is locked to **Neutrino** on UDPBD, UDPFS **IMG**, and UDPFS
-**Files** games, including Favorites that resolve back to those sources. If
-`neutrino.elf` is missing, OPL warns you and returns to the menu — there is no fallback.
+UDPFS **Files** games have no OPL core backend: their Loader Core selector is locked to
+**Neutrino**, including Favorites that resolve back to them, and a missing `neutrino.elf`
+returns you to the menu. UDPBD and UDPFS **IMG** games launch through Neutrino by default; set the
+Loader Core to `<OPL>` to use OPL's own core (on these games **Default** means Neutrino).
 
 <a name="neutrino-args-video"></a>
 
@@ -261,7 +261,7 @@ will be silently ignored at launch.
 | PADEMU / Pad Macro panels | **Active** | Shows "not used with Neutrino core" |
 | OSD Language panel | **Active** | Shows "not used with Neutrino core" |
 | VMC panel | **Active** | **Active** (via -mc0/-mc1) |
-| Loader Core selector | **Active** where supported | **Active** where supported; locked to Neutrino for UDPFS/UDPBD, and locked away from Neutrino for SMB/HTTP/PS1 |
+| Loader Core selector | **Active** where supported | **Active** where supported; locked to Neutrino for UDPFS Files (on UDPBD/UDPFS IMG, Default means Neutrino), and locked away from Neutrino for SMB/HTTP/PS1 |
 
 **i PS1 games**
 
@@ -354,5 +354,5 @@ on the same drive.
 
 ---
 
-Source: [per-game-settings.html @ 6a8c46f7dfd9](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/6a8c46f7dfd9c64a1d12f91a689467660ea60266/per-game-settings.html).
+Source: [per-game-settings.html @ 7156a55850c0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/7156a55850c049fa6788c0c708fd5f14471b01b0/per-game-settings.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/per-game-settings.html).

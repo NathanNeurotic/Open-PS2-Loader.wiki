@@ -43,7 +43,7 @@ Choose a source that matches your hardware and game core:
 | **SMB** | A network share on a PC or NAS (SMBv1 or SMB2 — pick it with the **SMB Version** setting in Network; SMBv1 is the default); PS2 needs a network adapter | [SMB](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/SMB) |
 | **Internal HDD (APA)** | Internal ATA HDD formatted with APA/PFS — classic PS2 HDD setup | [Internal HDD](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Internal-HDD) |
 | **Internal HDD (exFAT)** | Internal ATA HDD formatted exFAT — BDM path, same folder layout as USB | [Internal HDD](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Internal-HDD) |
-| **Network boot (UDPBD / UDPFS)** | PS2 network adapter \+ a PC running the server; requires Neutrino | [Network Boot](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot) |
+| **Network boot (UDPBD / UDPFS)** | PS2 network adapter \+ a PC running the server; Neutrino by default (UDPBD and UDPFS IMG can also use the OPL core) | [Network Boot](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot) |
 
 **Simplest first-time choice**
 
@@ -194,5 +194,5 @@ First confirm the game files are in the correct folder on the device: `DVD/` for
 
 ---
 
-Source: [getting-started.html @ 6a8c46f7dfd9](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/6a8c46f7dfd9c64a1d12f91a689467660ea60266/getting-started.html).
+Source: [getting-started.html @ 7156a55850c0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/7156a55850c049fa6788c0c708fd5f14471b01b0/getting-started.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/getting-started.html).
