@@ -14,4 +14,4 @@ VMC keeps the calling version through its emulation callback so it releases and 
 
 ---
 
-Source: [docs/SIO2MAN-COMPATIBILITY.md @ a64cab1122a6](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a64cab1122a613b13d73b9f5b8209b51f0aad9d8/docs/SIO2MAN-COMPATIBILITY.md).
+Source: [docs/SIO2MAN-COMPATIBILITY.md @ 39ce7863cb10](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/39ce7863cb108bfdb04daffb06fc1242b7f7757c/docs/SIO2MAN-COMPATIBILITY.md).

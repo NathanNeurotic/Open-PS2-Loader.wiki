@@ -12,7 +12,7 @@ else — talking to the RetroAchievements servers, deciding what unlocked, your 
 PC.
 
 Based on the RetroAchievements implementation by **[hacan359 (yoba)](https://github.com/hacan359/Open-PS2-Loader/pull/1)**.
-Use the upstream **[xeRAbora PC client](https://github.com/hacan359/xerabora)** with RiptOPL's RA build. Download the required **[v0.1.0-alpha.17 release](https://github.com/hacan359/xerabora/releases/tag/v0.1.0-alpha.17)**.
+Use the upstream **[xeRAbora PC client](https://github.com/hacan359/xerabora)** with RiptOPL's RA build. Download the required **[v1.0.1 release](https://github.com/hacan359/xerabora/releases/tag/v1.0.1)**.
 
 RiptOPL's real-hardware stabilization was contributed by **[oMrRexD](https://github.com/oMrRexD)** through
 PRs **#702–#705**, covering the ee\_core stack squeeze, MMCE DEV9 dependency, cold-launch network
@@ -59,7 +59,7 @@ On launch, RiptOPL writes `ript-ra.wl` and `ript-ra.toml` into the selected Neut
 
 The pinned agent sends each snapshot in one packet, so a set whose **direct values exceed 1,216 bytes** cannot be tracked and launches without achievements, as it does under ORBIT. Sets with **pointer chains** are tracked the way ORBIT tracks them: the agent reads the direct entries and ignores the chain tail, as xeRAbora's protocol defines for an agent without chain support, so achievements that depend on a chain do not unlock on Neutrino launches while the rest of the set does. An unavailable runtime/companion address or failed configuration writes leave the launch untracked. **Console unlock cards/pulses and remote reset are not provided by this external runtime**; unlocks appear on the companion. Neutrino's own IGR behavior remains governed by its settings, independently of the OPL-core Mode 6 behavior above.
 
-UDPFS/UDPBD launches reuse the runtime's storage network stack; the adapter does not load a second SMAP/ministack or open menu RA sockets. These launches currently require a **static PS2 IP**, an explicit companion address (or a previously verified peer), and a saved watch list plus a matching serial/hash mapping already known by that companion. On **UDPFS** (Files and IMG) the support check now runs from the menu like on USB: RiptOPL sends its requests through the UDPFS network module itself, so the first check of a game no longer needs a local copy. The watch list is saved in `RA/` on the share, so PS2-Servers must not be started read-only. Classic **UDPBD** still cannot run the check; prepare it on a local copy of the **same image**. This is an integration candidate with host-test coverage, not current-build physical-console acceptance. ORBIT's published console results establish upstream evidence only. Test game I/O, telemetry, reconnects, IGR and both runtime locations before treating this handoff as release-validated.
+UDPFS/UDPBD launches reuse the runtime's storage network stack; the adapter does not load a second SMAP/ministack or open menu RA sockets. These launches currently require a **static PS2 IP**, an explicit companion address (or a previously verified peer), and a saved watch list plus a matching serial/hash mapping already known by that companion. On **UDPFS** (Files and IMG) the support check now runs from the menu like on USB: RiptOPL sends its requests through the UDPFS network module itself, so the first check of a game no longer needs a local copy. The watch list is saved in `RA/` on the share, so PS2-Servers must not be started read-only. Classic **UDPBD** still cannot run the check; prepare it on a local copy of the **same image**. A UDPBD or UDPFS (Files or IMG) game whose Loader Core is `<OPL>` streams no telemetry: the OPL core's RA module needs the SMB network stack, which cannot share the adapter with the UDP driver. This is an integration candidate with host-test coverage, not current-build physical-console acceptance. ORBIT's published console results establish upstream evidence only. Test game I/O, telemetry, reconnects, IGR and both runtime locations before treating this handoff as release-validated.
 
 The ORBIT runtime watch uses the same schedule as the ordinary Neutrino watch: **05:41 UTC on the 1st, 11th and 21st of each month**. It opens or updates one compatibility-review issue when the release tag or archive digest changes. It does not automatically replace the reviewed pin.
 
@@ -133,7 +133,7 @@ as finished.
 
 1. Start **RIPTOPL-RA.ELF** from the RetroAchievements package. The standard ELF
    has no achievement telemetry or companion requirement.
-2. Run **xeRAbora alpha.17** on the companion PC and sign into your
+2. Run **xeRAbora v1.0.1** (alpha.17 or later) on the companion PC and sign into your
    RetroAchievements account in its Settings page. Keep the client running.
    Account login enables unlock submission; the Web API key supplies account/library data.
 3. In RiptOPL **Settings \> Network**, select **RA Mode: Xerabora**, enable
@@ -309,7 +309,7 @@ answers. Nothing is stored between runs.
 The PS2 console core follows **xeRAbora v0.1.0-alpha.15** (client
 [`d36ee3a5`](https://github.com/hacan359/xerabora/commit/d36ee3a54c8769825c99756f908367b2cc2622f3),
 which pins console [`f4d559a3`](https://github.com/hacan359/Open-PS2-Loader/commit/f4d559a38f510bf644ac0f3f23431f15f6c9dc3a)).
-The PS1 POPStarter bridge additionally follows alpha.16, and the Mode 6 snapshot handling follows alpha.17. Use the alpha.17 companion required above for this RA build; updating the external client alone does not update the telemetry code in your ELF.
+The PS1 POPStarter bridge additionally follows alpha.16, and the Mode 6 snapshot handling follows alpha.17. Use the v1.0.1 companion (alpha.17 or later) required above for this RA build; updating the external client alone does not update the telemetry code in your ELF.
 
 - **Larger achievement sets:** up to 4,096 direct watches and 128 pointer-chain nodes, subject to the snapshot byte limit. The loader sizes the persistent module-storage block to the actual set, instead of keeping the larger tables in ee\_core's limited memory.
 - **Bounded telemetry cadence:** up to three snapshot packets per video frame on average. Sets needing four to six parts are sampled every second frame; seven to nine parts every third frame. Smaller sets remain at one sample per frame. Packets still transmit as one snapshot batch; this is a cadence budget, not packet pacing.
@@ -321,7 +321,7 @@ The PS1 POPStarter bridge additionally follows alpha.16, and the Mode 6 snapshot
 
 **Important**
 
-Use **[xeRAbora v0.1.0-alpha.17](https://github.com/hacan359/xerabora/releases/tag/v0.1.0-alpha.17)** with this updated RA ELF. Older RiptOPL releases retain their original paired-client requirement. Host tests and successful builds do not establish console timing or game compatibility; the alpha.10 hardware report above is historical evidence, not validation of this update.
+Use **[xeRAbora v1.0.1](https://github.com/hacan359/xerabora/releases/tag/v1.0.1)** with this updated RA ELF; alpha.17 or later works. Since alpha.17 the client has only gained a setting that keeps unlock notices off the TV (it then sends nothing) and reads optional link counters from the snapshot header. That is from a source review of xeRAbora `v0.1.0-alpha.17...v1.0.1` and its console fork `fa2d2e42...a9f97397`; **v1.0.1 is NOT TESTED on hardware with this build.** Older RiptOPL releases retain their original paired-client requirement. Host tests and successful builds do not establish console timing or game compatibility; the alpha.10 hardware report above is historical evidence, not validation of this update.
 
 ---
 
@@ -391,7 +391,7 @@ stock Neutrino remain independent. Existing historical tagged releases are retai
 The labelled folders are the two ps2dev builds, so they say `PINNED`/`ROLLING` where the main
 package says `PS2DEVPINNED`/`PS2DEVROLLING`. The names are kept short on purpose: a memory card file
 name stops at 31 characters, and the release workflow fails rather than ship a longer one. The
-archive also carries **`xeRAbora.url`** (pointing directly to the paired [v0.1.0-alpha.17 release](https://github.com/hacan359/xerabora/releases/tag/v0.1.0-alpha.17)), because the loader does nothing without the PC client.
+archive also carries **`xeRAbora.url`** (pointing directly to the paired [v1.0.1 release](https://github.com/hacan359/xerabora/releases/tag/v1.0.1)), because the loader does nothing without the PC client.
 
 It is deliberately *not* an entry in `RIPTOPL-VARIANTS-*.zip`: that archive is a \~120 MB bag of every
 build permutation, and the release workflow excludes it from the permanent MEGA archive as a
@@ -407,7 +407,7 @@ code: they fix bugs every flavour has, so every flavour embeds them. PR CI also 
 
 Both are ps2sdk sources vendored with a marked change, the way `modules/network/ps2ips` already is,
 and both are selected by `USBD_MINI_IRX` / `SMBMAN_IRX` at the top of the Makefile. Both began in this
-flavour; every flavour now embeds both. [Notes for ps2sdk](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a64cab1122a613b13d73b9f5b8209b51f0aad9d8/docs/PS2SDK-NOTES.md) lists the ps2sdk side of
+flavour; every flavour now embeds both. [Notes for ps2sdk](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/39ce7863cb108bfdb04daffb06fc1242b7f7757c/docs/PS2SDK-NOTES.md) lists the ps2sdk side of
 both, and of every other SDK module the fork replaces.
 
 | Module | Why | Diff from ps2sdk |
@@ -601,5 +601,5 @@ report. A permanently failing driver still needs a new refresh/device event.
 
 ---
 
-Source: [retroachievements.html @ 7156a55850c0](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/7156a55850c049fa6788c0c708fd5f14471b01b0/retroachievements.html).
+Source: [retroachievements.html @ cf56943ba414](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/cf56943ba414d5ac5dad04f42a9dc1a7b789da02/retroachievements.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/retroachievements.html).
