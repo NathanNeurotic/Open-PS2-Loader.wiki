@@ -553,5 +553,5 @@ of core. See [Per-game Settings](https://github.com/NathanNeurotic/Open-PS2-Load
 
 ---
 
-Source: [settings.html @ cf56943ba414](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/cf56943ba414d5ac5dad04f42a9dc1a7b789da02/settings.html).
+Source: [settings.html @ 370b99184bcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/370b99184bcbf4e3f6b529f5d6e8fa199677aa48/settings.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/settings.html).

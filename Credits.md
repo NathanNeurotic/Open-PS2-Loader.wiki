@@ -218,7 +218,7 @@ work described on this page would have been possible. Everything starts here.
 
 ## The Name
 
-**Akilluminati47 — RIPPS2 partner and the name RiptOPL**
+**Akilluminati47 — RIPPS2 co-developer and the name RiptOPL**
 
 **RiptOPL is developed in partnership and collaboration with the
 [RIPPS2 Project](https://github.com/akilluminati47/RIPPS2) by Akilluminati47.**
@@ -334,7 +334,7 @@ Credit also belongs to the PS2 community members who support Sony's **DTL-T10000
 
 Open PS2 Loader, and this fork, are licensed under the
 **Academic Free License version 3.0**. Review the
-[LICENSE](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/39ce7863cb108bfdb04daffb06fc1242b7f7757c/LICENSE)
+[LICENSE](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/b586f29cf7abbe93770375a350c26bfc6a6aca8f/LICENSE)
 file in the repository for the full terms.
 
 **Why a fork at all, rather than contributing upstream?**
@@ -350,5 +350,5 @@ is where the community's energy should go for long-term development.
 
 ---
 
-Source: [credits.html @ cf56943ba414](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/cf56943ba414d5ac5dad04f42a9dc1a7b789da02/credits.html).
+Source: [credits.html @ 370b99184bcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/370b99184bcbf4e3f6b529f5d6e8fa199677aa48/credits.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/credits.html).

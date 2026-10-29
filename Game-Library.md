@@ -121,11 +121,11 @@ JPG support adds about 84 KB to the packed ELF.
 
 - [Favorites](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Favorites) for `favourites.bin` and the L3 shelves.
 - [Fresh-start defaults](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Fresh-Start-Defaults) for every setting's starting value.
-- [Fork-gap status](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/39ce7863cb108bfdb04daffb06fc1242b7f7757c/docs/FORK-GAP-STATUS-2026-10-28.md) for the rest of the RIPPS2 port.
+- [Fork-gap status](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/b586f29cf7abbe93770375a350c26bfc6a6aca8f/docs/FORK-GAP-STATUS-2026-10-28.md) for the rest of the RIPPS2 port.
 
 **Detailed reference:** [Game library reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Game-Library-Reference).
 
 ---
 
-Source: [library.html @ cf56943ba414](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/cf56943ba414d5ac5dad04f42a9dc1a7b789da02/library.html).
+Source: [library.html @ 370b99184bcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/370b99184bcbf4e3f6b529f5d6e8fa199677aa48/library.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/library.html).
