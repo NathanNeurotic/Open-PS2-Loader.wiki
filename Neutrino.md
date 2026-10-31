@@ -332,5 +332,5 @@ If manual selection works but automatic lookup fails, report the exact loader re
 
 ---
 
-Source: [neutrino.html @ 370b99184bcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/370b99184bcbf4e3f6b529f5d6e8fa199677aa48/neutrino.html).
+Source: [neutrino.html @ a03fd31aeef6](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a03fd31aeef6aa4fd8fb8503089c2ca90859db47/neutrino.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/neutrino.html).

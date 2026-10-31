@@ -183,11 +183,7 @@ If you previously used an older RiptOPL build that saved as `conf_riptopl.cfg`, 
 
 ### Coming from official OPL
 
-If the place RiptOPL reads its settings from has no RiptOPL settings but does have official OPL's
-`conf_opl.cfg`, RiptOPL starts from that file. Swapping `RIPTOPL.ELF` in for
-`OPNPS2LD.ELF` (in a PSBBN, OSDMenu or HDD-OSD launcher, or a plain memory card or USB install)
-therefore keeps the devices and options you already set. RiptOPL only **reads** that file and never writes it:
-the first save writes `settings_riptopl.cfg` to RiptOPL's own settings home.
+RiptOPL does **not** read official OPL's `conf_opl.cfg` (changed 2026-10-29, [Open-PS2-Loader #1159](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/1159)). When the place RiptOPL reads its settings from has no RiptOPL settings, it starts from its own defaults, even with official OPL's file beside it, and the first save writes `settings_riptopl.cfg`; official OPL's file is never written. The files the two loaders share, such as `conf_game.cfg`, `conf_network.cfg`, the apps list and last played, are still read, so after swapping `RIPTOPL.ELF` in for `OPNPS2LD.ELF` (in a PSBBN, OSDMenu or HDD-OSD launcher, or a plain memory card or USB install) the global game settings and the network setup carry over. Set the device start modes and menu options once in RiptOPL's [Settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Settings) and save. NOT TESTED on hardware.
 
 **Auto Loading** (a game started straight from PSBBN, OSDMenu or another launcher) reads the same settings
 home as the menu, so global game settings apply the same way, and it starts the game on the core you chose: the game's own **Loader Core**, or the **Default Loader Core** when the game is set to Default, Neutrino included. If such a launch cannot go ahead, because the ISO
@@ -257,5 +253,5 @@ On a slow device a folder of loose images costs one file open per cover. **Cover
 
 ---
 
-Source: [install.html @ 370b99184bcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/370b99184bcbf4e3f6b529f5d6e8fa199677aa48/install.html).
+Source: [install.html @ a03fd31aeef6](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a03fd31aeef6aa4fd8fb8503089c2ca90859db47/install.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/install.html).

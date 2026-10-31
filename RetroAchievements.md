@@ -73,6 +73,8 @@ From a game card, RiptOPL hashes the image and looks the game up on retroachieve
 
 This browser needs TCP to reach xeRAbora's interface, which the UDPFS network module does not have, so it cannot open while **UDPFS** (Files or IMG) or **UDPBD** is the network protocol. The support check itself still works on UDPFS.
 
+A set opened from a game's **View achievements** is also saved as `<device>/RA/<serial>.ach` beside the watch list; with **In-Game Menu** on, the game's next launch shows it on the menu's Achievements page with what is left to hunt ([IGR.md](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/IGR-Reference)). Open it again to bring the list up to date.
+
 <a name="caduceus-achievement-browser-and-in-game-cards"></a>
 
 ### Caduceus achievement browser and in-game cards
@@ -407,7 +409,7 @@ code: they fix bugs every flavour has, so every flavour embeds them. PR CI also 
 
 Both are ps2sdk sources vendored with a marked change, the way `modules/network/ps2ips` already is,
 and both are selected by `USBD_MINI_IRX` / `SMBMAN_IRX` at the top of the Makefile. Both began in this
-flavour; every flavour now embeds both. [Notes for ps2sdk](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/b586f29cf7abbe93770375a350c26bfc6a6aca8f/docs/PS2SDK-NOTES.md) lists the ps2sdk side of
+flavour; every flavour now embeds both. [Notes for ps2sdk](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ffab29ec5091782d5a6f5de2d550051c75eb410d/docs/PS2SDK-NOTES.md) lists the ps2sdk side of
 both, and of every other SDK module the fork replaces.
 
 | Module | Why | Diff from ps2sdk |
@@ -601,5 +603,5 @@ report. A permanently failing driver still needs a new refresh/device event.
 
 ---
 
-Source: [retroachievements.html @ 370b99184bcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/370b99184bcbf4e3f6b529f5d6e8fa199677aa48/retroachievements.html).
+Source: [retroachievements.html @ a03fd31aeef6](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a03fd31aeef6aa4fd8fb8503089c2ca90859db47/retroachievements.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/retroachievements.html).

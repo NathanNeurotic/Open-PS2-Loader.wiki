@@ -2,7 +2,7 @@
 
 **RetroAchievements downloads**
 
-The [single experimental RetroAchievements release](https://github.com/NathanNeurotic/Open-PS2-Loader/releases/tag/rolling-ra) offers both **inceBtion** and **Korium** themes. Choose one complete theme kit. Both use the same RiptOPL source revision and pinned ORBIT runtime. Standard Rolling and Korium downloads contain standard builds only. Installing the other RA theme replaces the same `APP_RIPTOPL-RA` app. See the [RA setup guide and compatibility limits](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/RetroAchievements).
+The [single experimental RetroAchievements release](https://github.com/NathanNeurotic/Open-PS2-Loader/releases/tag/rolling-ra) offers both **inceBtion** and **Korium** themes. Choose one complete theme kit. Both use the same RiptOPL source revision and the pinned [ORBIT Neutrino RA runtime v1.0.2](https://github.com/danielnuld/ps2-launcher/releases/tag/v1.0.2), which replaces upstream Neutrino in the RA kits. Standard Rolling and Korium downloads contain standard builds only. Installing the other RA theme replaces the same `APP_RIPTOPL-RA` app. See the [RA setup guide and compatibility limits](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/RetroAchievements).
 
 # Releases
 
@@ -43,7 +43,7 @@ as pre-releases; a bare `v*` tag produces a full curated release without displac
 
 ## What the rolling release contains
 
-Successful publishing runs on `rebuild/main` replace the rolling assets. Archives are organized by purpose: the normal installable package, RA development package, exact source, VARIANTS, and optional language/debug packs. Read the release notes for omitted optional flavours. Current standard kits require a usable Neutrino bundle. Korium uses the same standard asset shape with a `-Korium` suffix; preserved snapshots can retain older names.
+Successful publishing runs on `rebuild/main` replace the rolling assets. Archives are organized by purpose: the normal installable package, RA development package, exact source, VARIANTS, and optional language/debug packs. Read the release notes for omitted optional flavours. Current standard kits require a usable Neutrino bundle. Every ZIP name ends with the build version, so the revision number is always the last part of the name. Korium uses the same asset shape with `Korium` in front of the version (`RIPTOPL-Korium-<version>.zip`, `RIPTOPL-VARIANTS-Korium-<version>.zip`); preserved snapshots can retain older names.
 
 | Asset | What it is |
 | --- | --- |
@@ -51,7 +51,7 @@ Successful publishing runs on `rebuild/main` replace the rolling assets. Archive
 | `RIPTOPL.ELF` | **The loader on its own, for updating an install you already have.** Download it and overwrite your existing `RIPTOPL.ELF` — no archive to unpack, nothing else to copy. Its name never changes, so [the download link](https://github.com/NathanNeurotic/Open-PS2-Loader/releases/download/rolling/RIPTOPL.ELF) is permanent. It is the `-OFFICIALROLLING` flavour, and there is only one of these on purpose: four would put the "which do I pick?" question back in front of the people this asset exists for. **Not a first install** — the bare loader does not bring `POPS/`, `EMBER/`, `neutrino/` or the language files, so PS1 and Neutrino launches still need the package above. For a reproducible build to quote in a bug report, take a pinned folder from the package instead. Best-effort, like the flavour it is copied from: if that build fails the release ships without it. |
 | `RIPTOPL-RA-inceBtion.ELF`, `RIPTOPL-RA-Korium.ELF` | Theme-specific RetroAchievements updates: [inceBtion ELF](https://github.com/NathanNeurotic/Open-PS2-Loader/releases/download/rolling-ra/RIPTOPL-RA-inceBtion.ELF) or [Korium ELF](https://github.com/NathanNeurotic/Open-PS2-Loader/releases/download/rolling-ra/RIPTOPL-RA-Korium.ELF). Rename the selected download to `RIPTOPL-RA.ELF` when replacing `APPS/APP_RIPTOPL-RA/RIPTOPL-RA.ELF`. Full kits install the runtime. |
 | `APP_RIPTOPL.psu`; RA theme saves | Standard app-only save from Rolling. The [RA release](https://github.com/NathanNeurotic/Open-PS2-Loader/releases/tag/rolling-ra) has `APP_RIPTOPL-RA-inceBtion.psu` and `APP_RIPTOPL-RA-Korium.psu`. Both RA saves import into `APP_RIPTOPL-RA`; copy shared folders from the matching full kit separately. |
-| `RIPTOPL-<version>-src.zip` | Source snapshot of the exact built commit — you can rebuild this precise revision later. |
+| `RIPTOPL-src-<version>.zip` | Source snapshot of the exact built commit — you can rebuild this precise revision later. |
 | `RIPTOPL-LANGS-*.zip` | Extra UI language files (`.lng` files and non-Latin fonts not embedded in the ELF). Copy into your OPL folder alongside the ELF. |
 | `RIPTOPL-RetroAchievements-inceBtion-<version>.zip` `RIPTOPL-RetroAchievements-Korium-<version>.zip` | Both full theme kits in [one RA release](https://github.com/NathanNeurotic/Open-PS2-Loader/releases/tag/rolling-ra). Each includes the ready official-toolchain app, ps2dev comparison apps, artwork, PSU, POPS, Ember, pinned ORBIT Neutrino and companion links. Experimental: review the [setup and limits](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/RetroAchievements). |
 | `RIPTOPL-VARIANTS-*.zip` | The full `EXTRA_FEATURES` × `PADEMU` × `DUALSENSE` matrix for the two ps2dev flavours, plus one ready-made DualSense (`DUALSENSE=1`) loader for each available official flavour. |
@@ -313,5 +313,5 @@ See the [shared companion catalogue](https://github.com/NathanNeurotic/Open-PS2-
 
 ---
 
-Source: [releases.html @ 370b99184bcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/370b99184bcbf4e3f6b529f5d6e8fa199677aa48/releases.html).
+Source: [releases.html @ a03fd31aeef6](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a03fd31aeef6aa4fd8fb8503089c2ca90859db47/releases.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/releases.html).

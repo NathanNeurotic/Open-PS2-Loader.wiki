@@ -89,7 +89,7 @@ including those in custom themes. PSBBN Flow uses its fixed layout and animation
 
 | Setting | Options | What it does |
 | --- | --- | --- |
-| **Cover Count** | 3 / 5 | Number of covers shown simultaneously. **3** \= one centre \+ one each side; **5** \= one centre \+ two each side. |
+| **Cover Count** | 3 / 5 | Number of covers shown simultaneously. **3** \= one centre \+ one each side; **5** \= one centre \+ two each side. This is now picked as the **Coverflow (3)** or **Coverflow (5)** entry of [Theme View](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Settings#theme-view) (or with a held L3); it is no longer a row of Coverflow Settings. [Open-PS2-Loader #1167](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/1167). |
 | **Center Scale** | None / Small / Medium / Large | How much the centre cover grows relative to the side covers. **None** \= all covers the same size. |
 | **Animation Speed** | Off / Fast / Normal / Slow | Duration of the slide animation when the selection changes. **Off** \= instant snap (0 ms); **Fast** \= 100 ms; **Normal** \= 200 ms; **Slow** \= 400 ms. |
 | **Dim Side Covers** | On / Off | When on, non-centre covers are drawn darker to focus attention on the selected title. |
@@ -167,5 +167,5 @@ not appear in the Coverflow Settings menu.
 
 ---
 
-Source: [coverflow.html @ 370b99184bcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/370b99184bcbf4e3f6b529f5d6e8fa199677aa48/coverflow.html).
+Source: [coverflow.html @ a03fd31aeef6](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a03fd31aeef6aa4fd8fb8503089c2ca90859db47/coverflow.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/coverflow.html).

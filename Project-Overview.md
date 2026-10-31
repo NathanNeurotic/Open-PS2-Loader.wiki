@@ -2,7 +2,7 @@
 
 **RetroAchievements downloads**
 
-The [single experimental RetroAchievements release](https://github.com/NathanNeurotic/Open-PS2-Loader/releases/tag/rolling-ra) offers both **inceBtion** and **Korium** themes. Choose one complete theme kit. Both use the same RiptOPL source revision and pinned ORBIT runtime. Standard Rolling and Korium downloads contain standard builds only. Installing the other RA theme replaces the same `APP_RIPTOPL-RA` app. See the [RA setup guide and compatibility limits](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/RetroAchievements).
+The [single experimental RetroAchievements release](https://github.com/NathanNeurotic/Open-PS2-Loader/releases/tag/rolling-ra) offers both **inceBtion** and **Korium** themes. Choose one complete theme kit. Both use the same RiptOPL source revision and the pinned [ORBIT Neutrino RA runtime v1.0.2](https://github.com/danielnuld/ps2-launcher/releases/tag/v1.0.2), which replaces upstream Neutrino in the RA kits. Standard Rolling and Korium downloads contain standard builds only. Installing the other RA theme replaces the same `APP_RIPTOPL-RA` app. See the [RA setup guide and compatibility limits](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/RetroAchievements).
 
 ![RiptOPL](https://nathanneurotic.github.io/Open-PS2-Loader/assets/riptopl.png)
 
@@ -80,6 +80,7 @@ A **ps2build C\+\+ edition** is planned in collaboration with
   Ember and uppercase VCDs; UDPBD and UDPFS IMG remain Ember-only; [POPS UDPFS](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games#pops-udpfs) uses Okeanos’s network-only UDPFS Assault driver and also plays `POPS/*.cue` \+ `.bin` games without conversion; APA HDD supports `__.EMBER` and `__.EMBER0`–`9`.
 - **Category settings layout** — organised category pages (Game Sources, General \& System, Network, Interface, Game Launching, PS Emulation Settings, Controller Settings, Audio Settings) instead of one flat list.
 - **[Optional PSBBN Flow view](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Coverflow#psbbn-flow)** — dnunezx's Collection-style perspective fan, with a large focal cover on the right and a diminishing tail on the left. Pick it under Theme View or hold L3; native sources, artwork and launch actions are shared, and R3 remains Favorite. See the guide for build availability.
+- **[In-Game Menu (beta)](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/In-Game-Reset#in-game-menu)** — from [akilluminati47](https://github.com/akilluminati47)'s [RIPPS2](https://github.com/akilluminati47/RIPPS2): the reset combination pauses an OPL-core game under a panel with Resume, live Cheats, Achievements (RetroAchievements builds), Exit Game and Power Off, with a silent pause and the exact picture back on Resume. Off by default under Settings → Game Launching. NOT TESTED on hardware.
 - **[Multi-view themes](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Themes#views)** — one theme can offer List, Coverflow, PSBBN Flow and Grid looks (Grid: covers in rows and columns, [#1097](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/1097)). Pick one under **Settings → Interface → Theme View**, or hold L3 for half a second on the main page. Idea and design: KrahJohlito. [#1092](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/1092); NOT TESTED on hardware.
 - **Fresh-start defaults** — the built-in `<OPL>` theme, a 4:3 menu and Auto video mode. Cover art, notifications and the PS2 logo start on; sound effects, boot sound and music start off. Select Coverflow and 16:9 under Interface if wanted, then apply and save. Storage devices ship off until enabled under Game Sources, with a boot-device exception for finding the loader's own files. Saved settings override these defaults. See [the defaults table](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Installation#opinionated-defaults).
 
@@ -221,5 +222,5 @@ canonical project.
 
 ---
 
-Source: [index.html @ 370b99184bcb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/370b99184bcbf4e3f6b529f5d6e8fa199677aa48/index.html).
+Source: [index.html @ a03fd31aeef6](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a03fd31aeef6aa4fd8fb8503089c2ca90859db47/index.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/index.html).
