@@ -43,7 +43,7 @@ Disconnect the client first, then dismiss the "NBD Server running…" message bo
 
 Stopping the server resets the IOP. Before, USB, iLink, MX4SIO, the exFAT HDD, PC CARD CF, UDPBD, the APA HDD,
 MMCE and UDPFS then stayed unloaded until a reboot. Their modules now load again when their pages are used.
-From RIPPS2 by akilluminati47; NOT TESTED on hardware.
+From [RIPPS2](https://github.com/akilluminati47/RIPPS2) by [akilluminati47](https://github.com/akilluminati47); NOT TESTED on hardware.
 
 **Audio is suspended while the server runs**
 
@@ -206,5 +206,5 @@ The lwNBD source is vendored from [github.com/bignaux/lwNBD](https://github.com/
 
 ---
 
-Source: [nbd.html @ a03fd31aeef6](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a03fd31aeef6aa4fd8fb8503089c2ca90859db47/nbd.html).
+Source: [nbd.html @ e9041bc107ef](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/e9041bc107ef8ea140c6006759567ed23918f1ef/nbd.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/nbd.html).

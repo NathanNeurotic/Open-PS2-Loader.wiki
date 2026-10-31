@@ -1,6 +1,6 @@
 # Learning across PS2 loader projects
 
-Current comparison: [Full ecosystem fork-gap refresh - October 29, 2026](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ffab29ec5091782d5a6f5de2d550051c75eb410d/docs/FORK-GAP-FULL-REFRESH-2026-10-29.md) (301 provenance records; 152 stable families). Source/branch/release evidence and console acceptance are recorded separately.
+Current comparison: [Full ecosystem fork-gap refresh - October 29, 2026](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/8014e8f2c520ac8f145f19e69252b441a7c208f9/docs/FORK-GAP-FULL-REFRESH-2026-10-29.md) (301 provenance records; 152 stable families). Source/branch/release evidence and console acceptance are recorded separately.
 
 RiptOPL and RIPPS2 exchange useful UI and backend work. Preserve attribution and compare the
 actual source and runtime contract before calling a difference a gap. Other projects, including
@@ -8,7 +8,7 @@ LUNA, YAOPL and upstream OPL, can provide equally useful correctness and design 
 
 The [current fork report](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Fork-Feature-Gaps)
 provides pinned revisions, stable record IDs and a deduplicated capability list. The
-[October 29 ecosystem reconciliation](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ffab29ec5091782d5a6f5de2d550051c75eb410d/docs/FORK-GAP-ECOSYSTEM-AUDIT-2026-10-29.md) checks 141 repository identities
+[October 29 ecosystem reconciliation](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/8014e8f2c520ac8f145f19e69252b441a7c208f9/docs/FORK-GAP-ECOSYSTEM-AUDIT-2026-10-29.md) checks 141 repository identities
 (138 canonical repositories), current release metadata and wrapper dependency pins. Its
 292 provenance records include overlap, experiments, tools and intentional alternatives;
 they are not counts of defects or promised ports. Unchanged source findings retain their
@@ -31,8 +31,8 @@ exists. A count of commits includes merges, tests and shared fixes; it is not a 
 
 ## Current reconciliation — October 29
 
-The [current audit](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ffab29ec5091782d5a6f5de2d550051c75eb410d/docs/FORK-GAP-ECOSYSTEM-AUDIT-2026-10-29.md) supersedes availability wording in the
-[October 28 historical status](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ffab29ec5091782d5a6f5de2d550051c75eb410d/docs/FORK-GAP-STATUS-2026-10-28.md). RIPPS2 integration
+The [current audit](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/8014e8f2c520ac8f145f19e69252b441a7c208f9/docs/FORK-GAP-ECOSYSTEM-AUDIT-2026-10-29.md) supersedes availability wording in the
+[October 28 historical status](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/8014e8f2c520ac8f145f19e69252b441a7c208f9/docs/FORK-GAP-STATUS-2026-10-28.md). RIPPS2 integration
 A–H is merged in both editions (RiptOPL #99 / legacy #1084), as are Grid/multi-view
 themes, the YAOPL hardening batch (#142 / #1114), and native OPL UDPBD/UDPFS IMG
 launch support (#153 / #1123). The exact current source baselines and pending PR heads
@@ -45,9 +45,9 @@ handoffs; match mechanisms and merged commits, not unchecked boxes or numbers al
 
 Disc ripping, the CD player and HDD partition changes remain declined local scope.
 The magnified single-pass HD renderer and external-only runtime packaging are
-intentional design alternatives. The withdrawn YAOPL remap is deferred; read-only
-UDPBD requires coordinated capability/write/VMC policy. Preserve akilluminati47,
-belomaxorka, dnunezx, juankyt505, Blayr and other original authors in any future work.
+intentional design alternatives. The withdrawn [YAOPL](https://github.com/yaopl/yaopl) remap is deferred; read-only
+UDPBD requires coordinated capability/write/VMC policy. Preserve [akilluminati47](https://github.com/akilluminati47),
+[belomaxorka](https://github.com/belomaxorka), [dnunezx](https://github.com/dnunezx), juankyt505, Blayr and other original authors in any future work.
 
 ## Historical October 25 candidate triage
 
@@ -81,4 +81,4 @@ updates; its candidate list does not itself implement or validate any port.
 
 ---
 
-Source: [docs/FORK-COLLABORATION.md @ ffab29ec5091](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ffab29ec5091782d5a6f5de2d550051c75eb410d/docs/FORK-COLLABORATION.md).
+Source: [docs/FORK-COLLABORATION.md @ 8014e8f2c520](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/8014e8f2c520ac8f145f19e69252b441a7c208f9/docs/FORK-COLLABORATION.md).

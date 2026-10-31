@@ -194,5 +194,5 @@ First confirm the game files are in the correct folder on the device: `DVD/` for
 
 ---
 
-Source: [getting-started.html @ a03fd31aeef6](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a03fd31aeef6aa4fd8fb8503089c2ca90859db47/getting-started.html).
+Source: [getting-started.html @ e9041bc107ef](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/e9041bc107ef8ea140c6006759567ed23918f1ef/getting-started.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/getting-started.html).

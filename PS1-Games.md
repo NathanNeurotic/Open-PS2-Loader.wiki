@@ -124,7 +124,7 @@ When none of them has it, the launch says **Missing POPSTARTER.ELF** and names t
 
 ## Ember — the second PS1 core
 
-**[Ember](https://github.com/Gageformer/Ember/releases) is created by Gageformer.** It is an independent PlayStation 1
+**[Ember](https://github.com/Gageformer/Ember/releases) is created by [Gageformer](https://github.com/Gageformer).** It is an independent PlayStation 1
 emulator written from scratch for the PS2, bundled unmodified under the **Ember Public Beta Testing Licence**.
 That licence ships in the release package as `EMBER/LICENSE-BETA.txt` and governs the
 build it accompanies; please read it. In short: free to use and to bundle non-commercially, no
@@ -134,7 +134,7 @@ selling, and no modifying or repackaging the build.
 
 The launching is ours and most issues turn out to be on our side. Please raise them on the
 [RiptOPL issue tracker](https://github.com/NathanNeurotic/Open-PS2-Loader/issues) rather
-than with Gageformer.
+than with [Gageformer](https://github.com/Gageformer).
 
 ### Setting Ember up
 
@@ -231,7 +231,7 @@ Before a PS1 launch from USB, MX4SIO, iLink, an exFAT HDD or MMCE, RiptOPL check
   copied, nothing already there is overwritten, and a copy that fails part way is removed.
 - **No full set, or you decline**: RiptOPL names what is missing and asks whether to launch anyway.
 
-From RIPPS2 builds 85, 89 and 115 by akilluminati47. NOT TESTED on hardware.
+From [RIPPS2](https://github.com/akilluminati47/RIPPS2) builds 85, 89 and 115 by [akilluminati47](https://github.com/akilluminati47). NOT TESTED on hardware.
 
 <a name="pops-udpfs"></a>
 
@@ -301,9 +301,9 @@ RetroAchievements support, so RiptOPL offers to delete a RetroAchievements modul
 `POPS/` by an earlier tracked launch. **NOT TESTED** on a real console: gameplay and
 saves have only passed host checks and target builds.
 
-Credit goes to **Okeanos** for BDM-UDPFS Assault, **israpps** for the original BDM Assault,
-**krHACKen** for POPSTARTER, **ps2max32 / rickgaiser** for UDPFS/UDPRDMA, **pcm720** for
-`udpfsd`, **Gageformer**, and the **PS2SDK contributors**. Unmodified upstream instructions,
+Credit goes to **[Okeanos](https://github.com/Okeanos86)** for [BDM-UDPFS Assault](https://github.com/Okeanos86/BDMAssault/releases), **[israpps](https://github.com/israpps)** for the original BDM Assault,
+**[krHACKen](https://www.psx-place.com/members/krhacken.98/)** for [POPSTARTER](https://www.psx-place.com/resources/popstarter.683/), **ps2max32 / [rickgaiser](https://github.com/rickgaiser)** for UDPFS/UDPRDMA, **[pcm720](https://github.com/pcm720)** for
+`udpfsd`, **[Gageformer](https://github.com/Gageformer)**, and the **PS2SDK contributors**. Unmodified upstream instructions,
 license notices and verified hashes accompany the drivers in `POPS/UDPFS-NOTICES/`.
 
 <a name="bdma"></a>
@@ -493,5 +493,5 @@ re-documented here:
 
 ---
 
-Source: [ps1-vcd.html @ a03fd31aeef6](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a03fd31aeef6aa4fd8fb8503089c2ca90859db47/ps1-vcd.html).
+Source: [ps1-vcd.html @ e9041bc107ef](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/e9041bc107ef8ea140c6006759567ed23918f1ef/ps1-vcd.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/ps1-vcd.html).

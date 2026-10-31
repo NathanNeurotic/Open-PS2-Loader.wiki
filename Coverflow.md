@@ -58,7 +58,7 @@ PSBBN Flow is built in to current releases (added by [PR #977](https://github.co
 Builds from before that change list only `<OPL>` and `<Coverflow>` as built-ins. Since [#1092](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/1092) it is a view of `<OPL>`, picked under Theme View, not a separate theme.
 
 Select **Settings → Interface → Theme View → PSBBN Flow** (theme `<OPL>`), apply and save, or hold **L3** for half a second on the main page until it appears.
-The view adapts **dnunezx / darkladark**'s LUNA Collection display from
+The view adapts **dnunezx / [darkladark](https://github.com/dnunezx)**'s [LUNA](https://github.com/dnunezx/LUNA) Collection display from
 [#733](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/733), which #977 supersedes:
 a large focal cover on the right, a diminishing tail of up to six neighbors on the left,
 an outgoing foreground cover, a blue frame/footer and a 25-frame cubic glide.
@@ -167,5 +167,5 @@ not appear in the Coverflow Settings menu.
 
 ---
 
-Source: [coverflow.html @ a03fd31aeef6](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a03fd31aeef6aa4fd8fb8503089c2ca90859db47/coverflow.html).
+Source: [coverflow.html @ e9041bc107ef](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/e9041bc107ef8ea140c6006759567ed23918f1ef/coverflow.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/coverflow.html).

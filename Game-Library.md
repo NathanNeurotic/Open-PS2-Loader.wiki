@@ -3,7 +3,7 @@
 # Game library: All Games, recents, hiding, deleting and art
 
 These library features came from [RIPPS2](https://github.com/akilluminati47/RIPPS2) by
-**akilluminati47** (builds 95 to 118\) and landed in RiptOPL #99 and Open-PS2-Loader #1084 on
+**[akilluminati47](https://github.com/akilluminati47)** (builds 95 to 118\) and landed in [RiptOPL](https://github.com/NathanNeurotic/RiptOPL) #99 and Open-PS2-Loader #1084 on
 2026-10-28. Both editions behave the same way. They have passed host tests only and are
 **NOT TESTED on hardware**.
 
@@ -131,11 +131,11 @@ JPG support adds about 84 KB to the packed ELF.
 
 - [Favorites](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Favorites) for `favourites.bin` and the L3 shelves.
 - [Fresh-start defaults](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Fresh-Start-Defaults) for every setting's starting value.
-- [Fork-gap status](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ffab29ec5091782d5a6f5de2d550051c75eb410d/docs/FORK-GAP-STATUS-2026-10-28.md) for the rest of the RIPPS2 port.
+- [Fork-gap status](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/8014e8f2c520ac8f145f19e69252b441a7c208f9/docs/FORK-GAP-STATUS-2026-10-28.md) for the rest of the RIPPS2 port.
 
 **Detailed reference:** [Game library reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Game-Library-Reference).
 
 ---
 
-Source: [library.html @ a03fd31aeef6](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a03fd31aeef6aa4fd8fb8503089c2ca90859db47/library.html).
+Source: [library.html @ e9041bc107ef](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/e9041bc107ef8ea140c6006759567ed23918f1ef/library.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/library.html).

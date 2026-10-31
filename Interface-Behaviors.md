@@ -69,7 +69,7 @@ See [Unicode Game Titles](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki
 
 These are the button pictures in the hint bar. **Theme** uses the theme's own glyphs, or the set its
 `glyph_set` key names. Each of the other choices replaces the glyphs on every theme. **Built-in** is the
-built-in set. **Standard** and **White** come from RIPPS2 (akilluminati47), drawn from its Adapt and Grunge
+built-in set. **Standard** and **White** come from [RIPPS2](https://github.com/akilluminati47/RIPPS2) ([akilluminati47](https://github.com/akilluminati47)), drawn from its Adapt and Grunge
 themes. The change shows on the next frame and is saved with your settings. Theme authors can find the
 `glyph_set` key and the hint bar keys in the [Theme Engine reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Theme-Engine-Reference#button-hints-and-glyphs).
 
@@ -206,4 +206,4 @@ volume. See [THEME_ENGINE.md](https://github.com/NathanNeurotic/Open-PS2-Loader/
 
 ---
 
-Source: [docs/INTERFACE.md @ ffab29ec5091](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ffab29ec5091782d5a6f5de2d550051c75eb410d/docs/INTERFACE.md).
+Source: [docs/INTERFACE.md @ 8014e8f2c520](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/8014e8f2c520ac8f145f19e69252b441a7c208f9/docs/INTERFACE.md).

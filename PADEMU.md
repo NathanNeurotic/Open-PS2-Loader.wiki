@@ -4,7 +4,7 @@ PADEMU lets a DualShock 3 or DualShock 4 stand in for a PS2 controller. The game
 PS2 pad; PADEMU translates for it. Connect over USB or Bluetooth, on either pad port, with optional vibration
 and multitap emulation.
 
-PADEMU is the work of **belek666** — see [Credits \& Sources](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Credits).
+PADEMU is the work of **[belek666](https://github.com/belek666)** — see [Credits \& Sources](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Credits).
 
 **PADEMU is an OPL-core feature**
 
@@ -96,5 +96,5 @@ Emulation itself is on.
 
 ---
 
-Source: [pademu.html @ a03fd31aeef6](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a03fd31aeef6aa4fd8fb8503089c2ca90859db47/pademu.html).
+Source: [pademu.html @ e9041bc107ef](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/e9041bc107ef8ea140c6006759567ed23918f1ef/pademu.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/pademu.html).

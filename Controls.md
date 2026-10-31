@@ -113,7 +113,7 @@ one control state, not two different bindings.
 A row that cannot be changed right now is drawn at half strength, label included, and a row whose controls
 are all hidden takes no line. A page too long for the screen shows a scroll bar. The **right stick** slides
 the page to look further down without moving the cursor; the D-pad or the first confirm brings the cursor back
-into view. Backing out of a submenu lands on the button that opened it. From RIPPS2 by akilluminati47;
+into view. Backing out of a submenu lands on the button that opened it. From [RIPPS2](https://github.com/akilluminati47/RIPPS2) by [akilluminati47](https://github.com/akilluminati47);
 NOT TESTED on hardware.
 
 <a name="settings-screens"></a>
@@ -255,5 +255,5 @@ This is menu rumble only, and is independent of in-game vibration, which is the 
 
 ---
 
-Source: [controls.html @ a03fd31aeef6](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a03fd31aeef6aa4fd8fb8503089c2ca90859db47/controls.html).
+Source: [controls.html @ e9041bc107ef](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/e9041bc107ef8ea140c6006759567ed23918f1ef/controls.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/controls.html).

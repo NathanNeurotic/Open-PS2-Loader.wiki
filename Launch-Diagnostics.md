@@ -20,7 +20,7 @@ loader build and transport: that makes a useful before/after comparison difficul
 
 | Observation | First checks |
 | --- | --- |
-| Source does not appear | Source Start Mode, selected device/slot and hardware detection; then [setup questions](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ffab29ec5091782d5a6f5de2d550051c75eb410d/docs/SETUP-QUESTIONS.md) |
+| Source does not appear | Source Start Mode, selected device/slot and hardware detection; then [setup questions](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/8014e8f2c520ac8f145f19e69252b441a7c208f9/docs/SETUP-QUESTIONS.md) |
 | Source opens but a game is absent | Folder, filename and supported image format; see [format matrix](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Game-Formats-Reference). Refresh after changes. A listed cached game does not prove the device is present |
 | Immediate return to Browser | Selected core, actual runtime and support-file paths, arguments and complete runtime configuration. Record the error verbatim; an unsupported option or malformed TOML is different from a game compatibility failure |
 | Logo then black/white screen | Compare the same image/core/transport with the last working build; record compatibility modes, VMC, PADEMU, GSM and RA state |
@@ -47,11 +47,11 @@ comparison is more useful than repeatedly recreating cards. For POPStarter and E
 ### MMCE Game ID: waiting for the card
 
 With Game ID on, sd2psXtd starts the card switch a moment after it is asked, so a launch could
-read "not busy" before the switch began and start the game mid-switch (RIPPS2's report: Burnout 3
+read "not busy" before the switch began and start the game mid-switch ([RIPPS2](https://github.com/akilluminati47/RIPPS2)'s report: Burnout 3
 hung). The launch now waits up to 2 seconds to see the card go busy, then shows
 *The MMCE is getting this game's memory card ready (N s)* until it is done, up to 180 seconds.
 **START** launches at once. A failed busy query never counts as ready; three in a row end the wait
-unconfirmed, and the launch goes ahead. Ported from RIPPS2 by akilluminati47. NOT TESTED on
+unconfirmed, and the launch goes ahead. Ported from RIPPS2 by [akilluminati47](https://github.com/akilluminati47). NOT TESTED on
 hardware: it needs an SD2PSX with sd2psXtd firmware.
 
 ## Drive Status and DIAG.TXT
@@ -70,7 +70,7 @@ Drive Status page writes it to `DIAG.TXT` in the settings folder. Attach that fi
 with the steps above. With **Debug** on, an MMCE launch saves `DIAG.TXT` before the game starts
 and again after the Game ID wait, never to a memory card or an MMCE card.
 
-Drive Status and the log are ported from RIPPS2 builds 114 and 115 by akilluminati47. NOT TESTED
+Drive Status and the log are ported from [RIPPS2](https://github.com/akilluminati47/RIPPS2) builds 114 and 115 by [akilluminati47](https://github.com/akilluminati47). NOT TESTED
 on hardware.
 
 ## A useful controlled comparison
@@ -91,12 +91,12 @@ confirms the affected setup, unless the maintainer explicitly decides otherwise.
 
 The [fork-gap report](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Fork-Feature-Gaps)
 tracks source mechanisms, release descriptions, development work and design alternatives.
-RIPPS2's Recent Games, artwork aliases, MMCE Game ID wait, Drive Status and DIAG.TXT were ported
-on 2026-10-28 (Open-PS2-Loader #1084, RiptOPL #99) with credit to akilluminati47; see
+[RIPPS2](https://github.com/akilluminati47/RIPPS2)'s Recent Games, artwork aliases, MMCE Game ID wait, Drive Status and DIAG.TXT were ported
+on 2026-10-28 (Open-PS2-Loader #1084, [RiptOPL](https://github.com/NathanNeurotic/RiptOPL) #99) with credit to [akilluminati47](https://github.com/akilluminati47); see
 [Game library](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Game-Library-Reference) and the sections above. RIPPS2's Trust Cache was not ported.
 See [collaboration review practice](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Fork-Collaboration) for how candidates become small,
 credited changes with appropriate checks.
 
 ---
 
-Source: [docs/LAUNCH-DIAGNOSTICS.md @ ffab29ec5091](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ffab29ec5091782d5a6f5de2d550051c75eb410d/docs/LAUNCH-DIAGNOSTICS.md).
+Source: [docs/LAUNCH-DIAGNOSTICS.md @ 8014e8f2c520](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/8014e8f2c520ac8f145f19e69252b441a7c208f9/docs/LAUNCH-DIAGNOSTICS.md).

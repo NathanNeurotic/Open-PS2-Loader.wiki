@@ -20,7 +20,7 @@ Neutrino's BDM mapper supports multiple extents and shares a 64-fragment budget 
 
 Report card size/path, PS2 model, exact build, device, filesystem, VMC/PADEMU state, error text, and whether the same unchanged file works after restart. An already expanded Custom ELF path from older config save behavior must be re-entered after updating; repeated save/reload should preserve it after #885.
 
-For historical source defects and validation limits, see [the creation/cancellation audit](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ffab29ec5091782d5a6f5de2d550051c75eb410d/docs/VMC-AUDIT-2026-10-08.md). The fixes in [PR #889](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/889) for a semaphore leak and core-aware creation warnings are merged. Console and device-specific validation remains separate from build and host-test results.
+For historical source defects and validation limits, see [the creation/cancellation audit](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/8014e8f2c520ac8f145f19e69252b441a7c208f9/docs/VMC-AUDIT-2026-10-08.md). The fixes in [PR #889](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/889) for a semaphore leak and core-aware creation warnings are merged. Console and device-specific validation remains separate from build and host-test results.
 
 ## New native BDM cards: contiguous reservation
 
@@ -60,7 +60,7 @@ Host tests run genvmc's real request, worker, copy and verify code and the loade
 
 ## Saves on a card
 
-*(From RIPPS2 builds 98 to 115, akilluminati47. NOT TESTED on hardware yet.)*
+*(From [RIPPS2](https://github.com/akilluminati47/RIPPS2) builds 98 to 115, [akilluminati47](https://github.com/akilluminati47). NOT TESTED on hardware yet.)*
 
 The per-game VMC dialog has a **Saves** button for a card that exists. It opens a page that treats the card like a
 folder:
@@ -107,4 +107,4 @@ console validation remains pending.
 
 ---
 
-Source: [docs/VMC.md @ ffab29ec5091](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ffab29ec5091782d5a6f5de2d550051c75eb410d/docs/VMC.md).
+Source: [docs/VMC.md @ 8014e8f2c520](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/8014e8f2c520ac8f145f19e69252b441a7c208f9/docs/VMC.md).

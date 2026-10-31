@@ -122,7 +122,7 @@ With
 **Settings → Game Sources → All Games List** on, this page lists every game of every started device,
 not just the starred ones, and L3 cycles All, PS2, PS1, Apps, Favorites and Recent. R3 still stars and
 unstars rows in place. See [Game Library](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Game-Library) for All Games, Recent, Sort Games,
-Random Game, Hide Game and Delete. From RIPPS2 by akilluminati47; NOT TESTED on hardware.
+Random Game, Hide Game and Delete. From [RIPPS2](https://github.com/akilluminati47/RIPPS2) by [akilluminati47](https://github.com/akilluminati47); NOT TESTED on hardware.
 
 The mixed view keeps each row's real behavior: PS1 rows open PS1 options and launch through their
 own core; ELF rows use the app path; PS2 rows retain normal game options. All four stops remain
@@ -192,5 +192,5 @@ because the launch path proxies to the source device entry with all its settings
 
 ---
 
-Source: [favourites.html @ a03fd31aeef6](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a03fd31aeef6aa4fd8fb8503089c2ca90859db47/favourites.html).
+Source: [favourites.html @ e9041bc107ef](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/e9041bc107ef8ea140c6006759567ed23918f1ef/favourites.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/favourites.html).

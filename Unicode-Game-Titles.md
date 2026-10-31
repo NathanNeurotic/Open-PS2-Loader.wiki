@@ -90,5 +90,5 @@ Source reference: [full documentation](https://github.com/NathanNeurotic/Open-PS
 
 ---
 
-Source: [unicode-titles.html @ a03fd31aeef6](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a03fd31aeef6aa4fd8fb8503089c2ca90859db47/unicode-titles.html).
+Source: [unicode-titles.html @ e9041bc107ef](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/e9041bc107ef8ea140c6006759567ed23918f1ef/unicode-titles.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/unicode-titles.html).

@@ -168,7 +168,7 @@ step on BDM and PFS; **the rebuild has NOT been run on hardware.** See the
 ## Saves on a card
 
 The per-game VMC dialog has a **Saves** button for a card that exists. It opens a page that treats the
-card like a folder. From RIPPS2 builds 98 to 115 by akilluminati47; NOT TESTED on hardware.
+card like a folder. From [RIPPS2](https://github.com/akilluminati47/RIPPS2) builds 98 to 115 by [akilluminati47](https://github.com/akilluminati47); NOT TESTED on hardware.
 
 - **On the card** lists the saves by their titles, read from each save's `icon.sys`; **Free**
   shows the card's free space.
@@ -250,5 +250,5 @@ Yes. Because the Name field is free-form, you can type the same filename for mul
 
 ---
 
-Source: [vmc.html @ a03fd31aeef6](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a03fd31aeef6aa4fd8fb8503089c2ca90859db47/vmc.html).
+Source: [vmc.html @ e9041bc107ef](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/e9041bc107ef8ea140c6006759567ed23918f1ef/vmc.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/vmc.html).

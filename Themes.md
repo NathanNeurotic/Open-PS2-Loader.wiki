@@ -155,7 +155,7 @@ One `conf_theme.cfg` can describe several **views** of the main and info pages: 
 `coverflow`, `psbbn` and `grid`. The user picks a view
 under **Settings → Interface → [Theme View](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Settings#theme-view)**, or holds **L3** for half a second on the
 main page to switch to the next view the theme offers (a tap on L3 still cycles the library view). Idea and design:
-KrahJohlito. Added in [#1092](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/1092); NOT TESTED on hardware.
+[KrahJohlito](https://github.com/KrahJohlito). Added in [#1092](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/1092); NOT TESTED on hardware.
 
 The unprefixed blocks are the **base**. A block named `<view>.<block>` replaces that block in that
 view only, and every block a view does not declare is inherited from the base:
@@ -214,7 +214,7 @@ A theme without `views=` offers all four views, even when it only describes one.
 theme does not declare, it is built from the theme's own layout. The background, colours, fonts, menu icons, hints, text and
 the whole info page stay the theme's. Only the **presenter** is swapped, for the one in the built-in `<OPL>`
 theme's file for that view (`misc/theme_coverflow.cfg`, `misc/theme_psbbn_flow.cfg`,
-`misc/theme_grid.cfg`, or `misc/conf_theme_OPL.cfg` for List). Design: KrahJohlito. Added in
+`misc/theme_grid.cfg`, or `misc/conf_theme_OPL.cfg` for List). Design: [KrahJohlito](https://github.com/KrahJohlito). Added in
 [Open-PS2-Loader #1154](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/1154); NOT TESTED on hardware or with community themes.
 
 - In each of `main`, `appsMain`, `vcdMain`, `favsMain`, `favsVcdMain` and
@@ -232,7 +232,7 @@ theme's file for that view (`misc/theme_coverflow.cfg`, `misc/theme_psbbn_flow.c
 ### SD and HD layouts (`_sd` / `_hd`) — *this fork*
 
 One `conf_theme.cfg` can carry a 4:3 layout and a 16:9 layout, so a theme no longer needs separate SD and
-HD/widescreen packages. Ideas: KrahJohlito (uOPL/wOPL's `wsX` key) and Berion (`_sd`/`_hd`
+HD/widescreen packages. Ideas: [KrahJohlito](https://github.com/KrahJohlito) (uOPL/wOPL's `wsX` key) and [Berion](https://www.psx-place.com/members/berion.1431) (`_sd`/`_hd`
 suffixes that fall back to the plain key). Added in [Open-PS2-Loader #1152](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/1152); NOT TESTED on hardware.
 
 Add `_hd` to **any** key for the value used while **Settings → Interface → Widescreen** is on, or
@@ -328,7 +328,7 @@ all, since font loading is skipped for buffer-loaded built-in themes).
 
 ### Button hints and glyphs
 
-These keys come from RIPPS2 (akilluminati47, build 90). A theme that sets none of them draws the hint bar
+These keys come from [RIPPS2](https://github.com/akilluminati47/RIPPS2) ([akilluminati47](https://github.com/akilluminati47), build 90). A theme that sets none of them draws the hint bar
 exactly as before. NOT TESTED on hardware.
 
 | Key | Value | Meaning |
@@ -805,7 +805,7 @@ main2:
 ```
 
 The built-in configuration adds device text, hints, a loading icon and an info-page layout.
-See [`misc/theme_psbbn_flow.cfg`](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ffab29ec5091782d5a6f5de2d550051c75eb410d/misc/theme_psbbn_flow.cfg) for the full example.
+See [`misc/theme_psbbn_flow.cfg`](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/8014e8f2c520ac8f145f19e69252b441a7c208f9/misc/theme_psbbn_flow.cfg) for the full example.
 
 <a name="grid"></a>
 
@@ -826,8 +826,8 @@ Right, Cross or Circle go back to the covers. Hold the right stick to one side f
 over to its back cover (`COV2`), the way the stick leans; it stays turned until the stick turns it home.
 *Settings → Interface → Coverflow Settings → Grid Layout* swaps the theme's shape for 4 × 2, 5 × 2, 3 × 2 Large or
 6 × 3 Compact (6 × 2, 7 × 2, 5 × 2 and 8 × 3 on a 16:9 picture), and *Dim Side Covers* there makes the vignette full
-strength. Idea: KrahJohlito (multi-view themes); the pages, slide, selection, vignette, case flip, sidebar, tiles and layouts
-follow RIPPS2's grid (akilluminati47).
+strength. Idea: [KrahJohlito](https://github.com/KrahJohlito) (multi-view themes); the pages, slide, selection, vignette, case flip, sidebar, tiles and layouts
+follow [RIPPS2](https://github.com/akilluminati47/RIPPS2)'s grid ([akilluminati47](https://github.com/akilluminati47)).
 Added in [#1097](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/1097); NOT TESTED on hardware. Sidebar, slide, flip, vignette, tiles and Grid Layout: [Open-PS2-Loader #1164](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/1164); NOT TESTED on hardware.
 
 | Property | Grid behaviour |
@@ -1242,5 +1242,5 @@ This resolves the directory spelling, not every filename's case. Match the game 
 
 ---
 
-Source: [themes.html @ a03fd31aeef6](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a03fd31aeef6aa4fd8fb8503089c2ca90859db47/themes.html).
+Source: [themes.html @ e9041bc107ef](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/e9041bc107ef8ea140c6006759567ed23918f1ef/themes.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/themes.html).

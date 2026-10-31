@@ -128,7 +128,7 @@ Two different things are called "language" in RiptOPL:
 
 ## Arabic, Persian, CJK, Thai and Lao text
 
-Ported from RIPPS2 build 104 by akilluminati47. NOT TESTED on hardware.
+Ported from [RIPPS2](https://github.com/akilluminati47/RIPPS2) build 104 by [akilluminati47](https://github.com/akilluminati47). NOT TESTED on hardware.
 
 - **Arabic and Persian** letters are joined into their connected forms (lam-alef as one letter), and each
   line is laid out right to left. Latin words and numbers keep their own order, and brackets are turned round.
@@ -178,5 +178,5 @@ download the language pack that goes with your build.
 
 ---
 
-Source: [languages.html @ a03fd31aeef6](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/a03fd31aeef6aa4fd8fb8503089c2ca90859db47/languages.html).
+Source: [languages.html @ e9041bc107ef](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/e9041bc107ef8ea140c6006759567ed23918f1ef/languages.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/languages.html).
