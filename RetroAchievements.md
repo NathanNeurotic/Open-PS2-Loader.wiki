@@ -409,7 +409,7 @@ code: they fix bugs every flavour has, so every flavour embeds them. PR CI also 
 
 Both are ps2sdk sources vendored with a marked change, the way `modules/network/ps2ips` already is,
 and both are selected by `USBD_MINI_IRX` / `SMBMAN_IRX` at the top of the Makefile. Both began in this
-flavour; every flavour now embeds both. [Notes for ps2sdk](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/8014e8f2c520ac8f145f19e69252b441a7c208f9/docs/PS2SDK-NOTES.md) lists the ps2sdk side of
+flavour; every flavour now embeds both. [Notes for ps2sdk](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1bd756d3e55a7cfefb08590e0bd62e83b0a62296/docs/PS2SDK-NOTES.md) lists the ps2sdk side of
 both, and of every other SDK module the fork replaces.
 
 | Module | Why | Diff from ps2sdk |
@@ -603,5 +603,5 @@ report. A permanently failing driver still needs a new refresh/device event.
 
 ---
 
-Source: [retroachievements.html @ e9041bc107ef](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/e9041bc107ef8ea140c6006759567ed23918f1ef/retroachievements.html).
+Source: [retroachievements.html @ 365e4de49300](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/365e4de49300d999e8d031dee920555205007f12/retroachievements.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/retroachievements.html).

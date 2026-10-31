@@ -168,15 +168,18 @@ step on BDM and PFS; **the rebuild has NOT been run on hardware.** See the
 ## Saves on a card
 
 The per-game VMC dialog has a **Saves** button for a card that exists. It opens a page that treats the
-card like a folder. From [RIPPS2](https://github.com/akilluminati47/RIPPS2) builds 98 to 115 by [akilluminati47](https://github.com/akilluminati47); NOT TESTED on hardware.
+card like a folder. From [RIPPS2](https://github.com/akilluminati47/RIPPS2) builds 51 and 98 to 115 by [akilluminati47](https://github.com/akilluminati47); NOT TESTED on hardware. To copy saves between real memory cards and other drives, see [File Manager](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/File-Manager).
 
 - **On the card** lists the saves by their titles, read from each save's `icon.sys`; **Free**
   shows the card's free space.
-- **In the folder** lists the save folders in `SAVES/`, beside the card (for example
-  `mass0:/VMC/SAVES/`).
-- **Copy out** copies the picked save into `SAVES/<save folder>/`. **Copy in** copies a
-  folder from `SAVES/` onto the card as a new save; one that does not fit is refused before anything is
-  written. Neither ever overwrites a save or folder of the same name.
+- **In the folder** lists the save folders and `.psu` files in `SAVES/`, beside the card (for example
+  `mass0:/VMC/SAVES/`). A `.psu` is listed by the save inside it, with **(PSU)** after its title.
+- **Copy out** copies the picked save into `SAVES/<save folder>/`. **Copy out as PSU**
+  copies it into one file, `SAVES/<save folder>.psu`, the single-file save uLaunchELF, EMS and Apollo
+  read and write; it is written to a `.tmp` file first and renamed only once whole. **Copy in** copies a
+  folder or `.psu` from `SAVES/` onto the card as a new save; one that does not fit is refused before
+  anything is written, and so is a `.psu` that is cut short, names a file twice or uses a name a card cannot
+  hold. None of them ever overwrites a save, folder or `.psu` of the same name.
 - **Delete** removes the picked save from the card after you confirm it.
 
 `SAVES/` is shared by every card in that `VMC` folder, so this is also how a save moves
@@ -250,5 +253,5 @@ Yes. Because the Name field is free-form, you can type the same filename for mul
 
 ---
 
-Source: [vmc.html @ e9041bc107ef](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/e9041bc107ef8ea140c6006759567ed23918f1ef/vmc.html).
+Source: [vmc.html @ 365e4de49300](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/365e4de49300d999e8d031dee920555205007f12/vmc.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/vmc.html).

@@ -26,7 +26,7 @@ loader build and transport: that makes a useful before/after comparison difficul
 
 | Observation | First checks |
 | --- | --- |
-| Source does not appear | Source Start Mode, selected device/slot and hardware detection; then [setup questions](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/8014e8f2c520ac8f145f19e69252b441a7c208f9/docs/SETUP-QUESTIONS.md) |
+| Source does not appear | Source Start Mode, selected device/slot and hardware detection; then [setup questions](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1bd756d3e55a7cfefb08590e0bd62e83b0a62296/docs/SETUP-QUESTIONS.md) |
 | Source opens but a game is absent | Folder, filename and supported image format; see [format matrix](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Game-Formats-Reference). Refresh after changes. A listed cached game does not prove the device is present |
 | Immediate return to Browser | Selected core, actual runtime and support-file paths, arguments and complete runtime configuration. Record the error verbatim; an unsupported option or malformed TOML is different from a game compatibility failure |
 | Logo then black/white screen | Compare the same image/core/transport with the last working build; record compatibility modes, VMC, PADEMU, GSM and RA state |
@@ -115,5 +115,5 @@ credited changes with appropriate checks.
 
 ---
 
-Source: [launch-diagnostics.html @ e9041bc107ef](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/e9041bc107ef8ea140c6006759567ed23918f1ef/launch-diagnostics.html).
+Source: [launch-diagnostics.html @ 365e4de49300](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/365e4de49300d999e8d031dee920555205007f12/launch-diagnostics.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/launch-diagnostics.html).

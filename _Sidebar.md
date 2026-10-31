@@ -26,6 +26,7 @@
 - [PS1: POPStarter and Ember](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PS1-Games)
 - [Per-game settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Per-Game-Settings)
 - [Virtual memory cards](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Virtual-Memory-Cards)
+- [File Manager](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/File-Manager)
 - [GSM video modes](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/GSM)
 - [In-game reset](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/In-Game-Reset)
 - [Cheats](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Cheats)
