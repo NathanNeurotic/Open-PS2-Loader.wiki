@@ -213,4 +213,4 @@ volume. See [THEME_ENGINE.md](https://github.com/NathanNeurotic/Open-PS2-Loader/
 
 ---
 
-Source: [docs/INTERFACE.md @ 1bd756d3e55a](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1bd756d3e55a7cfefb08590e0bd62e83b0a62296/docs/INTERFACE.md).
+Source: [docs/INTERFACE.md @ ef3c80267c48](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ef3c80267c48fb3b5c908ad680b6ce05cc50df0e/docs/INTERFACE.md).
