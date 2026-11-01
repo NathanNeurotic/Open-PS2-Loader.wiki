@@ -1,52 +1,52 @@
 # Rolling release reference
 
-Read [the current wiki guide](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Releases) or [the complete source reference](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/619dad2cd56a8561edb945aa1d476e6afd7e440a/ROLLING_RELEASE.md).
+Read [the current wiki guide](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Releases) or [the complete source reference](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/8e0a2761accfef19c30f6399d91a72500f7ddff0/ROLLING_RELEASE.md).
 
 This page keeps older wiki links working. Detailed source sections are indexed below instead of duplicating a guide that can drift from its website version.
 
 <a name="auto-loading-global-settings-545-pending-hardware-validation"></a>
 
-- [auto loading global settings 545 pending hardware validation](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/619dad2cd56a8561edb945aa1d476e6afd7e440a/ROLLING_RELEASE.md#auto-loading-global-settings-545-pending-hardware-validation)
+- [auto loading global settings 545 pending hardware validation](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/8e0a2761accfef19c30f6399d91a72500f7ddff0/ROLLING_RELEASE.md#auto-loading-global-settings-545-pending-hardware-validation)
 
 <a name="dedicated-retroachievements-release"></a>
 
-- [dedicated retroachievements release](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/619dad2cd56a8561edb945aa1d476e6afd7e440a/ROLLING_RELEASE.md#dedicated-retroachievements-release)
+- [dedicated retroachievements release](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/8e0a2761accfef19c30f6399d91a72500f7ddff0/ROLLING_RELEASE.md#dedicated-retroachievements-release)
 
 <a name="how-it-updates"></a>
 
-- [how it updates](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/619dad2cd56a8561edb945aa1d476e6afd7e440a/ROLLING_RELEASE.md#how-it-updates)
+- [how it updates](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/8e0a2761accfef19c30f6399d91a72500f7ddff0/ROLLING_RELEASE.md#how-it-updates)
 
 <a name="not-a-stable-release"></a>
 
-- [not a stable release](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/619dad2cd56a8561edb945aa1d476e6afd7e440a/ROLLING_RELEASE.md#not-a-stable-release)
+- [not a stable release](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/8e0a2761accfef19c30f6399d91a72500f7ddff0/ROLLING_RELEASE.md#not-a-stable-release)
 
 <a name="one-pipeline-two-channels"></a>
 
-- [one pipeline two channels](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/619dad2cd56a8561edb945aa1d476e6afd7e440a/ROLLING_RELEASE.md#one-pipeline-two-channels)
+- [one pipeline two channels](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/8e0a2761accfef19c30f6399d91a72500f7ddff0/ROLLING_RELEASE.md#one-pipeline-two-channels)
 
 <a name="pull-the-latest-build"></a>
 
-- [pull the latest build](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/619dad2cd56a8561edb945aa1d476e6afd7e440a/ROLLING_RELEASE.md#pull-the-latest-build)
+- [pull the latest build](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/8e0a2761accfef19c30f6399d91a72500f7ddff0/ROLLING_RELEASE.md#pull-the-latest-build)
 
 <a name="reading-the-build-version"></a>
 
-- [reading the build version](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/619dad2cd56a8561edb945aa1d476e6afd7e440a/ROLLING_RELEASE.md#reading-the-build-version)
+- [reading the build version](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/8e0a2761accfef19c30f6399d91a72500f7ddff0/ROLLING_RELEASE.md#reading-the-build-version)
 
 <a name="rolling-release"></a>
 
-- [rolling release](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/619dad2cd56a8561edb945aa1d476e6afd7e440a/ROLLING_RELEASE.md#rolling-release)
+- [rolling release](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/8e0a2761accfef19c30f6399d91a72500f7ddff0/ROLLING_RELEASE.md#rolling-release)
 
 <a name="what-the-rolling-release-contains"></a>
 
-- [what the rolling release contains](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/619dad2cd56a8561edb945aa1d476e6afd7e440a/ROLLING_RELEASE.md#what-the-rolling-release-contains)
+- [what the rolling release contains](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/8e0a2761accfef19c30f6399d91a72500f7ddff0/ROLLING_RELEASE.md#what-the-rolling-release-contains)
 
 <a name="which-build-should-i-use"></a>
 
-- [which build should i use](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/619dad2cd56a8561edb945aa1d476e6afd7e440a/ROLLING_RELEASE.md#which-build-should-i-use)
+- [which build should i use](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/8e0a2761accfef19c30f6399d91a72500f7ddff0/ROLLING_RELEASE.md#which-build-should-i-use)
 
 
 **Related guide:** [Releases](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Releases).
 
 ---
 
-Source: [ROLLING_RELEASE.md @ 619dad2cd56a](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/619dad2cd56a8561edb945aa1d476e6afd7e440a/ROLLING_RELEASE.md).
+Source: [ROLLING_RELEASE.md @ 8e0a2761accf](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/8e0a2761accfef19c30f6399d91a72500f7ddff0/ROLLING_RELEASE.md).
