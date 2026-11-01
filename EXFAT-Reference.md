@@ -1,42 +1,42 @@
 # exFAT and APA-Jail reference
 
-Read [the current wiki guide](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Internal-HDD) or [the complete source reference](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/404ba57710135f38bf4ed0f4c30c0e81f4e0b89a/docs/EXFAT.md).
+Read [the current wiki guide](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Internal-HDD) or [the complete source reference](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/85d9ab0a0d0470041d3e1a5390b6c90666c8fdb4/docs/EXFAT.md).
 
 This page keeps older wiki links working. Detailed source sections are indexed below instead of duplicating a guide that can drift from its website version.
 
 <a name="apa-jail-apapfs-and-exfat-on-the-same-disk"></a>
 
-- [apa jail apapfs and exfat on the same disk](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/404ba57710135f38bf4ed0f4c30c0e81f4e0b89a/docs/EXFAT.md#apa-jail-apapfs-and-exfat-on-the-same-disk)
+- [apa jail apapfs and exfat on the same disk](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/85d9ab0a0d0470041d3e1a5390b6c90666c8fdb4/docs/EXFAT.md#apa-jail-apapfs-and-exfat-on-the-same-disk)
 
 <a name="benefits-and-limitations"></a>
 
-- [benefits and limitations](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/404ba57710135f38bf4ed0f4c30c0e81f4e0b89a/docs/EXFAT.md#benefits-and-limitations)
+- [benefits and limitations](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/85d9ab0a0d0470041d3e1a5390b6c90666c8fdb4/docs/EXFAT.md#benefits-and-limitations)
 
 <a name="choose-the-layout"></a>
 
-- [choose the layout](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/404ba57710135f38bf4ed0f4c30c0e81f4e0b89a/docs/EXFAT.md#choose-the-layout)
+- [choose the layout](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/85d9ab0a0d0470041d3e1a5390b6c90666c8fdb4/docs/EXFAT.md#choose-the-layout)
 
 <a name="exfat-storage-setup-benefits-and-limits"></a>
 
-- [exfat storage setup benefits and limits](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/404ba57710135f38bf4ed0f4c30c0e81f4e0b89a/docs/EXFAT.md#exfat-storage-setup-benefits-and-limits)
+- [exfat storage setup benefits and limits](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/85d9ab0a0d0470041d3e1a5390b6c90666c8fdb4/docs/EXFAT.md#exfat-storage-setup-benefits-and-limits)
 
 <a name="games-and-settings-on-apa-jail"></a>
 
-- [games and settings on apa jail](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/404ba57710135f38bf4ed0f4c30c0e81f4e0b89a/docs/EXFAT.md#games-and-settings-on-apa-jail)
+- [games and settings on apa jail](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/85d9ab0a0d0470041d3e1a5390b6c90666c8fdb4/docs/EXFAT.md#games-and-settings-on-apa-jail)
 
 <a name="hdd-detected-but-games-missing"></a>
 
-- [hdd detected but games missing](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/404ba57710135f38bf4ed0f4c30c0e81f4e0b89a/docs/EXFAT.md#hdd-detected-but-games-missing)
+- [hdd detected but games missing](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/85d9ab0a0d0470041d3e1a5390b6c90666c8fdb4/docs/EXFAT.md#hdd-detected-but-games-missing)
 
 <a name="safety-and-troubleshooting"></a>
 
-- [safety and troubleshooting](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/404ba57710135f38bf4ed0f4c30c0e81f4e0b89a/docs/EXFAT.md#safety-and-troubleshooting)
+- [safety and troubleshooting](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/85d9ab0a0d0470041d3e1a5390b6c90666c8fdb4/docs/EXFAT.md#safety-and-troubleshooting)
 
 <a name="set-up-an-internal-exfat-hdd"></a>
 
-- [set up an internal exfat hdd](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/404ba57710135f38bf4ed0f4c30c0e81f4e0b89a/docs/EXFAT.md#set-up-an-internal-exfat-hdd)
+- [set up an internal exfat hdd](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/85d9ab0a0d0470041d3e1a5390b6c90666c8fdb4/docs/EXFAT.md#set-up-an-internal-exfat-hdd)
 
 
 ---
 
-Source: [docs/EXFAT.md @ 404ba5771013](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/404ba57710135f38bf4ed0f4c30c0e81f4e0b89a/docs/EXFAT.md).
+Source: [docs/EXFAT.md @ 85d9ab0a0d04](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/85d9ab0a0d0470041d3e1a5390b6c90666c8fdb4/docs/EXFAT.md).
