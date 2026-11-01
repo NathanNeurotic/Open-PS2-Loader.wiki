@@ -1,28 +1,28 @@
 # MX4SIO launch reference
 
-Read [the current wiki guide](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/USB-MX4SIO-and-iLink) or [the complete source reference](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fe9d49a951c705f06be63df1f3bc758d942b2850/docs/MX4SIO.md).
+Read [the current wiki guide](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/USB-MX4SIO-and-iLink) or [the complete source reference](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/5e652df0c619c082e985e9c762f0a7e1565aad9e/docs/MX4SIO.md).
 
 This page keeps older wiki links working. Detailed source sections are indexed below instead of duplicating a guide that can drift from its website version.
 
 <a name="mx4sio-game-launch-module-contract"></a>
 
-- [mx4sio game launch module contract](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fe9d49a951c705f06be63df1f3bc758d942b2850/docs/MX4SIO.md#mx4sio-game-launch-module-contract)
+- [mx4sio game launch module contract](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/5e652df0c619c082e985e9c762f0a7e1565aad9e/docs/MX4SIO.md#mx4sio-game-launch-module-contract)
 
 <a name="required-implementation"></a>
 
-- [required implementation](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fe9d49a951c705f06be63df1f3bc758d942b2850/docs/MX4SIO.md#required-implementation)
+- [required implementation](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/5e652df0c619c082e985e9c762f0a7e1565aad9e/docs/MX4SIO.md#required-implementation)
 
 <a name="verification-boundary"></a>
 
-- [verification boundary](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fe9d49a951c705f06be63df1f3bc758d942b2850/docs/MX4SIO.md#verification-boundary)
+- [verification boundary](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/5e652df0c619c082e985e9c762f0a7e1565aad9e/docs/MX4SIO.md#verification-boundary)
 
 <a name="why-launches-regressed"></a>
 
-- [why launches regressed](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fe9d49a951c705f06be63df1f3bc758d942b2850/docs/MX4SIO.md#why-launches-regressed)
+- [why launches regressed](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/5e652df0c619c082e985e9c762f0a7e1565aad9e/docs/MX4SIO.md#why-launches-regressed)
 
 
 **Related guide:** [USB MX4SIO and iLink](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/USB-MX4SIO-and-iLink).
 
 ---
 
-Source: [docs/MX4SIO.md @ fe9d49a951c7](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fe9d49a951c705f06be63df1f3bc758d942b2850/docs/MX4SIO.md).
+Source: [docs/MX4SIO.md @ 5e652df0c619](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/5e652df0c619c082e985e9c762f0a7e1565aad9e/docs/MX4SIO.md).

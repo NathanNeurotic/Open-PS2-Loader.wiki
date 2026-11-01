@@ -313,5 +313,5 @@ See the [shared companion catalogue](https://github.com/NathanNeurotic/Open-PS2-
 
 ---
 
-Source: [releases.html @ ac7a177e9520](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ac7a177e9520308e2e6ed3302007efe6ba688037/releases.html).
+Source: [releases.html @ 8d61783b9581](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/8d61783b9581383f7fc2bbd1a614fec604bde1f1/releases.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/releases.html).

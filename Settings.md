@@ -235,7 +235,7 @@ hidden.
 | --- | --- | --- |
 | Protocol | SMB / UDPFS / UDPBD / HTTP | Also shown, indented under Network Connectivity, on [Game Sources](#game-sources); it is one setting. Only one protocol can own the network adapter in a session. First activation can start live; changing an already loaded protocol needs a restart. UDPFS and UDPBD need a static PS2 IP. See [Network Boot](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot) and [HTTP](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/HTTP). |
 | Access | Files / IMG | *Files* serves loose ISOs from a folder (`-bsd=udpfs`); *IMG* serves a disk image as a block device (`-bsd=udpfsbd`). Only UDPFS lets you choose: SMB and HTTP lock it to *Files*, UDPBD to *IMG*. |
-| SMB Version | SMBv1 | The SMB dialect. This edition speaks *SMBv1* only, for browsing and in game, so the row shows SMBv1 and stays greyed until the SMB2 driver is re-added. Neutrino's experimental SMB path uses SMB 3.0 instead. See [SMB Version](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/SMB#smb-version). |
+| SMB Version | SMBv1 / SMB2 | Which SMB dialect OPL's core speaks, for browsing and in game. *SMBv1* is the default; *SMB2* means SMB 2.0.2 or 2.1. Greyed unless *Protocol* is SMB, but the value is kept. Changing it while an SMB driver is loaded offers a restart. Neutrino's experimental SMB path uses SMB 3.0 instead. See [SMB Version](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/SMB#smb-version). |
 | Advanced Options | Off / On | Makes *Ethernet Link Mode* and the SMB *Port* editable. On by default in RiptOPL. |
 | Ethernet Link Mode | Auto / 100Mbit Full-duplex / 100Mbit Half-duplex / 10Mbit Full-duplex / 10Mbit Half-duplex | Forces a link speed and duplex. *Auto* negotiates. |
 | IP Address Type | Static / DHCP | How the PS2 gets its address. **UDPBD and UDPFS require Static**: they do not use the SMB stack, so DHCP is never resolved for them. While either is the Protocol, this row is locked to Static with the address fields enabled; your DHCP choice is kept as the SMB/HTTP preference and comes back when you switch protocol. |
@@ -556,5 +556,5 @@ of core. See [Per-game Settings](https://github.com/NathanNeurotic/Open-PS2-Load
 
 ---
 
-Source: [settings.html @ ac7a177e9520](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ac7a177e9520308e2e6ed3302007efe6ba688037/settings.html).
+Source: [settings.html @ 8d61783b9581](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/8d61783b9581383f7fc2bbd1a614fec604bde1f1/settings.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/settings.html).
