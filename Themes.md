@@ -835,7 +835,7 @@ main2:
 ```
 
 The built-in configuration adds device text, hints, a loading icon and an info-page layout.
-See [`misc/theme_psbbn_flow.cfg`](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/b2d6b3b1737572454f58cd57554149fd87dc0b49/misc/theme_psbbn_flow.cfg) for the full example.
+See [`misc/theme_psbbn_flow.cfg`](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fe9d49a951c705f06be63df1f3bc758d942b2850/misc/theme_psbbn_flow.cfg) for the full example.
 
 <a name="grid"></a>
 

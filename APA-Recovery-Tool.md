@@ -67,4 +67,4 @@ Image-file operation has been tested on Linux and Windows. Raw-device access (`\
 
 ---
 
-Source: [pc/apa-recovery/README.md @ b2d6b3b17375](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/b2d6b3b1737572454f58cd57554149fd87dc0b49/pc/apa-recovery/README.md).
+Source: [pc/apa-recovery/README.md @ fe9d49a951c7](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/fe9d49a951c705f06be63df1f3bc758d942b2850/pc/apa-recovery/README.md).
