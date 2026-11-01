@@ -252,5 +252,5 @@ is SBP-2 compliant.
 
 ---
 
-Source: [usb.html @ 365e4de49300](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/365e4de49300d999e8d031dee920555205007f12/usb.html).
+Source: [usb.html @ 500020abf594](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/500020abf5945fa94c9cb90484afbd9e0d5839bb/usb.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/usb.html).

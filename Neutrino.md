@@ -94,7 +94,7 @@ Save. The selection is written as `$CoreLoader` in that game's `.cfg` file.
 | Internal HDD (APA partition → HDL) | Yes |
 | MMCE (SD2PSX / MemCard PRO2) | Yes |
 | UDPBD / UDPFS (network block device) | Yes — the default. UDPBD and UDPFS (Files and IMG) can also run on `<OPL>` per game (see [Network Boot](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Network-Boot#neutrino-only)). Both work on a real PS2; the UDPBD test (2026-09-26) used every Neutrino setting at its default. |
-| SMB / Ethernet | No — falls back to `<OPL>` |
+| SMB / Ethernet | Yes, with the latest complete Neutrino nightly ([SMB backend merged 2026-10-31](https://github.com/ps2max32/neutrino/pull/236)). **Default** follows the global Loader Core; per-game Neutrino / \<OPL\> choices override it. Uses SMB 3.0 on TCP 445, one plain ISO, no VMC on the share. Unsupported setups warn and fall back to \<OPL\>. Keep Neutrino on a local device. The RA kit's pinned ORBIT runtime needs its own SMB update. [Setup and limits](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Neutrino-Reference#smb-through-neutrino-experimental). **Not tested on hardware.** |
 | USB Extreme split images (`.ul`) | No — falls back to `<OPL>` |
 | Compressed ISO (`.zso`) | No — falls back to `<OPL>` |
 
@@ -332,5 +332,5 @@ If manual selection works but automatic lookup fails, report the exact loader re
 
 ---
 
-Source: [neutrino.html @ 365e4de49300](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/365e4de49300d999e8d031dee920555205007f12/neutrino.html).
+Source: [neutrino.html @ 500020abf594](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/500020abf5945fa94c9cb90484afbd9e0d5839bb/neutrino.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/neutrino.html).
