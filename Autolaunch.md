@@ -172,4 +172,4 @@ host-test evidence, without physical-console timing confirmation.
 
 ---
 
-Source: [docs/AUTOLAUNCH-GLOBAL-SETTINGS.md @ 8e0a2761accf](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/8e0a2761accfef19c30f6399d91a72500f7ddff0/docs/AUTOLAUNCH-GLOBAL-SETTINGS.md).
+Source: [docs/AUTOLAUNCH-GLOBAL-SETTINGS.md @ 095f92c06ede](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/095f92c06ede66f598fcd34285017d8f299660a3/docs/AUTOLAUNCH-GLOBAL-SETTINGS.md).

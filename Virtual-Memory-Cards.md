@@ -216,7 +216,7 @@ When a game is launched via [Neutrino](https://github.com/NathanNeurotic/Open-PS
 **Rules that follow from Neutrino's design:** the `.bin` must already exist —
 Neutrino opens it read-write with no create and *aborts the whole boot* if it can't, which is
 why RiptOPL creates cards at config time (per-game VMC menu) and verifies at launch, skipping a
-missing card with a warning instead of black-screening. Bundled-runtime caveats ([Neutrino's `mc_emu` at `7be8de2`](https://github.com/rickgaiser/neutrino/blob/7be8de2/iop/mc_emu/src/mcemu_var.c)): only **port 1 (`-mc0`)** is actually
+missing card with a warning instead of black-screening. Bundled-runtime caveats ([Neutrino's `mc_emu` at `7be8de2`](https://github.com/ps2max32/neutrino/blob/7be8de2/iop/mc_emu/src/mcemu_var.c)): only **port 1 (`-mc0`)** is actually
 emulated — `-mc1` is accepted but the second port stays inactive — and the advertised
 card geometry is hardcoded (≈ the first 4 MB of the image is addressed). Prefer slot 1 and
 8 MB cards for predictable results.
@@ -253,5 +253,5 @@ Yes. Because the Name field is free-form, you can type the same filename for mul
 
 ---
 
-Source: [vmc.html @ 500020abf594](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/500020abf5945fa94c9cb90484afbd9e0d5839bb/vmc.html).
+Source: [vmc.html @ ac7a177e9520](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ac7a177e9520308e2e6ed3302007efe6ba688037/vmc.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/vmc.html).

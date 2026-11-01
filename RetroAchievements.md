@@ -49,7 +49,7 @@ Both modes retain the existing restrictions: Ember and ordinary/custom Neutrino 
 
 ### Neutrino in the RA edition
 
-The full RetroAchievements kit includes the existing **[ORBIT v1.0.2 Neutrino runtime](https://github.com/danielnuld/ps2-launcher/releases/tag/v1.0.2)** by **Daniel / [danielnuld](https://github.com/danielnuld)**, based on [Neutrino](https://github.com/rickgaiser/neutrino) by **[Maximus32](https://github.com/rickgaiser)** and the achievement protocol by **[hacan359](https://github.com/hacan359) / [xeRAbora](https://github.com/hacan359/xerabora)**. Its AFL-3.0 license, exact source commit and archive SHA-256 ship beside the runtime. Standard builds and install kits retain ordinary upstream Neutrino. An ELF-only update does not install the external runtime; copy the RA kit's complete `neutrino/` folder to your chosen supported device.
+The full RetroAchievements kit includes the existing **[ORBIT v1.0.2 Neutrino runtime](https://github.com/danielnuld/ps2-launcher/releases/tag/v1.0.2)** by **Daniel / [danielnuld](https://github.com/danielnuld)**, based on [Neutrino](https://github.com/ps2max32/neutrino) by **[Maximus32](https://github.com/rickgaiser)** and the achievement protocol by **[hacan359](https://github.com/hacan359) / [xeRAbora](https://github.com/hacan359/xerabora)**. Its AFL-3.0 license, exact source commit and archive SHA-256 ship beside the runtime. Standard builds and install kits retain ordinary upstream Neutrino. An ELF-only update does not install the external runtime; copy the RA kit's complete `neutrino/` folder to your chosen supported device.
 
 The RA kit's `neutrino/` is ORBIT's **RA-Neutrino**, labelled by `neutrino/RA-EDITION-NEUTRINO.txt`. It keeps the usual folder name so RA setups find it, but it is **not** the standard kit's Neutrino: ORBIT v1.0.2 is built on **Neutrino v1.8.0**, so in the RA edition every Neutrino launch, tracked or not, uses that base and lacks later upstream changes, including Neutrino cheat support. Use the standard kit for Neutrino cheats. Keep each kit's `neutrino/` with its own loader rather than mixing them.
 
@@ -409,7 +409,7 @@ code: they fix bugs every flavour has, so every flavour embeds them. PR CI also 
 
 Both are ps2sdk sources vendored with a marked change, the way `modules/network/ps2ips` already is,
 and both are selected by `USBD_MINI_IRX` / `SMBMAN_IRX` at the top of the Makefile. Both began in this
-flavour; every flavour now embeds both. [Notes for ps2sdk](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/8e0a2761accfef19c30f6399d91a72500f7ddff0/docs/PS2SDK-NOTES.md) lists the ps2sdk side of
+flavour; every flavour now embeds both. [Notes for ps2sdk](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/095f92c06ede66f598fcd34285017d8f299660a3/docs/PS2SDK-NOTES.md) lists the ps2sdk side of
 both, and of every other SDK module the fork replaces.
 
 | Module | Why | Diff from ps2sdk |
@@ -603,5 +603,5 @@ report. A permanently failing driver still needs a new refresh/device event.
 
 ---
 
-Source: [retroachievements.html @ 500020abf594](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/500020abf5945fa94c9cb90484afbd9e0d5839bb/retroachievements.html).
+Source: [retroachievements.html @ ac7a177e9520](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ac7a177e9520308e2e6ed3302007efe6ba688037/retroachievements.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/retroachievements.html).

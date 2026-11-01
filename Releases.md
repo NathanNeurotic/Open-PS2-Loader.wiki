@@ -107,7 +107,7 @@ fails, the release still updates without that folder and the notes identify the 
 ## Bundled Neutrino core
 
 The installable package ships the latest published official
-[rickgaiser/neutrino](https://github.com/rickgaiser/neutrino) build as an
+[ps2max32/neutrino](https://github.com/ps2max32/neutrino) build as an
 already-extracted `neutrino/` folder at the package root (holding
 `neutrino.elf` plus the `config/` and `modules/` folders) — no
 zip-in-zip, so you just drag-and-drop it. RiptOPL adds only one file —
@@ -313,5 +313,5 @@ See the [shared companion catalogue](https://github.com/NathanNeurotic/Open-PS2-
 
 ---
 
-Source: [releases.html @ 500020abf594](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/500020abf5945fa94c9cb90484afbd9e0d5839bb/releases.html).
+Source: [releases.html @ ac7a177e9520](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ac7a177e9520308e2e6ed3302007efe6ba688037/releases.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/releases.html).

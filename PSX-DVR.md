@@ -38,7 +38,7 @@ Enable **DESR DVR ISOs (experimental)** in Game Sources as well as the HDD sourc
 
 - Read-only discovery: no partition creation, formatting, renaming, deletion or DVR-side writes.
 - 128-title scan limit; overlong paths rejected. Previously valid lists survive unreadable scans.
-- Only [pcm720](https://github.com/pcm720)'s DVR-capable external [Neutrino](https://github.com/rickgaiser/neutrino) can launch these entries. No embedded OPL HDD-core fallback.
+- Only [pcm720](https://github.com/pcm720)'s DVR-capable external [Neutrino](https://github.com/ps2max32/neutrino) can launch these entries. No embedded OPL HDD-core fallback.
 - No claimed PS1 VCD, DVR virtual memory cards, DVR write support or automatic launch of remembered DVR entries.
 - Pending physical testing: DESR partition identity, initial/repeated boot, game-ID extraction, module startup and successful Neutrino handoff.
 
@@ -64,5 +64,5 @@ Report DESR model, firmware, RiptOPL SHA, Neutrino `bsd-dvr` revision, driver-st
 
 ---
 
-Source: [psx-dvr.html @ 500020abf594](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/500020abf5945fa94c9cb90484afbd9e0d5839bb/psx-dvr.html).
+Source: [psx-dvr.html @ ac7a177e9520](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ac7a177e9520308e2e6ed3302007efe6ba688037/psx-dvr.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/psx-dvr.html).

@@ -340,7 +340,7 @@ Attach `DIAG.TXT` too: open **Drive Status** from the main menu and press **Save
 It writes what RiptOPL noted about the pads, drives, MMCE cards, the boot and the last launches to the settings
 folder. See [Launch Diagnostics](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Launch-Diagnostics-Guide#drive-status-and-diagtxt).
 
-Report a RiptOPL UI, configuration or handoff regression in [RiptOPL's tracker](https://github.com/NathanNeurotic/Open-PS2-Loader/issues). If the game failure also reproduces in standalone Neutrino with the same arguments and files, report it to [Neutrino](https://github.com/rickgaiser/neutrino/issues) and link the related report. Include a known-good version comparison when available; a black screen alone does not identify the responsible component.
+Report a RiptOPL UI, configuration or handoff regression in [RiptOPL's tracker](https://github.com/NathanNeurotic/Open-PS2-Loader/issues). If the game failure also reproduces in standalone Neutrino with the same arguments and files, report it to [Neutrino](https://github.com/ps2max32/neutrino/issues) and link the related report. Include a known-good version comparison when available; a black screen alone does not identify the responsible component.
 
 <a name="setup-setup-questions-and-reporting-launch-failures"></a>
 
@@ -396,5 +396,5 @@ Neutrino is a game-loading core; RiptOPL can launch it or use OPL's native core.
 
 ---
 
-Source: [troubleshooting.html @ 500020abf594](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/500020abf5945fa94c9cb90484afbd9e0d5839bb/troubleshooting.html).
+Source: [troubleshooting.html @ ac7a177e9520](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ac7a177e9520308e2e6ed3302007efe6ba688037/troubleshooting.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/troubleshooting.html).

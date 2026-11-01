@@ -210,7 +210,7 @@ Left To Hunt. See [RetroAchievements](https://github.com/NathanNeurotic/Open-PS2
 - In the **RetroAchievements** editions the menu is a small program of its own, `igrovl.elf`, copied into the top 16 KB of the module area (0xCC000 to 0xD0000) only for a launch with the menu on. A game whose modules are moved elsewhere, or run past 0xCC000, gets the plain combination there.
 - Not in the IGS (`EXTRA_FEATURES=1`) and freeze-report (`INGAMEDIAG=1`) builds: those keep the plain combination and have no *In-Game Menu* row.
 
-The menu is [RIPPS2](https://github.com/akilluminati47/RIPPS2)'s, by [akilluminati47](https://github.com/akilluminati47), itself built on the [Neutrino](https://github.com/rickgaiser/neutrino) in-game menu of
+The menu is [RIPPS2](https://github.com/akilluminati47/RIPPS2)'s, by [akilluminati47](https://github.com/akilluminati47), itself built on the [Neutrino](https://github.com/ps2max32/neutrino) in-game menu of
 [danielnuld](https://github.com/danielnuld)'s [ps2-launcher](https://github.com/danielnuld/ps2-launcher) (ORBIT, AFL-3.0);
 the silent pause and the exact picture (RIPPS2 build 108\) and Achievements with Left To Hunt (build 94\) are RIPPS2's too.
 The Cheats page is new here; RIPPS2's Screenshot page is not ported yet. [Open-PS2-Loader #1155](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/1155), [#1168](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/1168), [#1171](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/1171).
@@ -256,5 +256,5 @@ normal play can trigger IGR by accident. Set **Mode 6 — Disable IGR** for that
 
 ---
 
-Source: [igr.html @ 500020abf594](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/500020abf5945fa94c9cb90484afbd9e0d5839bb/igr.html).
+Source: [igr.html @ ac7a177e9520](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ac7a177e9520308e2e6ed3302007efe6ba688037/igr.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/igr.html).
