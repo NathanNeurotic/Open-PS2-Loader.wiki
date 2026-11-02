@@ -1,44 +1,44 @@
 # PADEMU reference
 
-Read [the current wiki guide](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PADEMU) or [the complete source reference](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/c13adfbc676710b60abc9c08c44e29db5594484b/docs/PADEMU.md).
+Read [the current wiki guide](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PADEMU) or [the complete source reference](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/78986c85225c9ba560bf9c4c9616f92bf56f46bd/docs/PADEMU.md).
 
 This page keeps older wiki links working. Detailed source sections are indexed below instead of duplicating a guide that can drift from its website version.
 
 <a name="before-you-start"></a>
 
-- [before you start](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/c13adfbc676710b60abc9c08c44e29db5594484b/docs/PADEMU.md#before-you-start)
+- [before you start](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/78986c85225c9ba560bf9c4c9616f92bf56f46bd/docs/PADEMU.md#before-you-start)
 
 <a name="dualsense-dualshock-5"></a>
 
-- [dualsense dualshock 5](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/c13adfbc676710b60abc9c08c44e29db5594484b/docs/PADEMU.md#dualsense-dualshock-5)
+- [dualsense dualshock 5](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/78986c85225c9ba560bf9c4c9616f92bf56f46bd/docs/PADEMU.md#dualsense-dualshock-5)
 
 <a name="fake-ds3-controllers"></a>
 
-- [fake ds3 controllers](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/c13adfbc676710b60abc9c08c44e29db5594484b/docs/PADEMU.md#fake-ds3-controllers)
+- [fake ds3 controllers](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/78986c85225c9ba560bf9c4c9616f92bf56f46bd/docs/PADEMU.md#fake-ds3-controllers)
 
 <a name="pademu--dualshock-3-and-4-emulation"></a>
 
-- [pademu  dualshock 3 and 4 emulation](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/c13adfbc676710b60abc9c08c44e29db5594484b/docs/PADEMU.md#pademu--dualshock-3-and-4-emulation)
+- [pademu  dualshock 3 and 4 emulation](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/78986c85225c9ba560bf9c4c9616f92bf56f46bd/docs/PADEMU.md#pademu--dualshock-3-and-4-emulation)
 
 <a name="see-also"></a>
 
-- [see also](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/c13adfbc676710b60abc9c08c44e29db5594484b/docs/PADEMU.md#see-also)
+- [see also](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/78986c85225c9ba560bf9c4c9616f92bf56f46bd/docs/PADEMU.md#see-also)
 
 <a name="setting-it-up"></a>
 
-- [setting it up](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/c13adfbc676710b60abc9c08c44e29db5594484b/docs/PADEMU.md#setting-it-up)
+- [setting it up](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/78986c85225c9ba560bf9c4c9616f92bf56f46bd/docs/PADEMU.md#setting-it-up)
 
 <a name="troubleshooting"></a>
 
-- [troubleshooting](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/c13adfbc676710b60abc9c08c44e29db5594484b/docs/PADEMU.md#troubleshooting)
+- [troubleshooting](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/78986c85225c9ba560bf9c4c9616f92bf56f46bd/docs/PADEMU.md#troubleshooting)
 
 <a name="usb-or-bluetooth"></a>
 
-- [usb or bluetooth](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/c13adfbc676710b60abc9c08c44e29db5594484b/docs/PADEMU.md#usb-or-bluetooth)
+- [usb or bluetooth](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/78986c85225c9ba560bf9c4c9616f92bf56f46bd/docs/PADEMU.md#usb-or-bluetooth)
 
 
 **Related guide:** [PADEMU](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PADEMU).
 
 ---
 
-Source: [docs/PADEMU.md @ c13adfbc6767](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/c13adfbc676710b60abc9c08c44e29db5594484b/docs/PADEMU.md).
+Source: [docs/PADEMU.md @ 78986c85225c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/78986c85225c9ba560bf9c4c9616f92bf56f46bd/docs/PADEMU.md).
