@@ -201,6 +201,14 @@ For [**udpfsd**](https://github.com/pcm720/udpfsd) and
 [**nhddl**](https://github.com/pcm720/nhddl), key foundations for modern PS2
 network streaming and Neutrino HDD-launch conventions.
 
+**[Ronnie Sahlberg](https://github.com/sahlberg) — [libsmb2](https://github.com/sahlberg/libsmb2) / [usmb2](https://github.com/sahlberg/usmb2)**
+
+For [**libsmb2**](https://github.com/sahlberg/libsmb2), the base of RiptOPL's SMB2 driver
+(see [SMB](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/SMB)), and for [**usmb2**](https://github.com/sahlberg/usmb2) and the SMB
+backend he added to [Neutrino](https://github.com/ps2max32/neutrino)
+([ps2max32/neutrino PR #236](https://github.com/ps2max32/neutrino/pull/236)), which lets RiptOPL launch
+SMB games on the Neutrino core. libsmb2 is used under the **GNU LGPL-2.1**; see [License](#license).
+
 **[Berion](https://www.psx-place.com/members/berion.1431) — Artwork \& Theme Design**
 
 Responsible for the UI design and artwork that has defined how OPL looks for years. The
@@ -334,8 +342,14 @@ Credit also belongs to the PS2 community members who support Sony's **DTL-T10000
 
 Open PS2 Loader, and this fork, are licensed under the
 **Academic Free License version 3.0**. Review the
-[LICENSE](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/363d10d5dabac12e13fd67e3674060b4afc7f148/LICENSE)
+[LICENSE](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/c13adfbc676710b60abc9c08c44e29db5594484b/LICENSE)
 file in the repository for the full terms.
+
+The SMB2 driver is built on [libsmb2](https://github.com/sahlberg/libsmb2) by [Ronnie Sahlberg](https://github.com/sahlberg), used under the
+**GNU Lesser General Public License version 2.1**. Every install kit, RA kits included, and the VARIANTS
+and DEBUG zips carry its licence as `LICENSE-LIBSMB2.txt`, and each release publishes the same file
+beside its standalone loader; the vendored copy and its provenance are in
+[`modules/network/smb2man/libsmb2/`](https://github.com/NathanNeurotic/Open-PS2-Loader/tree/rebuild/main/modules/network/smb2man/libsmb2).
 
 **Why a fork at all, rather than contributing upstream?**
 
@@ -350,5 +364,5 @@ is where the community's energy should go for long-term development.
 
 ---
 
-Source: [credits.html @ 8d61783b9581](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/8d61783b9581383f7fc2bbd1a614fec604bde1f1/credits.html).
+Source: [credits.html @ 7928752e17eb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/7928752e17eb14237d9223eb3d20b0b3ec930176/credits.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/credits.html).
