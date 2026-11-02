@@ -12,7 +12,7 @@ A test artifact belongs to one GitHub Actions run and commit. It is separate fro
 
 For Japanese/Unicode game-name font fallback, see [Unicode Game Titles](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Unicode-Titles-Reference). The optional `font_CJK.ttf` is user-provided, not in the build artifact. Verify the artifact commit includes [PR #917](https://github.com/NathanNeurotic/Open-PS2-Loader/pull/917).
 
-Extract the ZIP and read BUILD-MANIFEST.txt for commit, flavour and build configuration. Launch the ELF requested in the test instructions. The rolling suffix identifies a moving toolchain; it does not prove the source commit has been published. Artifacts contain loader builds and a manifest, so retain the complete companion installation for Neutrino, Ember, POPSTARTER and artwork.
+Extract the ZIP and read BUILD-MANIFEST.txt for commit, flavour and build configuration. Launch the ELF requested in the test instructions. The rolling suffix identifies a moving toolchain; it does not prove the source commit has been published. Artifacts contain loader builds, a manifest, `LICENSE-LIBSMB2.txt` and `CREDITS`, so retain the complete companion installation for Neutrino, Ember, POPSTARTER and artwork. Every loader embeds [libsmb2](https://github.com/sahlberg/libsmb2), by [Ronnie Sahlberg](https://github.com/sahlberg), used under the GNU LGPL-2.1; `LICENSE-LIBSMB2.txt` is its licence, and `CREDITS` says so.
 
 Replacing only RIPTOPL.ELF does not update companion cores or modules. Use the full release package when its notes announce such updates; back up configuration and save cards first.
 
@@ -88,4 +88,4 @@ odd-size Neutrino cards retain their existing handling.
 
 ---
 
-Source: [docs/TEST-BUILDS.md @ cf3a2589782c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/cf3a2589782cf0a5104698ef8e4e55366a93aff5/docs/TEST-BUILDS.md).
+Source: [docs/TEST-BUILDS.md @ 363d10d5daba](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/363d10d5dabac12e13fd67e3674060b4afc7f148/docs/TEST-BUILDS.md).

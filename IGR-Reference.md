@@ -1,56 +1,56 @@
 # In-game reset reference
 
-Read [the current wiki guide](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/In-Game-Reset) or [the complete source reference](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/cf3a2589782cf0a5104698ef8e4e55366a93aff5/docs/IGR.md).
+Read [the current wiki guide](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/In-Game-Reset) or [the complete source reference](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/363d10d5dabac12e13fd67e3674060b4afc7f148/docs/IGR.md).
 
 This page keeps older wiki links working. Detailed source sections are indexed below instead of duplicating a guide that can drift from its website version.
 
 <a name="how-igr-watches-the-pad"></a>
 
-- [how igr watches the pad](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/cf3a2589782cf0a5104698ef8e4e55366a93aff5/docs/IGR.md#how-igr-watches-the-pad)
+- [how igr watches the pad](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/363d10d5dabac12e13fd67e3674060b4afc7f148/docs/IGR.md#how-igr-watches-the-pad)
 
 <a name="in-game-reset-igr"></a>
 
-- [in game reset igr](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/cf3a2589782cf0a5104698ef8e4e55366a93aff5/docs/IGR.md#in-game-reset-igr)
+- [in game reset igr](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/363d10d5dabac12e13fd67e3674060b4afc7f148/docs/IGR.md#in-game-reset-igr)
 
 <a name="in-game-screenshots-igs"></a>
 
-- [in game screenshots igs](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/cf3a2589782cf0a5104698ef8e4e55366a93aff5/docs/IGR.md#in-game-screenshots-igs)
+- [in game screenshots igs](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/363d10d5dabac12e13fd67e3674060b4afc7f148/docs/IGR.md#in-game-screenshots-igs)
 
 <a name="see-also"></a>
 
-- [see also](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/cf3a2589782cf0a5104698ef8e4e55366a93aff5/docs/IGR.md#see-also)
+- [see also](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/363d10d5dabac12e13fd67e3674060b4afc7f148/docs/IGR.md#see-also)
 
 <a name="the-button-combinations"></a>
 
-- [the button combinations](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/cf3a2589782cf0a5104698ef8e4e55366a93aff5/docs/IGR.md#the-button-combinations)
+- [the button combinations](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/363d10d5dabac12e13fd67e3674060b4afc7f148/docs/IGR.md#the-button-combinations)
 
 <a name="the-console-power-button"></a>
 
-- [the console power button](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/cf3a2589782cf0a5104698ef8e4e55366a93aff5/docs/IGR.md#the-console-power-button)
+- [the console power button](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/363d10d5dabac12e13fd67e3674060b4afc7f148/docs/IGR.md#the-console-power-button)
 
 <a name="the-in-game-menu-beta"></a>
 
-- [the in game menu beta](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/cf3a2589782cf0a5104698ef8e4e55366a93aff5/docs/IGR.md#the-in-game-menu-beta)
+- [the in game menu beta](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/363d10d5dabac12e13fd67e3674060b4afc7f148/docs/IGR.md#the-in-game-menu-beta)
 
 <a name="troubleshooting"></a>
 
-- [troubleshooting](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/cf3a2589782cf0a5104698ef8e4e55366a93aff5/docs/IGR.md#troubleshooting)
+- [troubleshooting](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/363d10d5dabac12e13fd67e3674060b4afc7f148/docs/IGR.md#troubleshooting)
 
 <a name="when-igr-is-not-available"></a>
 
-- [when igr is not available](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/cf3a2589782cf0a5104698ef8e4e55366a93aff5/docs/IGR.md#when-igr-is-not-available)
+- [when igr is not available](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/363d10d5dabac12e13fd67e3674060b4afc7f148/docs/IGR.md#when-igr-is-not-available)
 
 <a name="where-a-reset-takes-you"></a>
 
-- [where a reset takes you](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/cf3a2589782cf0a5104698ef8e4e55366a93aff5/docs/IGR.md#where-a-reset-takes-you)
+- [where a reset takes you](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/363d10d5dabac12e13fd67e3674060b4afc7f148/docs/IGR.md#where-a-reset-takes-you)
 
 <a name="where-this-lives-in-the-source"></a>
 
-- [where this lives in the source](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/cf3a2589782cf0a5104698ef8e4e55366a93aff5/docs/IGR.md#where-this-lives-in-the-source)
+- [where this lives in the source](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/363d10d5dabac12e13fd67e3674060b4afc7f148/docs/IGR.md#where-this-lives-in-the-source)
 
 
 **Related guide:** [In Game Reset](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/In-Game-Reset).
 
 ---
 
-Source: [docs/IGR.md @ cf3a2589782c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/cf3a2589782cf0a5104698ef8e4e55366a93aff5/docs/IGR.md).
+Source: [docs/IGR.md @ 363d10d5daba](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/363d10d5dabac12e13fd67e3674060b4afc7f148/docs/IGR.md).
