@@ -58,4 +58,4 @@ Failed CF detection is attempted once per explicit request. Changing the CF togg
 
 ---
 
-Source: [docs/PC-CARD-CF.md @ 4f7c3dd3baed](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/4f7c3dd3baed7bb16d77c43b798922ca7a5e33f4/docs/PC-CARD-CF.md).
+Source: [docs/PC-CARD-CF.md @ dfa28822d324](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/dfa28822d324ae23b653a2a7585815eaac0cb671/docs/PC-CARD-CF.md).
