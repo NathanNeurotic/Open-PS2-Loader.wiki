@@ -229,4 +229,4 @@ scanned folder. This does not apply to UDPFS IMG or UDPBD disk-image roots.
 
 ---
 
-Source: [docs/LANGUAGES.md @ 6922d6065d5c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/6922d6065d5c69f0ae815a39c9cefe126fe4f109/docs/LANGUAGES.md).
+Source: [docs/LANGUAGES.md @ 9f3d74b7295c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/9f3d74b7295ca4d95f965dff28cbcb16d702cd1a/docs/LANGUAGES.md).
