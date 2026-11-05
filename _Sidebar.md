@@ -64,6 +64,7 @@
 - [VMC creation and recovery](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/VMC-Recovery)
 - [PC CARD CF implementation reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/PC-CARD-CF-Reference)
 - [DESR DVR implementation reference](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/DESR-DVR-Reference)
+- [Per-game console i.LINK ID](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Console-iLINK-ID)
 - [Per-game parental lock](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Parental-Lock)
 - [SIO2MAN hook compatibility](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/SIO2MAN-Compatibility)
 - [Fresh-start defaults and saved settings](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Fresh-Start-Defaults)
