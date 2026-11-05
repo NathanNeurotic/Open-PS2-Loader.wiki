@@ -55,8 +55,8 @@ at boot is an explicit 480p menu-recovery override, not the fresh default;
 for the connected display.
 
 Implementation references: `setDefaults()` and saved-setting loading in
-[src/opl.c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/0465c67b6905d482aeedd12bfed2f49293700902/src/opl.c), and the initial built-in theme and saved theme selection
-in [src/themes.c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/0465c67b6905d482aeedd12bfed2f49293700902/src/themes.c). Coverflow tuning defaults are three covers,
+[src/opl.c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/3adcd1135c018ee612c0839720332cc916d45ff8/src/opl.c), and the initial built-in theme and saved theme selection
+in [src/themes.c](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/3adcd1135c018ee612c0839720332cc916d45ff8/src/themes.c). Coverflow tuning defaults are three covers,
 Large center scale (45), 200 ms animation, and side-cover dimming off; they take
 effect when a theme uses the `Coverflow` renderer. PSBBN Flow keeps its own fixed perspective
 layout (rounded square focal cover, six-cover turned tail) and 25-frame cubic animation; these tuning values do not change it.
@@ -65,4 +65,4 @@ Experimental PC CARD CF and DESR DVR ISO discovery both default to **Off**. Enab
 
 ---
 
-Source: [docs/DEFAULTS.md @ 0465c67b6905](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/0465c67b6905d482aeedd12bfed2f49293700902/docs/DEFAULTS.md).
+Source: [docs/DEFAULTS.md @ 3adcd1135c01](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/3adcd1135c018ee612c0839720332cc916d45ff8/docs/DEFAULTS.md).
