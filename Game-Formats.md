@@ -120,5 +120,5 @@ and [edition guide](https://github.com/NathanNeurotic/PS2-Servers/blob/main/docs
 
 ---
 
-Source: [game-formats.html @ 7928752e17eb](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/7928752e17eb14237d9223eb3d20b0b3ec930176/game-formats.html).
+Source: [game-formats.html @ 5aa4d8f7623b](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/5aa4d8f7623bb8ff4909bcaac34904553b8c108b/game-formats.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/game-formats.html).
