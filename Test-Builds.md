@@ -88,4 +88,4 @@ odd-size Neutrino cards retain their existing handling.
 
 ---
 
-Source: [docs/TEST-BUILDS.md @ bdcaa5ae1873](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/bdcaa5ae1873a8a859975ff78f98dab4e2cbee72/docs/TEST-BUILDS.md).
+Source: [docs/TEST-BUILDS.md @ bae823788ecc](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/bae823788ecc393bdcdb804ffe1ec4958b83ae4e/docs/TEST-BUILDS.md).

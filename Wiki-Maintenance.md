@@ -25,7 +25,7 @@ site checkouts must be clean. Existing working copies are also accepted by the b
 git clone --depth 1 --single-branch --branch rebuild/main https://github.com/NathanNeurotic/Open-PS2-Loader.git source
 git clone --depth 1 --single-branch --branch gh-pages https://github.com/NathanNeurotic/Open-PS2-Loader.git site
 git clone https://github.com/NathanNeurotic/Open-PS2-Loader.wiki.git wiki
-git -C source fetch origin bdcaa5ae1873a8a859975ff78f98dab4e2cbee72
+git -C source fetch origin bae823788ecc393bdcdb804ffe1ec4958b83ae4e
 git -C source checkout --detach FETCH_HEAD
 git -C site fetch origin 5aa4d8f7623bb8ff4909bcaac34904553b8c108b
 git -C site checkout --detach FETCH_HEAD
@@ -56,7 +56,7 @@ publication job or additional credential configured by this setup.
 
 ## Coverage and source revisions
 
-- Source: [bdcaa5ae1873](https://github.com/NathanNeurotic/Open-PS2-Loader/commit/bdcaa5ae1873a8a859975ff78f98dab4e2cbee72)
+- Source: [bae823788ecc](https://github.com/NathanNeurotic/Open-PS2-Loader/commit/bae823788ecc393bdcdb804ffe1ec4958b83ae4e)
 - Website: [5aa4d8f7623b](https://github.com/NathanNeurotic/Open-PS2-Loader/commit/5aa4d8f7623bb8ff4909bcaac34904553b8c108b)
 - All website HTML pages are included, with explicit source-to-wiki mappings.
 - Current user/developer references are included. Overlapping references keep their old URLs and anchors as short indexes pointing to the current guide and pinned source sections.
