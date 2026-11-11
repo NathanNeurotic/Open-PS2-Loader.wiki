@@ -81,4 +81,4 @@ in the HDD tab during experimental testing.
 
 ---
 
-Source: [docs/DESR-DVR.md @ 80e45abee770](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/80e45abee770afff54cc471b2c012cf5e13c3d76/docs/DESR-DVR.md).
+Source: [docs/DESR-DVR.md @ 762beacab4b4](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/762beacab4b4b71781b6baf6b6837357578aa26e/docs/DESR-DVR.md).
