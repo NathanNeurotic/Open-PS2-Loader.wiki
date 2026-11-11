@@ -14,4 +14,4 @@ Removing a stored game lock through Save Changes or Remove Settings requires fre
 
 ---
 
-Source: [docs/PARENTAL-LOCK.md @ 762beacab4b4](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/762beacab4b4b71781b6baf6b6837357578aa26e/docs/PARENTAL-LOCK.md).
+Source: [docs/PARENTAL-LOCK.md @ bdcaa5ae1873](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/bdcaa5ae1873a8a859975ff78f98dab4e2cbee72/docs/PARENTAL-LOCK.md).
