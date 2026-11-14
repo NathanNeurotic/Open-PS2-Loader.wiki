@@ -115,5 +115,5 @@ credited changes with appropriate checks.
 
 ---
 
-Source: [launch-diagnostics.html @ 5aa4d8f7623b](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/5aa4d8f7623bb8ff4909bcaac34904553b8c108b/launch-diagnostics.html).
+Source: [launch-diagnostics.html @ 0e9c012529dc](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/0e9c012529dcbac1ebebbeba6bee35e5e1a3dc50/launch-diagnostics.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/launch-diagnostics.html).
