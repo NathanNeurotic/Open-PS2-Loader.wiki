@@ -184,5 +184,5 @@ In-game screenshots (IGS) require GSM to be enabled — see [In-Game Reset](http
 
 ---
 
-Source: [gsm.html @ 0e9c012529dc](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/0e9c012529dcbac1ebebbeba6bee35e5e1a3dc50/gsm.html).
+Source: [gsm.html @ 74ddb5ec9f41](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/74ddb5ec9f41406e5da819a98bcffbf771e1a611/gsm.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/gsm.html).

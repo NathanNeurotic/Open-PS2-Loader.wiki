@@ -27,7 +27,7 @@ git clone --depth 1 --single-branch --branch gh-pages https://github.com/NathanN
 git clone https://github.com/NathanNeurotic/Open-PS2-Loader.wiki.git wiki
 git -C source fetch origin bae823788ecc393bdcdb804ffe1ec4958b83ae4e
 git -C source checkout --detach FETCH_HEAD
-git -C site fetch origin 0e9c012529dcbac1ebebbeba6bee35e5e1a3dc50
+git -C site fetch origin 74ddb5ec9f41406e5da819a98bcffbf771e1a611
 git -C site checkout --detach FETCH_HEAD
 cd wiki
 python -m venv .venv
@@ -57,7 +57,7 @@ publication job or additional credential configured by this setup.
 ## Coverage and source revisions
 
 - Source: [bae823788ecc](https://github.com/NathanNeurotic/Open-PS2-Loader/commit/bae823788ecc393bdcdb804ffe1ec4958b83ae4e)
-- Website: [0e9c012529dc](https://github.com/NathanNeurotic/Open-PS2-Loader/commit/0e9c012529dcbac1ebebbeba6bee35e5e1a3dc50)
+- Website: [74ddb5ec9f41](https://github.com/NathanNeurotic/Open-PS2-Loader/commit/74ddb5ec9f41406e5da819a98bcffbf771e1a611)
 - All website HTML pages are included, with explicit source-to-wiki mappings.
 - Current user/developer references are included. Overlapping references keep their old URLs and anchors as short indexes pointing to the current guide and pinned source sections.
 - `_tools/manifest.json` records source revisions, per-page origins, output hashes and validation counts.
