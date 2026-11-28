@@ -835,7 +835,7 @@ main2:
 ```
 
 The built-in configuration adds device text, hints, a loading icon and an info-page layout.
-See [`misc/theme_psbbn_flow.cfg`](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2b7f8eaada253d23bf9c286c53d24a436d20f144/misc/theme_psbbn_flow.cfg) for the full example.
+See [`misc/theme_psbbn_flow.cfg`](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/9eb969235d121a5d46e706340084ad213f17ec24/misc/theme_psbbn_flow.cfg) for the full example.
 
 <a name="grid"></a>
 
@@ -1272,5 +1272,5 @@ This resolves the directory spelling, not every filename's case. Match the game 
 
 ---
 
-Source: [themes.html @ 1b4377b3f890](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1b4377b3f89052c9422ff998702776132e024aa6/themes.html).
+Source: [themes.html @ 03f2f2b83e03](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/03f2f2b83e0340a510e70f28617228039d7eeb59/themes.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/themes.html).

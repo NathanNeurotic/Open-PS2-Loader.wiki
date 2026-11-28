@@ -225,5 +225,5 @@ then reports a disc error. It will not sit there reconnecting forever.
 
 ---
 
-Source: [http.html @ 1b4377b3f890](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1b4377b3f89052c9422ff998702776132e024aa6/http.html).
+Source: [http.html @ 03f2f2b83e03](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/03f2f2b83e0340a510e70f28617228039d7eeb59/http.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/http.html).

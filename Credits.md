@@ -342,7 +342,7 @@ Credit also belongs to the PS2 community members who support Sony's **DTL-T10000
 
 Open PS2 Loader, and this fork, are licensed under the
 **Academic Free License version 3.0**. Review the
-[LICENSE](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2b7f8eaada253d23bf9c286c53d24a436d20f144/LICENSE)
+[LICENSE](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/9eb969235d121a5d46e706340084ad213f17ec24/LICENSE)
 file in the repository for the full terms.
 
 The SMB2 driver is built on [libsmb2](https://github.com/sahlberg/libsmb2) by [Ronnie Sahlberg](https://github.com/sahlberg), used under the
@@ -353,8 +353,7 @@ beside its standalone loader; the vendored copy and its provenance are in
 
 **Why a fork at all, rather than contributing upstream?**
 
-RiptOPL was built primarily as a personal "definitive build" — opinionated defaults, a
-Coverflow-first UI, and features ported from uOPL/wOPL assembled in one place for testers
+RiptOPL was built primarily as a personal "definitive build" — features ported from uOPL/wOPL assembled in one place for testers
 without strong opinions about which fork to run. The intent was never to compete with or
 fragment the upstream project. Contributing features back upstream is always welcome; the
 fork format was simply the fastest path to a working, testable build with all the desired
@@ -364,5 +363,5 @@ is where the community's energy should go for long-term development.
 
 ---
 
-Source: [credits.html @ 1b4377b3f890](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1b4377b3f89052c9422ff998702776132e024aa6/credits.html).
+Source: [credits.html @ 03f2f2b83e03](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/03f2f2b83e0340a510e70f28617228039d7eeb59/credits.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/credits.html).

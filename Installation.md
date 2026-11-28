@@ -253,5 +253,5 @@ On a slow device a folder of loose images costs one file open per cover. **Cover
 
 ---
 
-Source: [install.html @ 1b4377b3f890](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1b4377b3f89052c9422ff998702776132e024aa6/install.html).
+Source: [install.html @ 03f2f2b83e03](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/03f2f2b83e0340a510e70f28617228039d7eeb59/install.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/install.html).

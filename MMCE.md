@@ -152,7 +152,7 @@ Slot(s) value — OPL will load the MMCE driver at launch specifically to suppor
 
 ## Advanced MMCE Settings
 
-These settings tune the low-level timing and locking behaviour of the MMCE driver. RiptOPL ships opinionated
+These settings tune the low-level timing and locking behaviour of the MMCE driver. RiptOPL ships
 known-good defaults — **Wait Cycles \= 5** and **Use Timeout Alarms \= ON** — which run cleanly on the vast
 majority of SD2PSX and MemCard PRO2 hardware. The aggressive 0-cycles \+ alarms-OFF pairing is the perf extreme the
 in-app hints warn about (a slow late-slim SD2PSX can lose the very first SIO2 handshake and freeze at the first
@@ -264,5 +264,5 @@ save.
 
 ---
 
-Source: [mmce.html @ 1b4377b3f890](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1b4377b3f89052c9422ff998702776132e024aa6/mmce.html).
+Source: [mmce.html @ 03f2f2b83e03](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/03f2f2b83e0340a510e70f28617228039d7eeb59/mmce.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/mmce.html).

@@ -24,8 +24,8 @@ APA \& EXFAT
 **New to OPL? Read this first**
 
 Open PS2 Loader (OPL) is a 100% open-source
-game/app loader for the PS2 and backward-compatible PS3. **RiptOPL** is a downstream fork with opinionated
-defaults and extra features layered on top. RiptOPL's master settings use `settings_riptopl.cfg` (with migration from
+game/app loader for the PS2 and backward-compatible PS3. **RiptOPL** is a downstream fork with extra features
+layered on top. RiptOPL's master settings use `settings_riptopl.cfg` (with migration from
 `conf_riptopl.cfg`). That filename is separate from stock OPL's master config, but
 `conf_network.cfg`, app lists, per-game configuration and support files can still be shared.
 Favorites import from uOPL/wOPL is **one-way**: the next write saves RiptOPL's own `OFAV`
@@ -214,7 +214,7 @@ Jump straight in, or use the search box up top to find any device, setting, or t
 [ps2homebrew/Open-PS2-Loader](https://github.com/ps2homebrew/Open-PS2-Loader). **[wOPL](https://github.com/KrahJohlito/wOPL)** — [KrahJohlito](https://github.com/KrahJohlito)'s
 continuation of his earlier **uOPL** (Unofficial Open PS2 Loader) — is the fork where much of the modern
 Coverflow / Favorites / [Neutrino](https://github.com/ps2max32/neutrino) work originated. **[RiptOPL](https://github.com/NathanNeurotic/RiptOPL)**
-is a downstream "agglomeration" fork that brings those features together with opinionated defaults and additional device
+is a downstream "agglomeration" fork that brings those features together with additional device
 support, with a separate master settings filename and shared support files (favorites migration is one-way). It is a labor of love, **not** a replacement for upstream — please support the
 canonical project.
 
@@ -222,5 +222,5 @@ canonical project.
 
 ---
 
-Source: [index.html @ 1b4377b3f890](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/1b4377b3f89052c9422ff998702776132e024aa6/index.html).
+Source: [index.html @ 03f2f2b83e03](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/03f2f2b83e0340a510e70f28617228039d7eeb59/index.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/index.html).
