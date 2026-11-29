@@ -1,3 +1,6 @@
+> [!WARNING]
+> **RetroAchievements and IGR Menu are Experimental, Regular Build Kit Recommended for Best Reliability and Compatibility.**
+
 **[RiptOPL Wiki](https://github.com/NathanNeurotic/Open-PS2-Loader/wiki/Home)**
 
 **Start here**

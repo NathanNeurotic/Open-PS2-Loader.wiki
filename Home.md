@@ -1,3 +1,8 @@
+> [!WARNING]
+> ## RetroAchievements and IGR Menu are Experimental, Regular Build Kit Recommended for Best Reliability and Compatibility.
+>
+> Regular Build Kit: `RIPTOPL-<version>.zip` from the [rolling release](https://github.com/NathanNeurotic/Open-PS2-Loader/releases/tag/rolling).
+
 > [!IMPORTANT]
 > **This is the legacy version of RiptOPL.** We have moved over to ps2build's **C++ Edition** at
 > **[NathanNeurotic/RiptOPL](https://github.com/NathanNeurotic/RiptOPL)**, where new development now happens.
