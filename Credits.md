@@ -342,7 +342,7 @@ Credit also belongs to the PS2 community members who support Sony's **DTL-T10000
 
 Open PS2 Loader, and this fork, are licensed under the
 **Academic Free License version 3.0**. Review the
-[LICENSE](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2014198031138acb699453eced8fcf5050018d98/LICENSE)
+[LICENSE](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d404a32505f3576b2e6171d2893c9eeb1403a6b9/LICENSE)
 file in the repository for the full terms.
 
 The SMB2 driver is built on [libsmb2](https://github.com/sahlberg/libsmb2) by [Ronnie Sahlberg](https://github.com/sahlberg), used under the
@@ -363,5 +363,5 @@ is where the community's energy should go for long-term development.
 
 ---
 
-Source: [credits.html @ 98294fd0c846](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/98294fd0c846c59d53134937a0c6ce908b1dbccc/credits.html).
+Source: [credits.html @ ef3ac99f8d91](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ef3ac99f8d9146a02d89f62c069dc3695daca864/credits.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/credits.html).

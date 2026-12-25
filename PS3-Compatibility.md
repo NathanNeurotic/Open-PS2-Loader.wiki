@@ -57,5 +57,5 @@ MMCE, MX4SIO, iLink, UDPFS/UDPBD, HTTP, Neutrino and RA are not established PS3 
 
 ---
 
-Source: [ps3-bc.html @ 98294fd0c846](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/98294fd0c846c59d53134937a0c6ce908b1dbccc/ps3-bc.html).
+Source: [ps3-bc.html @ ef3ac99f8d91](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ef3ac99f8d9146a02d89f62c069dc3695daca864/ps3-bc.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/ps3-bc.html).

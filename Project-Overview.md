@@ -58,10 +58,10 @@ The project is still alpha. It now offers a downloadable PS2 ELF; see
 
 <a name="ps2build-cpp"></a>
 
-**Planned Collaboration: ps2build C\+\+ Edition**
+**C\+\+ Edition**
 
-A **C\+\+ edition on [ps2build](https://ps2build.dev/)** is planned in collaboration with
-**[techwritescode](https://github.com/techwritescode)**.
+The **[C\+\+ edition](https://github.com/NathanNeurotic/RiptOPL)** is now the main line of RiptOPL. It is built with the
+[ps2build](https://github.com/ps2build) SDK and toolchain by [techwritescode](https://github.com/techwritescode).
 
 <a name="additions"></a>
 
@@ -222,5 +222,5 @@ canonical project.
 
 ---
 
-Source: [index.html @ 98294fd0c846](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/98294fd0c846c59d53134937a0c6ce908b1dbccc/index.html).
+Source: [index.html @ ef3ac99f8d91](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/ef3ac99f8d9146a02d89f62c069dc3695daca864/index.html).
 [Read on the documentation website](https://nathanneurotic.github.io/Open-PS2-Loader/index.html).

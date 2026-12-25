@@ -16,4 +16,4 @@ Host coverage executes parsing, UI normalization, native responses, default hard
 
 ---
 
-Source: [docs/CONSOLE-ILINK-ID.md @ 201419803113](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/2014198031138acb699453eced8fcf5050018d98/docs/CONSOLE-ILINK-ID.md).
+Source: [docs/CONSOLE-ILINK-ID.md @ d404a32505f3](https://github.com/NathanNeurotic/Open-PS2-Loader/blob/d404a32505f3576b2e6171d2893c9eeb1403a6b9/docs/CONSOLE-ILINK-ID.md).
